@@ -110,6 +110,24 @@ python3 export_web.py         # 导出 ../web/data.json
 
 Python 依赖：`requests`（采集脚本用）；其余为标准库。
 
+### 自动部署到 Cloudflare Pages
+
+仓库已带 `wrangler.toml`，构建目录为 `dist/`，构建命令为 `node build.js`。
+在 Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**
+选择本仓库，`Build command` 填 `node build.js`，`Build output directory` 填 `dist`。
+
+地图 key 不放在仓库里：在 Cloudflare 项目的 **Settings → Variables & Secrets**
+添加名为 `MAP_KEY` 的 Secret，值为腾讯位置服务 JavaScript API GL 的 key。
+还需在腾讯位置控制台给该 key 的域名白名单加入 Pages 域名（如
+`china-city-data.pages.dev`）以及你后续绑定的自定义域名。
+
+本地模拟云端构建：
+
+```bash
+MAP_KEY=你的key node build.js   # 生成 dist/
+python3 -m http.server 8080 --directory dist
+```
+
 ## 许可证
 
 - **代码**：MIT — 见 [LICENSE](LICENSE)

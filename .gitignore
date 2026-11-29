@@ -10,6 +10,10 @@ china-city-data/data/*.db.bak_*
 china-city-data/data/raw/
 china-city-data/tools/ocr
 
+# Cloudflare Pages 构建产物（含注入的 key，不入库）
+dist/
+.wrangler/
+
 # 私有证据原件（不在发布范围内）
 atlas/evidence/
 .playwright/
