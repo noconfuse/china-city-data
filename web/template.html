@@ -1454,7 +1454,24 @@ document.write('<scr' + 'ipt src="https://map.qq.com/api/gljs?v=1.exp&libraries=
     }catch(e){}
   }
 
+  function showNoWebGL(){
+    showFallback(isEn()
+      ? "WebGL2 is unavailable in this browser or preview panel. Open the page in system Chrome / Edge with hardware acceleration enabled. Indicators and rankings still work."
+      : "当前浏览器或内置预览窗口未提供 WebGL2，无法初始化底图。请用系统 Chrome / Edge 打开并开启硬件加速；左侧指标与右侧排名仍可正常使用。");
+  }
+
+  function hasWebGL2(){
+    try{
+      const c=document.createElement("canvas");
+      return !!(window.WebGL2RenderingContext && c.getContext("webgl2"));
+    }catch(e){ return false; }
+  }
+
   function initMap(){
+    if (!hasWebGL2()){
+      showNoWebGL();
+      return;
+    }
     if (location.protocol === "file:"){
       showFallback(isEn()
         ? 'Tencent Maps GL JS refuses the <code>file://</code> protocol. Run '
@@ -1500,8 +1517,12 @@ document.write('<scr' + 'ipt src="https://map.qq.com/api/gljs?v=1.exp&libraries=
       window.addEventListener("resize", () => { try{ map.resize(); }catch(e){} });
     }catch(e){
       console.error("[map] init failed", e);
-      showFallback((isEn() ? "Basemap failed to initialise: " : "底图初始化失败：")
-                   + (e && e.message ? e.message : e));
+      const em = e && e.message ? e.message : String(e);
+      if (/webgl|iswebgl2/i.test(em)){
+        showNoWebGL();
+        return;
+      }
+      showFallback((isEn() ? "Basemap failed to initialise: " : "底图初始化失败：") + em);
     }
   }
 

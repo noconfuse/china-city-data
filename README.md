@@ -130,6 +130,21 @@ MAP_KEY=你的key node build.js   # 生成 dist/
 python3 -m http.server 8080 --directory dist
 ```
 
+日常更新站点**不需要手动跑脚本**：推送到 `main` 后 Cloudflare 自动构建部署。
+
+如果暂时没有 GitHub 自动部署，或想手动上传一次：
+
+```bash
+MAP_KEY=你的key ./deploy.sh
+```
+
+脚本会先跑 `node build.js`，再用 Wrangler 上传 `dist/` 到 `china-city-data` 项目
+（首次使用需先 `npx wrangler login`）。`MAP_KEY` 必须作为环境变量提供，不写进仓库。
+
+> 地图需要浏览器支持 WebGL2。WorkBuddy 内置预览窗口和禁用硬件加速的浏览器可能
+> 无法满足，此时页面会给出明确提示；请用系统 Chrome / Edge 打开线上地址，
+> 数据表格与排名不受影响。
+
 ## 许可证
 
 - **代码**：MIT — 见 [LICENSE](LICENSE)
