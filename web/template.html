@@ -196,12 +196,16 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 }
 [data-theme="light"] .gs-val{color:#0e7490}
 
-.head-meta{margin-left:auto;display:flex;align-items:center;gap:20px}
+.head-meta{margin-left:auto;display:flex;align-items:center;gap:20px;flex-wrap:nowrap}
 .head-meta .stat{
   font-family:var(--f-mono);font-size:11.5px;color:var(--txt-2);
   font-variant-numeric:tabular-nums;display:flex;align-items:center;
+  /* 顶栏空间充足时仍折行，是因为这里缺 nowrap：作为 flex 子项被压缩几像素，
+     中文标签和数字就会掉到第二行。锁住不换行、不收缩。 */
+  white-space:nowrap;flex:none;
 }
-.head-meta .stat i{font-style:normal;color:var(--txt-3);margin-right:6px;font-family:var(--f-sans)}
+.head-meta .stat i{font-style:normal;color:var(--txt-3);margin-right:6px;font-family:var(--f-sans);white-space:nowrap;flex:none}
+.head-meta .stat span{white-space:nowrap;flex:none}
 .head-meta .stat.live i::before{
   content:"";display:inline-block;width:5px;height:5px;border-radius:50%;
   background:#34d399;margin-right:5px;vertical-align:1px;
