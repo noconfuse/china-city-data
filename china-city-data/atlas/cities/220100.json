@@ -1,0 +1,67 @@
+{
+  "city_code": "220100",
+  "city": "长春",
+  "province": "吉林省",
+  "tier": "二线",
+  "status": "verified",
+  "period": "2023-12",
+  "scope": "城镇常住居民",
+  "total": 33925.0,
+  "items": {
+    "food": 8304.0,
+    "clothing": 2094.0,
+    "housing": 7743.0,
+    "household": 1702.0,
+    "transport": 5762.0,
+    "edu_culture": 3791.0,
+    "health": 3345.0,
+    "other": 1185.0
+  },
+  "evidence": [
+    {
+      "kind": "db_backfill",
+      "url": "",
+      "file": "",
+      "label": "城镇口径八类（市年鉴）",
+      "finding": "《长春统计年鉴2024》表8-1「2023年城市住户基本情况」，城市住户（城镇）列；八项和 33926 与生活消费支出 33925 差 1 元（0.00003%），属原文舍入；可支配收入 45480。注：长春年鉴最新版为 2024 版（数据年度 2023），2024 年数据尚未出年鉴，故期号为 2023-12。电子版 tjj.changchun.gov.cn/ztlm/tjnj/202505/P020250728514760503670.pdf 第 121-122 页",
+      "checked_at": "2026-10-19T10:09:59+08:00"
+    }
+  ],
+  "attempts": [],
+  "blockers": [],
+  "next_action": "全体居民口径仍未确认：本市年鉴/公报只发城镇·农村分列",
+  "created_at": "2026-10-18T16:12:18+08:00",
+  "updated_at": "2026-10-19T10:09:59+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

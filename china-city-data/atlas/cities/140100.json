@@ -1,0 +1,58 @@
+{
+  "city_code": "140100",
+  "city": "太原",
+  "province": "山西省",
+  "tier": "二线",
+  "status": "probing",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": null,
+  "items": {},
+  "evidence": [],
+  "attempts": [
+    {
+      "date": "2026-10-18",
+      "source": "市统计年鉴",
+      "url": "",
+      "result": "年鉴第六篇「住户调查」仅 4 张表，全部按城镇/农村分列；1-7 主要年份人均水平里的「四、人民生活」也只列城镇居民消费性支出"
+    }
+  ],
+  "blockers": [
+    "年鉴住户调查篇城乡分列，无全体居民"
+  ],
+  "next_action": "查太原调查队是否有全体居民八类专题",
+  "created_at": "2026-10-18T16:12:17+08:00",
+  "updated_at": "2026-10-18T19:51:58+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "yearbook": {
+      "state": "tried_empty",
+      "note": "《太原统计年鉴2025》第六篇住户调查只有 6-1 城镇居民人均可支配收入、6-2 城镇居民人均消费性支出、6-3 农村居民收入、6-4 农村居民消费支出，无全体居民表",
+      "url": ""
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

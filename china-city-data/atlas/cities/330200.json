@@ -1,0 +1,75 @@
+{
+  "city_code": "330200",
+  "city": "宁波",
+  "province": "浙江省",
+  "tier": "新一线",
+  "status": "verified",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": 50652.0,
+  "items": {
+    "clothing": 2282.0,
+    "edu_culture": 5073.0,
+    "food": 13279.0,
+    "health": 3594.0,
+    "household": 2691.0,
+    "housing": 13922.0,
+    "other": 1584.0,
+    "transport": 8227.0
+  },
+  "evidence": [
+    {
+      "kind": "db_backfill",
+      "url": "",
+      "file": "",
+      "label": "库内既有数据回填",
+      "finding": "宁波市统计局进度数据 2025年12月（居民收支）；同数据见国家统计局浙江调查总队《2025年宁波居民消费支出情况分析》 tjj.ningbo.gov.cn/col/col1229850420/art/2026/art_f14ebf17d69242598bfec04f5239e948.html",
+      "checked_at": "2026-10-18T16:12:18+08:00"
+    },
+    {
+      "kind": "db_backfill",
+      "url": "",
+      "file": "",
+      "label": "城镇口径（第二套）已收",
+      "finding": "《浙江统计年鉴2025》表17-24「各市城镇居民人均消费支出情况（2024年）」宁波市行；八项和 53285 vs 总支出 53285（1.00000）；电子版 tjj.zj.gov.cn/col/col1525563/art/2025/art_7953091e51dd43d295acd67166b78d55.html → cn/html/17-24 各市城镇居民人均消费支出情况（2024年）.html",
+      "checked_at": "2026-10-19T02:41:07+08:00"
+    }
+  ],
+  "attempts": [],
+  "blockers": [],
+  "next_action": "",
+  "created_at": "2026-10-18T16:12:18+08:00",
+  "updated_at": "2026-10-19T02:41:07+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

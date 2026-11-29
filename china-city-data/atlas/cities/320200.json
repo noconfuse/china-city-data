@@ -1,0 +1,58 @@
+{
+  "city_code": "320200",
+  "city": "无锡",
+  "province": "江苏省",
+  "tier": "二线",
+  "status": "probing",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": null,
+  "items": {},
+  "evidence": [],
+  "attempts": [
+    {
+      "date": "2026-10-18",
+      "source": "市统计公报",
+      "url": "https://tj.wuxi.gov.cn/doc/2026/05/09/4772420.shtml",
+      "result": "公报「十一、人口、人民生活和社会保障」只给全体居民人均生活消费支出47868与城乡两值，无分项"
+    }
+  ],
+  "blockers": [
+    "公报仅总数"
+  ],
+  "next_action": "查无锡统计年鉴人民生活篇是否含全体居民八类",
+  "created_at": "2026-10-18T16:12:18+08:00",
+  "updated_at": "2026-10-18T18:18:14+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "tried_empty",
+      "note": "2025公报只有全体居民总数47868，无八类",
+      "url": "https://tj.wuxi.gov.cn/doc/2026/05/09/4772420.shtml"
+    },
+    "yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

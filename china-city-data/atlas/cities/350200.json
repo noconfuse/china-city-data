@@ -1,0 +1,84 @@
+{
+  "city_code": "350200",
+  "city": "厦门",
+  "province": "福建省",
+  "tier": "二线",
+  "status": "verified",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": 51352.0,
+  "items": {
+    "food": 14949,
+    "clothing": 2131,
+    "housing": 16019,
+    "household": 2778,
+    "transport": 6238,
+    "edu_culture": 4702,
+    "health": 2862,
+    "other": 1673
+  },
+  "evidence": [
+    {
+      "kind": "survey_team",
+      "url": "https://xm.cnr.cn/yw/20260123/t20260123_527503447.shtml",
+      "file": "",
+      "label": "国统局厦门调查队 2025 居民收支发布（官方媒体转载）",
+      "finding": "全体居民八类齐全，八项和 51352 = 消费支出 51352 完全相等；与市公报总数一致。来源为调查队发布、央广网等官方媒体转载，按新口径（权威发布+可校验）收录",
+      "checked_at": "2026-10-18T20:32:39+08:00"
+    },
+    {
+      "kind": "db_backfill",
+      "url": "",
+      "file": "",
+      "label": "城镇口径（第二套）已收",
+      "finding": "《福建统计年鉴2025》表6-13「设区市城镇居民人均生活消费支出(2024年)」厦门行 tjj.fujian.gov.cn/tongjinianjian/dz2025/zk/ → html/06-13.jpg；macOS Vision OCR（原图放大 2 倍、归一化坐标按 y 容差 0.012 聚类成行）与人工读图逐格一致；八项和 50032 vs 总支出 50031（1.00002）；同期收入见表6-12「设区市城镇居民人均可支配收入(2024年)」html/06-12.jpg",
+      "checked_at": "2026-10-19T02:41:28+08:00"
+    }
+  ],
+  "attempts": [
+    {
+      "date": "2026-10-18",
+      "source": "国家统计局厦门调查队（经官方媒体转载）",
+      "url": "https://xm.cnr.cn/yw/20260123/t20260123_527503447.shtml",
+      "result": "调查队 2025 发布含全体居民完整八类：总额 51352，食品烟酒14949/衣着2131/居住16019/生活用品2778/交通通信6238/教育文娱4702/医疗保健2862/其他1673，八项和=51352 完全相等。但只查到央广网、国际在线、福建网络广播电视台等官方媒体转载，未找到 gov.cn 原文"
+    }
+  ],
+  "blockers": [
+    "数值齐全且恒等式成立，但来源为官方媒体转载而非 gov.cn 原文，按红线暂不入库"
+  ],
+  "next_action": "等 2026 期；可补查 stats.gov.cn 调查队子站原文",
+  "created_at": "2026-10-18T16:12:18+08:00",
+  "updated_at": "2026-10-19T02:41:28+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "tried_empty",
+      "note": "2025公报只有全体居民总数 51352 与城乡两值，无八类",
+      "url": "https://www.xm.gov.cn/zjxm/gmjjhshfz/"
+    },
+    "yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "tried_ok",
+      "note": "调查队 2025 收支发布含全体居民完整八类（八项和=总数），经官方媒体转载",
+      "url": "https://xm.cnr.cn/yw/20260123/t20260123_527503447.shtml"
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

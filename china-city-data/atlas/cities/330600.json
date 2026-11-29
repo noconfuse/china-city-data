@@ -1,0 +1,83 @@
+{
+  "city_code": "330600",
+  "city": "绍兴",
+  "province": "浙江省",
+  "tier": "二线",
+  "status": "verified",
+  "period": "2024-12",
+  "scope": "城镇常住居民",
+  "total": 52702.0,
+  "items": {
+    "food": 13813.0,
+    "clothing": 3752.0,
+    "housing": 13625.0,
+    "household": 2397.0,
+    "transport": 8202.0,
+    "edu_culture": 6010.0,
+    "health": 3490.0,
+    "other": 1412.0
+  },
+  "evidence": [
+    {
+      "kind": "db_backfill",
+      "url": "",
+      "file": "",
+      "label": "城镇口径八类（省年鉴分市表）",
+      "finding": "《浙江统计年鉴2025》表17-24「各市城镇居民人均消费支出情况（2024年）」绍兴市行；八项和 52701 vs 总支出 52702（0.99998）；电子版 tjj.zj.gov.cn/col/col1525563/art/2025/art_7953091e51dd43d295acd67166b78d55.html → cn/html/17-24 各市城镇居民人均消费支出情况（2024年）.html",
+      "checked_at": "2026-10-19T02:41:14+08:00"
+    }
+  ],
+  "attempts": [
+    {
+      "date": "2026-10-18",
+      "source": "市统计公报",
+      "url": "",
+      "result": "公报表9「城乡居民收入」仅人均可支配收入四项与人均生活消费支出总数49810；统计月报「人民生活」也只有总数，无八类"
+    },
+    {
+      "date": "2026-10-18",
+      "source": "市统计公报",
+      "url": "",
+      "result": "公报表9 仅收入四项与消费支出总数49810；统计月报人民生活也只有总数"
+    }
+  ],
+  "blockers": [
+    "公报与月报均只给总数",
+    "公报与月报均只给总数"
+  ],
+  "next_action": "全体居民口径仍未确认：本市年鉴/公报只发城镇·农村分列，暂无全体居民八类",
+  "created_at": "2026-10-18T16:12:18+08:00",
+  "updated_at": "2026-10-19T02:41:14+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "tried_empty",
+      "note": "2025公报表9 只有收入四项+消费支出总数49810，无八类；统计月报「人民生活」同样只有总数",
+      "url": "https://www.sx.gov.cn/col/col1229693247/art/2026/art_5b7446607d4a371944c76dd3b96420e9.html"
+    },
+    "yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

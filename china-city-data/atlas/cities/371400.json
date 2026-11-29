@@ -1,0 +1,51 @@
+{
+  "city_code": "371400",
+  "city": "德州",
+  "province": "山东省",
+  "tier": "三线",
+  "status": "verified",
+  "period": "2024-12",
+  "scope": "全体居民",
+  "total": 19324,
+  "items": {
+    "food": 5821,
+    "clothing": 1252,
+    "housing": 4763,
+    "household": 991,
+    "transport": 2885,
+    "edu_culture": 1717,
+    "health": 1592,
+    "other": 304
+  },
+  "evidence": [
+    {
+      "kind": "yearbook_scan_ocr",
+      "url": "http://tjj.shandong.gov.cn/tjnj/nj2025/zk/html/10-18.jpg",
+      "file": "atlas/evidence/_sd/sd-tjnj2025-10-18.jpg",
+      "label": "《山东统计年鉴2025》表10-18 各市全体居民人均收支情况（2024年）",
+      "finding": "全体居民列完整八类，八项和 19325 vs 消费支出 19324；macOS Vision OCR，tesseract 对照更差（6/5 混淆），已用恒等式确认 Vision 正确",
+      "checked_at": "2026-10-18T16:26:22+08:00"
+    }
+  ],
+  "attempts": [],
+  "blockers": [],
+  "next_action": "",
+  "created_at": "2026-10-18T16:12:19+08:00",
+  "updated_at": "2026-10-18T16:26:22+08:00",
+  "periods": {
+    "2024-12": {
+      "total": 19324,
+      "items": {
+        "food": 5821,
+        "clothing": 1252,
+        "housing": 4763,
+        "household": 991,
+        "transport": 2885,
+        "edu_culture": 1717,
+        "health": 1592,
+        "other": 304
+      },
+      "source": "province_yearbook"
+    }
+  }
+}

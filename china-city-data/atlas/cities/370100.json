@@ -1,0 +1,60 @@
+{
+  "city_code": "370100",
+  "city": "济南",
+  "province": "山东省",
+  "tier": "二线",
+  "status": "verified",
+  "period": "2024-12",
+  "scope": "全体居民",
+  "total": 32922,
+  "items": {
+    "food": 8093,
+    "clothing": 1809,
+    "housing": 9435,
+    "household": 2324,
+    "transport": 4438,
+    "edu_culture": 3480,
+    "health": 2625,
+    "other": 718
+  },
+  "evidence": [
+    {
+      "kind": "yearbook_scan_ocr",
+      "url": "http://tjj.shandong.gov.cn/tjnj/nj2025/zk/html/10-18.jpg",
+      "file": "atlas/evidence/_sd/sd-tjnj2025-10-18.jpg",
+      "label": "《山东统计年鉴2025》表10-18 各市全体居民人均收支情况（2024年）",
+      "finding": "全体居民列完整八类，八项和 32922 vs 消费支出 32922；macOS Vision OCR，tesseract 对照更差（6/5 混淆），已用恒等式确认 Vision 正确",
+      "checked_at": "2026-10-18T16:26:21+08:00"
+    }
+  ],
+  "attempts": [
+    {
+      "date": "2026-10-18",
+      "source": "市统计公报",
+      "url": "https://jntj.jinan.gov.cn/col/col18254/art/2026/art_7dc3135bb2209f961b3c65baa8ab3d2d.html",
+      "result": "公报仅给人均可支配收入（全体56961/城镇68128/农村28653），未给消费支出总数与分项；注意表1「八大类」是CPI价格涨跌幅度，不是支出金额，不可混用"
+    }
+  ],
+  "blockers": [
+    "公报无消费支出分项"
+  ],
+  "next_action": "",
+  "created_at": "2026-10-18T16:12:19+08:00",
+  "updated_at": "2026-10-18T16:26:21+08:00",
+  "periods": {
+    "2024-12": {
+      "total": 32922,
+      "items": {
+        "food": 8093,
+        "clothing": 1809,
+        "housing": 9435,
+        "household": 2324,
+        "transport": 4438,
+        "edu_culture": 3480,
+        "health": 2625,
+        "other": 718
+      },
+      "source": "province_yearbook"
+    }
+  }
+}

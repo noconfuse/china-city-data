@@ -1,0 +1,33 @@
+{
+  "city_code": "441900",
+  "city": "东莞",
+  "province": "广东省",
+  "tier": "新一线",
+  "status": "verified",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": 42932,
+  "items": {
+    "food": 13814,
+    "clothing": 2217,
+    "housing": 8885,
+    "household": 2379,
+    "transport": 6868,
+    "edu_culture": 5364,
+    "health": 2078,
+    "other": 1326
+  },
+  "evidence": [],
+  "attempts": [
+    {
+      "date": "2026-10-18",
+      "source": "市统计公报",
+      "url": "https://tjj.dg.gov.cn/tjzl/tjgb/content/post_4537415.html",
+      "result": "2025 年公报「图5 全市居民人均消费支出及构成」饼图扇区自带金额，macOS Vision OCR 读出：八项和 42931 vs 总数 42932（差 1 元，四舍五入）；占比合计 32.2+5.2+20.7+5.5+16.0+12.5+4.8+3.1=100.0"
+    }
+  ],
+  "blockers": [],
+  "next_action": "",
+  "created_at": "2026-10-18T16:12:20+08:00",
+  "updated_at": "2026-10-18T17:32:26+08:00"
+}

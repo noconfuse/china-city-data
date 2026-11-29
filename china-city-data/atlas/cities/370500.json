@@ -1,0 +1,59 @@
+{
+  "city_code": "370500",
+  "city": "东营",
+  "province": "山东省",
+  "tier": "四线",
+  "status": "verified",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": 32845.0,
+  "items": {
+    "clothing": 2731.0,
+    "edu_culture": 3805.0,
+    "food": 8230.0,
+    "health": 2416.0,
+    "household": 1891.0,
+    "housing": 6619.0,
+    "other": 664.0,
+    "transport": 6488.0
+  },
+  "evidence": [
+    {
+      "kind": "db_backfill",
+      "url": "",
+      "file": "",
+      "label": "库内既有数据回填",
+      "finding": "《2025年东营市国民经济和社会发展统计公报》第十节 表4 2025年居民人均消费支出及增长速度 dongying.gov.cn/art/2026/3/30/art_307731_10381311.html",
+      "checked_at": "2026-10-18T16:12:19+08:00"
+    },
+    {
+      "kind": "yearbook_scan_ocr",
+      "url": "http://tjj.shandong.gov.cn/tjnj/nj2025/zk/html/10-18.jpg",
+      "file": "atlas/evidence/_sd/sd-tjnj2025-10-18.jpg",
+      "label": "《山东统计年鉴2025》表10-18 各市全体居民人均收支情况（2024年）",
+      "finding": "全体居民列完整八类，八项和 31666 vs 消费支出 31666；macOS Vision OCR，tesseract 对照更差（6/5 混淆），已用恒等式确认 Vision 正确",
+      "checked_at": "2026-10-18T16:26:21+08:00"
+    }
+  ],
+  "attempts": [],
+  "blockers": [],
+  "next_action": "",
+  "created_at": "2026-10-18T16:12:19+08:00",
+  "updated_at": "2026-10-18T16:26:21+08:00",
+  "periods": {
+    "2024-12": {
+      "total": 31666,
+      "items": {
+        "food": 8017,
+        "clothing": 2665,
+        "housing": 6354,
+        "household": 1802,
+        "transport": 6169,
+        "edu_culture": 3652,
+        "health": 2374,
+        "other": 633
+      },
+      "source": "province_yearbook"
+    }
+  }
+}

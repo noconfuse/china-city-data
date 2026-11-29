@@ -1,0 +1,84 @@
+{
+  "city_code": "330100",
+  "city": "杭州",
+  "province": "浙江省",
+  "tier": "新一线",
+  "status": "verified",
+  "period": "2024-12",
+  "scope": "全体居民",
+  "total": 52996.0,
+  "items": {
+    "food": 12876,
+    "clothing": 2481,
+    "housing": 14974,
+    "household": 2749,
+    "transport": 8487,
+    "edu_culture": 5777,
+    "health": 3786,
+    "other": 1867
+  },
+  "evidence": [
+    {
+      "kind": "yearbook",
+      "url": "https://tjj.hangzhou.gov.cn/col/col1229453592/art/2025/art_943378ef0b444f0a9793a71fca3c8b9d.html",
+      "file": "atlas/evidence/330100/13-01居民家庭人均收入支出（2022-2024年）.xls",
+      "label": "杭州统计年鉴2025 表13-01（Excel）",
+      "finding": "全体居民列含完整八类，2022-2024 三年齐全。2024 年八项和 52997 vs 总支出 52996（差1，四舍五入）；2022 年完全相等 46440。已收录 2024 期",
+      "checked_at": "2026-10-18T18:10:40+08:00"
+    },
+    {
+      "kind": "db_backfill",
+      "url": "",
+      "file": "",
+      "label": "城镇口径（第二套）已收",
+      "finding": "《浙江统计年鉴2025》表17-24「各市城镇居民人均消费支出情况（2024年）」杭州市行；八项和 56878 vs 总支出 56878（1.00000）；电子版 tjj.zj.gov.cn/col/col1525563/art/2025/art_7953091e51dd43d295acd67166b78d55.html → cn/html/17-24 各市城镇居民人均消费支出情况（2024年）.html",
+      "checked_at": "2026-10-19T02:41:05+08:00"
+    }
+  ],
+  "attempts": [
+    {
+      "date": "2026-10-18",
+      "source": "年度数据-人民生活",
+      "url": "https://tjj.hangzhou.gov.cn/col/col1229453450/art/2026/art_3d4cacf3d59741e198644dd9f7e5224f.html",
+      "result": "统计局「年度数据 → 7、人民生活」PDF 只给 6 行总数：全市居民人均可支配收入 80017、人均消费支出 55592（+4.9%），另有城镇 59484 / 农村 40047，**无八类分项**。此前 OCR 公报「表6」得到同样结论（那份表只有收入四项+消费支出总数）。杭州市级公开渠道确认无八类"
+    }
+  ],
+  "blockers": [
+    "公报与年度数据均只给总数"
+  ],
+  "next_action": "等《杭州统计年鉴2026》（通常12月发）补 2025 期；2025 公报仅有总数",
+  "created_at": "2026-10-18T16:12:18+08:00",
+  "updated_at": "2026-10-19T02:41:05+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "tried_empty",
+      "note": "公报表6 为图片，OCR 后只有收入四项+消费支出总数 55592，无八类",
+      "url": "https://tjj.hangzhou.gov.cn/col/col1229279682/art/2026/art_99cf56b3747b44b492375d4b4d4943d3.html"
+    },
+    "yearbook": {
+      "state": "tried_ok",
+      "note": "年鉴2025 表13-01 有全体居民完整八类（2022-2024），已收 2024 期",
+      "url": "https://tjj.hangzhou.gov.cn/col/col1229453592/art/2025/art_943378ef0b444f0a9793a71fca3c8b9d.html"
+    },
+    "people_bulletin": {
+      "state": "tried_empty",
+      "note": "2025年度人民生活公报只有三个总数（全体/城镇/农村），无分项",
+      "url": "https://tjj.hangzhou.gov.cn/col/col1229279682/art/2026/art_472899eb52594d469a47ce451ebdcb74.html"
+    },
+    "annual_data": {
+      "state": "tried_empty",
+      "note": "年度数据「7、人民生活」只有6行总数",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

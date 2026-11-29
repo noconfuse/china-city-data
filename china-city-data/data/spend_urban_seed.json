@@ -1,0 +1,3646 @@
+{
+  "_readme": [
+    "城镇常住居民口径的八大类消费支出 —— 与 spend_seed.json（全体居民）并列的第二套口径。",
+    "2026-10-18 用户拍板「双口径并列」：全体居民为主口径，城镇常住居民作独立标注口径。",
+    "两套口径在库里用不同 metric_code（spend.* / spend_urban.*），数据层就不可能混排。",
+    "每条都必须带 url 与表号，便于复核。禁止任何推算、插补、跨口径合并。",
+    "caliber 固定写 urban；period 一律 YYYY-12 表示全年。",
+    "items 缺任何一类即整条不入库（复用 import_spend.py 的完整性硬校验 ±2%）。"
+  ],
+  "cities": {
+    "长沙": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《长沙统计年鉴-2025》第七章 人民生活（书页801-802 / PDF第115-116页）。载体：整本 PDF（336页 / 6.3MB，**有文本层**，pypdf 直抽；已用 unicodedata.normalize('NFKC') 归一化，未做四舍五入改动）。文本层原文存证 atlas/evidence/430100/。表7-5「城镇居民分区、县(市)家庭人均消费支出情况(2024年)」首列「长沙」即全市城镇口径；表内第一类为「食品烟酒」（一、），即住户调查八大类中的食品烟酒，对应 metric food。校验：①八项和 12936+2797+7945+3188+5772+10122+3335+1106=47201，与「人均消费支出」47201 完全相等（差 0 元）；②同表 7-4「城镇居民分区、县(市)家庭人均可支配收入情况(2024年)」全市列：可支配收入 69658 = 工资性 39364 + 经营净 9277 + 财产净 8096 + 转移净 12921，合计完全相等；③《长沙市2024年国民经济和社会发展统计公报》载「全年城镇居民人均可支配收入69658元，比上年增长3.5%。其中，人均工资性收入39364元，增长5.1%；人均经营净收入9277元，增长5.5%；人均财产净收入8096元，下降5.0%；人均转移净收入12921元，增长3.3%。城镇居民人均消费支出47201元，增长4.7%。在城镇居民消费分类中，食品烟酒人均消费12936元，增长9.6%；衣着人均消费2797元，增长0.4%；居住人均消费7945元，下降5.1%；生活用品及服务人均消费3188元，下降2.9%；交通通信人均消费5772元，增长13.3%」——六项逐项与本表一致；④国家统计局湖南调查总队《2024年长沙市居民人均可支配收入和消费(分季度)》载全年「城镇居民人均消费支出 47201 增速4.7%」「城镇居民人均可支配收入 69658 增速3.5%」，并载全体居民人均可支配收入 63660、人均消费支出 43515，交叉印证本表城镇口径；⑤用公报增速反算上年列：可支配收入 69658/1.035=67308（表7-2 历年序列 2023 年 67276，差 32 元为四舍五入）、消费支出 47201/1.047=45082，表7-3 历年序列 2023 年 45087，吻合。本册第7章只发城镇与农村两套消费分类，无全体居民八类，故仅入 spend_urban.*。",
+      "total": 47201,
+      "items": {
+        "food": 12936,
+        "clothing": 2797,
+        "housing": 7945,
+        "household": 3188,
+        "transport": 5772,
+        "edu_culture": 10122,
+        "health": 3335,
+        "other": 1106
+      },
+      "income": 69658
+    },
+    "武汉": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《武汉统计年鉴-2025》第十篇 人民生活（书页582-583 / PDF第302-303页）。载体：整本 PDF（380页 / 29.4MB，**有文本层**，pypdf 直抽；该册表为中英对照排版，**数字在文本层中逐位分隔（如「5 0 3 6 2」）**，故按书页号定位后用 pdftoppm 300dpi 渲染读图核对，原图存证 atlas/evidence/420100/）。表10-4「城镇居民家庭基本情况(2020-2024年)」与表10-5「城镇常住居民家庭平均每人每年收支情况(2020-2024年)」、表10-6「城镇常住居民家庭平均每人每年消费支出(2020-2024年)」均为城镇常住居民口径，取 2024 年列。表内第一类为「1.食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。校验：①八项和 11675+2693+10135+2249+5508+5365+3398+1033=42056，与表10-4/10-5「人均消费支出」42056 完全相等（差 0 元）；②可支配收入 64346 = 工资性 38230 + 经营净 6311 + 财产净 6806 + 转移净 12999，合计完全相等；③市统计局《2024年武汉市国民经济和社会发展统计公报》载「全年全市居民人均可支配收入59732元，比上年增长4.6%。按常住地分，城镇居民人均可支配收入64346元，增长4.3%；农村居民人均可支配收入33529元，增长6.2%。全市居民人均消费支出39625元，比上年增长3.3%。按常住地分，城镇居民人均消费支出42056元，增长3.4%；农村居民人均消费支出26312元，增长2.1%」，逐项一致；④用公报增速反算本表上年列：可支配收入 61693→64346 = +4.30%→公报 4.3%、消费支出 40673→42056 = +3.40%→公报 3.4%，全部命中；⑤《武汉都市圈年鉴(2025)》黄冈市条与本表口径表述一致（均为「城镇常住居民」）。本册只发城镇口径消费八类（农村八类另表），故仅入 spend_urban.*。",
+      "total": 42056,
+      "items": {
+        "food": 11675,
+        "clothing": 2693,
+        "housing": 10135,
+        "household": 2249,
+        "transport": 5508,
+        "edu_culture": 5365,
+        "health": 3398,
+        "other": 1033
+      },
+      "income": 64346
+    },
+    "成都": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《成都统计年鉴2025》表7-4「城镇居民家庭人均消费性支出情况」2024年列 cdstats.chengdu.gov.cn/cdstjj/c181531/2025-12/31/db74e2d3be5d4814b9bd78761ecb5d35/files/95fdcb1360574e13998e013999acbd2d.pdf 第110页",
+      "total": 35233.7,
+      "items": {
+        "food": 10942.58,
+        "clothing": 2189.19,
+        "housing": 8212.36,
+        "household": 1898.21,
+        "transport": 4532.07,
+        "edu_culture": 3647.95,
+        "health": 2717.35,
+        "other": 1093.98
+      }
+    },
+    "沈阳": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《沈阳统计年鉴2025》表11-2「城镇居民人均主要收支分项指标（2024年）」tjj.shenyang.gov.cn/sjfb/ndsj/202512/P020260119354584380580.pdf 第235-236页（与表11-1「城镇居民人均主要收支指标」2024年列互证一致）",
+      "total": 42829,
+      "items": {
+        "food": 13323,
+        "clothing": 3320,
+        "housing": 6648,
+        "household": 2912,
+        "transport": 7164,
+        "edu_culture": 4297,
+        "health": 2860,
+        "other": 2305
+      }
+    },
+    "福州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《福州统计年鉴2025》表12-4「城镇居民人均收支情况」2024年列 www.fuzhou.gov.cn/book/fztjnj/2025tjnj/zk/html/12-04.jpg；与《福建统计年鉴2025》表6-13「设区市城镇居民人均生活消费支出(2024年)」福州市行逐项完全一致（双源互证）；收入 60758 取自表6-12「设区市城镇居民人均可支配收入(2024年)」",
+      "total": 41510,
+      "items": {
+        "food": 12483,
+        "clothing": 1977,
+        "housing": 13164,
+        "household": 2038,
+        "transport": 4776,
+        "edu_culture": 4207,
+        "health": 1813,
+        "other": 1051
+      },
+      "income": 60758
+    },
+    "昆明": {
+      "caliber": "urban",
+      "period": "2023-12",
+      "source": "stats_yearbook",
+      "source_ref": "《昆明统计年鉴2024》表8-1「居民收支情况(2023年)」城镇居民列 tjj.km.gov.cn/2024tjnj/2024_files/2024tjnj/html/0801.jpg（表名不带口径，列头才是城镇/农村两列）；八项和 42765 与总支出 42764 差 1 元",
+      "total": 42764,
+      "items": {
+        "food": 12476,
+        "clothing": 2822,
+        "housing": 8292,
+        "household": 2747,
+        "transport": 4936,
+        "edu_culture": 5619,
+        "health": 4187,
+        "other": 1686
+      }
+    },
+    "无锡": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《无锡统计年鉴2025》表3-8「城镇常住居民家庭支出情况（2023-2024年）」2024年列 tj.wuxi.gov.cn/uploadfiles/202609/04/2026090416420765989627.pdf 第46页；八项和 50279 = 生活消费支出 50279 完全相等",
+      "total": 50279,
+      "items": {
+        "food": 13325,
+        "clothing": 3117,
+        "housing": 11564,
+        "household": 2665,
+        "transport": 8296,
+        "edu_culture": 6838,
+        "health": 2765,
+        "other": 1709
+      }
+    },
+    "南京": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《江苏统计年鉴2025》表5-17「分地区城镇常住居民家庭基本情况(2024)」南京市列 tj.jiangsu.gov.cn/2025/nj05/人民生活电子表格链接.xlsx；八项和校验通过",
+      "total": 47916,
+      "items": {
+        "food": 12234,
+        "clothing": 3067,
+        "housing": 10960,
+        "household": 2894,
+        "transport": 6585,
+        "edu_culture": 7477,
+        "health": 3086,
+        "other": 1613
+      }
+    },
+    "徐州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《江苏统计年鉴2025》表5-17「分地区城镇常住居民家庭基本情况(2024)」徐州市列 tj.jiangsu.gov.cn/2025/nj05/人民生活电子表格链接.xlsx；八项和校验通过",
+      "total": 28378,
+      "items": {
+        "food": 8301,
+        "clothing": 2096,
+        "housing": 5530,
+        "household": 2020,
+        "transport": 4075,
+        "edu_culture": 3560,
+        "health": 2014,
+        "other": 782
+      }
+    },
+    "常州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《江苏统计年鉴2025》表5-17「分地区城镇常住居民家庭基本情况(2024)」常州市列 tj.jiangsu.gov.cn/2025/nj05/人民生活电子表格链接.xlsx；八项和校验通过",
+      "total": 42958,
+      "items": {
+        "food": 11203,
+        "clothing": 2776,
+        "housing": 8403,
+        "household": 2338,
+        "transport": 7153,
+        "edu_culture": 6853,
+        "health": 2802,
+        "other": 1430
+      }
+    },
+    "苏州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《江苏统计年鉴2025》表5-17「分地区城镇常住居民家庭基本情况(2024)」苏州市列 tj.jiangsu.gov.cn/2025/nj05/人民生活电子表格链接.xlsx；八项和校验通过",
+      "total": 52677,
+      "items": {
+        "food": 13805,
+        "clothing": 2737,
+        "housing": 12693,
+        "household": 2806,
+        "transport": 8960,
+        "edu_culture": 7549,
+        "health": 2645,
+        "other": 1483
+      }
+    },
+    "南通": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《江苏统计年鉴2025》表5-17「分地区城镇常住居民家庭基本情况(2024)」南通市列 tj.jiangsu.gov.cn/2025/nj05/人民生活电子表格链接.xlsx；八项和校验通过",
+      "total": 39621,
+      "items": {
+        "food": 11304,
+        "clothing": 2599,
+        "housing": 9002,
+        "household": 2286,
+        "transport": 5725,
+        "edu_culture": 4818,
+        "health": 2615,
+        "other": 1272
+      }
+    },
+    "连云港": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《江苏统计年鉴2025》表5-17「分地区城镇常住居民家庭基本情况(2024)」连云港市列 tj.jiangsu.gov.cn/2025/nj05/人民生活电子表格链接.xlsx；八项和校验通过",
+      "total": 29559,
+      "items": {
+        "food": 9285,
+        "clothing": 2072,
+        "housing": 6042,
+        "household": 1747,
+        "transport": 3310,
+        "edu_culture": 4576,
+        "health": 1751,
+        "other": 776
+      }
+    },
+    "淮安": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《江苏统计年鉴2025》表5-17「分地区城镇常住居民家庭基本情况(2024)」淮安市列 tj.jiangsu.gov.cn/2025/nj05/人民生活电子表格链接.xlsx；八项和校验通过",
+      "total": 27195,
+      "items": {
+        "food": 8337,
+        "clothing": 1953,
+        "housing": 5830,
+        "household": 1676,
+        "transport": 3831,
+        "edu_culture": 3185,
+        "health": 1609,
+        "other": 776
+      }
+    },
+    "盐城": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《江苏统计年鉴2025》表5-17「分地区城镇常住居民家庭基本情况(2024)」盐城市列 tj.jiangsu.gov.cn/2025/nj05/人民生活电子表格链接.xlsx；八项和校验通过",
+      "total": 28150,
+      "items": {
+        "food": 8011,
+        "clothing": 2114,
+        "housing": 5707,
+        "household": 1712,
+        "transport": 4087,
+        "edu_culture": 3478,
+        "health": 2204,
+        "other": 837
+      }
+    },
+    "扬州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《江苏统计年鉴2025》表5-17「分地区城镇常住居民家庭基本情况(2024)」扬州市列 tj.jiangsu.gov.cn/2025/nj05/人民生活电子表格链接.xlsx；八项和校验通过",
+      "total": 35572,
+      "items": {
+        "food": 10245,
+        "clothing": 2703,
+        "housing": 8434,
+        "household": 2022,
+        "transport": 4280,
+        "edu_culture": 5136,
+        "health": 1825,
+        "other": 927
+      }
+    },
+    "镇江": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《江苏统计年鉴2025》表5-17「分地区城镇常住居民家庭基本情况(2024)」镇江市列 tj.jiangsu.gov.cn/2025/nj05/人民生活电子表格链接.xlsx；八项和校验通过",
+      "total": 39695,
+      "items": {
+        "food": 11491,
+        "clothing": 2701,
+        "housing": 8165,
+        "household": 2231,
+        "transport": 6064,
+        "edu_culture": 5705,
+        "health": 1897,
+        "other": 1441
+      }
+    },
+    "泰州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《江苏统计年鉴2025》表5-17「分地区城镇常住居民家庭基本情况(2024)」泰州市列 tj.jiangsu.gov.cn/2025/nj05/人民生活电子表格链接.xlsx；八项和校验通过",
+      "total": 37600,
+      "items": {
+        "food": 10542,
+        "clothing": 2444,
+        "housing": 7816,
+        "household": 1851,
+        "transport": 5454,
+        "edu_culture": 5022,
+        "health": 2795,
+        "other": 1676
+      }
+    },
+    "宿迁": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《江苏统计年鉴2025》表5-17「分地区城镇常住居民家庭基本情况(2024)」宿迁市列 tj.jiangsu.gov.cn/2025/nj05/人民生活电子表格链接.xlsx；八项和校验通过",
+      "total": 24912,
+      "items": {
+        "food": 7351,
+        "clothing": 2053,
+        "housing": 4336,
+        "household": 1842,
+        "transport": 2760,
+        "edu_culture": 4324,
+        "health": 1678,
+        "other": 568
+      }
+    },
+    "郑州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《河南统计年鉴2025》表10-10「各市城镇居民家庭消费支出情况(2024年)」郑州市行 tjj.henan.gov.cn/tjfw/tjcbw/tjnj/ → oss.henan.gov.cn/.../tjnj/2025/zk/html/1010.jpg；macOS Vision OCR 按坐标聚类读数，八项和校验通过",
+      "total": 33644,
+      "items": {
+        "food": 8224,
+        "clothing": 2083,
+        "housing": 9685,
+        "household": 1963,
+        "transport": 3985,
+        "edu_culture": 3780,
+        "health": 2998,
+        "other": 925
+      }
+    },
+    "开封": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《河南统计年鉴2025》表10-10「各市城镇居民家庭消费支出情况(2024年)」开封市行 tjj.henan.gov.cn/tjfw/tjcbw/tjnj/ → oss.henan.gov.cn/.../tjnj/2025/zk/html/1010.jpg；macOS Vision OCR 按坐标聚类读数，八项和校验通过",
+      "total": 25999,
+      "items": {
+        "food": 8389,
+        "clothing": 2105,
+        "housing": 5300,
+        "household": 1845,
+        "transport": 2794,
+        "edu_culture": 2624,
+        "health": 2226,
+        "other": 716
+      }
+    },
+    "洛阳": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《河南统计年鉴2025》表10-10「各市城镇居民家庭消费支出情况(2024年)」洛阳市行 tjj.henan.gov.cn/tjfw/tjcbw/tjnj/ → oss.henan.gov.cn/.../tjnj/2025/zk/html/1010.jpg；macOS Vision OCR 按坐标聚类读数，八项和校验通过",
+      "total": 32886,
+      "items": {
+        "food": 8903,
+        "clothing": 2175,
+        "housing": 7013,
+        "household": 2268,
+        "transport": 4269,
+        "edu_culture": 3584,
+        "health": 3725,
+        "other": 951
+      }
+    },
+    "平顶山": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《河南统计年鉴2025》表10-10「各市城镇居民家庭消费支出情况(2024年)」平顶山市行 tjj.henan.gov.cn/tjfw/tjcbw/tjnj/ → oss.henan.gov.cn/.../tjnj/2025/zk/html/1010.jpg；macOS Vision OCR 按坐标聚类读数，八项和校验通过",
+      "total": 24456,
+      "items": {
+        "food": 8209,
+        "clothing": 1812,
+        "housing": 4690,
+        "household": 1715,
+        "transport": 2489,
+        "edu_culture": 2512,
+        "health": 2222,
+        "other": 807
+      }
+    },
+    "安阳": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《河南统计年鉴2025》表10-10「各市城镇居民家庭消费支出情况(2024年)」安阳市行 tjj.henan.gov.cn/tjfw/tjcbw/tjnj/ → oss.henan.gov.cn/.../tjnj/2025/zk/html/1010.jpg；macOS Vision OCR 按坐标聚类读数，八项和校验通过",
+      "total": 21938,
+      "items": {
+        "food": 5924,
+        "clothing": 1481,
+        "housing": 5643,
+        "household": 1268,
+        "transport": 2583,
+        "edu_culture": 2829,
+        "health": 1704,
+        "other": 505
+      }
+    },
+    "鹤壁": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《河南统计年鉴2025》表10-10「各市城镇居民家庭消费支出情况(2024年)」鹤壁市行 tjj.henan.gov.cn/tjfw/tjcbw/tjnj/ → oss.henan.gov.cn/.../tjnj/2025/zk/html/1010.jpg；macOS Vision OCR 按坐标聚类读数，八项和校验通过",
+      "total": 24641,
+      "items": {
+        "food": 7253,
+        "clothing": 1765,
+        "housing": 4247,
+        "household": 1765,
+        "transport": 3317,
+        "edu_culture": 2495,
+        "health": 2820,
+        "other": 978
+      }
+    },
+    "新乡": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《河南统计年鉴2025》表10-10「各市城镇居民家庭消费支出情况(2024年)」新乡市行 tjj.henan.gov.cn/tjfw/tjcbw/tjnj/ → oss.henan.gov.cn/.../tjnj/2025/zk/html/1010.jpg；macOS Vision OCR 按坐标聚类读数，八项和校验通过",
+      "total": 25848,
+      "items": {
+        "food": 7131,
+        "clothing": 1780,
+        "housing": 5527,
+        "household": 1667,
+        "transport": 3336,
+        "edu_culture": 3252,
+        "health": 2499,
+        "other": 657
+      }
+    },
+    "焦作": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《河南统计年鉴2025》表10-10「各市城镇居民家庭消费支出情况(2024年)」焦作市行 tjj.henan.gov.cn/tjfw/tjcbw/tjnj/ → oss.henan.gov.cn/.../tjnj/2025/zk/html/1010.jpg；macOS Vision OCR 按坐标聚类读数，八项和校验通过",
+      "total": 27871,
+      "items": {
+        "food": 7171,
+        "clothing": 2099,
+        "housing": 5994,
+        "household": 2173,
+        "transport": 3792,
+        "edu_culture": 2999,
+        "health": 2669,
+        "other": 974
+      }
+    },
+    "濮阳": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《河南统计年鉴2025》表10-10「各市城镇居民家庭消费支出情况(2024年)」濮阳市行 tjj.henan.gov.cn/tjfw/tjcbw/tjnj/ → oss.henan.gov.cn/.../tjnj/2025/zk/html/1010.jpg；macOS Vision OCR 按坐标聚类读数，八项和校验通过",
+      "total": 23043,
+      "items": {
+        "food": 6076,
+        "clothing": 1539,
+        "housing": 5433,
+        "household": 1267,
+        "transport": 2408,
+        "edu_culture": 4505,
+        "health": 1518,
+        "other": 298
+      }
+    },
+    "许昌": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《河南统计年鉴2025》表10-10「各市城镇居民家庭消费支出情况(2024年)」许昌市行 tjj.henan.gov.cn/tjfw/tjcbw/tjnj/ → oss.henan.gov.cn/.../tjnj/2025/zk/html/1010.jpg；macOS Vision OCR 按坐标聚类读数，八项和校验通过",
+      "total": 24923,
+      "items": {
+        "food": 7521,
+        "clothing": 1829,
+        "housing": 4680,
+        "household": 1473,
+        "transport": 3342,
+        "edu_culture": 3636,
+        "health": 1682,
+        "other": 761
+      }
+    },
+    "漯河": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《河南统计年鉴2025》表10-10「各市城镇居民家庭消费支出情况(2024年)」漯河市行 tjj.henan.gov.cn/tjfw/tjcbw/tjnj/ → oss.henan.gov.cn/.../tjnj/2025/zk/html/1010.jpg；macOS Vision OCR 按坐标聚类读数，八项和校验通过",
+      "total": 28077,
+      "items": {
+        "food": 9570,
+        "clothing": 2501,
+        "housing": 5050,
+        "household": 2231,
+        "transport": 2846,
+        "edu_culture": 3161,
+        "health": 1859,
+        "other": 859
+      }
+    },
+    "三门峡": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《河南统计年鉴2025》表10-10「各市城镇居民家庭消费支出情况(2024年)」三门峡市行 tjj.henan.gov.cn/tjfw/tjcbw/tjnj/ → oss.henan.gov.cn/.../tjnj/2025/zk/html/1010.jpg；macOS Vision OCR 按坐标聚类读数，八项和校验通过",
+      "total": 26388,
+      "items": {
+        "food": 8131,
+        "clothing": 2069,
+        "housing": 5016,
+        "household": 1748,
+        "transport": 3525,
+        "edu_culture": 2794,
+        "health": 2196,
+        "other": 911
+      }
+    },
+    "南阳": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《河南统计年鉴2025》表10-10「各市城镇居民家庭消费支出情况(2024年)」南阳市行 tjj.henan.gov.cn/tjfw/tjcbw/tjnj/ → oss.henan.gov.cn/.../tjnj/2025/zk/html/1010.jpg；macOS Vision OCR 按坐标聚类读数，八项和校验通过",
+      "total": 26088,
+      "items": {
+        "food": 8394,
+        "clothing": 2066,
+        "housing": 5514,
+        "household": 1881,
+        "transport": 2922,
+        "edu_culture": 2981,
+        "health": 1624,
+        "other": 706
+      }
+    },
+    "商丘": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《河南统计年鉴2025》表10-10「各市城镇居民家庭消费支出情况(2024年)」商丘市行 tjj.henan.gov.cn/tjfw/tjcbw/tjnj/ → oss.henan.gov.cn/.../tjnj/2025/zk/html/1010.jpg；macOS Vision OCR 按坐标聚类读数，八项和校验通过",
+      "total": 23150,
+      "items": {
+        "food": 7274,
+        "clothing": 1845,
+        "housing": 4129,
+        "household": 1383,
+        "transport": 3588,
+        "edu_culture": 2584,
+        "health": 1617,
+        "other": 731
+      }
+    },
+    "信阳": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《河南统计年鉴2025》表10-10「各市城镇居民家庭消费支出情况(2024年)」信阳市行 tjj.henan.gov.cn/tjfw/tjcbw/tjnj/ → oss.henan.gov.cn/.../tjnj/2025/zk/html/1010.jpg；macOS Vision OCR 按坐标聚类读数，八项和校验通过",
+      "total": 25525,
+      "items": {
+        "food": 8192,
+        "clothing": 1760,
+        "housing": 5384,
+        "household": 1768,
+        "transport": 2401,
+        "edu_culture": 3164,
+        "health": 2183,
+        "other": 672
+      }
+    },
+    "周口": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《河南统计年鉴2025》表10-10「各市城镇居民家庭消费支出情况(2024年)」周口市行 tjj.henan.gov.cn/tjfw/tjcbw/tjnj/ → oss.henan.gov.cn/.../tjnj/2025/zk/html/1010.jpg；macOS Vision OCR 按坐标聚类读数，八项和校验通过",
+      "total": 21891,
+      "items": {
+        "food": 6999,
+        "clothing": 1564,
+        "housing": 4038,
+        "household": 1363,
+        "transport": 3120,
+        "edu_culture": 2415,
+        "health": 1946,
+        "other": 447
+      }
+    },
+    "驻马店": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《河南统计年鉴2025》表10-10「各市城镇居民家庭消费支出情况(2024年)」驻马店市行 tjj.henan.gov.cn/tjfw/tjcbw/tjnj/ → oss.henan.gov.cn/.../tjnj/2025/zk/html/1010.jpg；macOS Vision OCR 按坐标聚类读数，八项和校验通过",
+      "total": 26167,
+      "items": {
+        "food": 7324,
+        "clothing": 1991,
+        "housing": 4946,
+        "household": 1947,
+        "transport": 4335,
+        "edu_culture": 2841,
+        "health": 2034,
+        "other": 749
+      }
+    },
+    "济源": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《河南统计年鉴2025》表10-10「各市城镇居民家庭消费支出情况(2024年)」济源市行 tjj.henan.gov.cn/tjfw/tjcbw/tjnj/ → oss.henan.gov.cn/.../tjnj/2025/zk/html/1010.jpg；macOS Vision OCR 按坐标聚类读数，八项和校验通过",
+      "total": 20945,
+      "items": {
+        "food": 5779,
+        "clothing": 1845,
+        "housing": 5725,
+        "household": 710,
+        "transport": 2523,
+        "edu_culture": 1848,
+        "health": 1507,
+        "other": 1008
+      }
+    },
+    "济南": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《山东统计年鉴2025》表10-19「各市城镇居民人均收支情况(2024年)」济南市行 tjj.shandong.gov.cn/tjnj/nj2025/zk/html/10-19.jpg；八项和 39236 vs 总支出 39236",
+      "total": 39236,
+      "items": {
+        "food": 9255,
+        "clothing": 2201,
+        "housing": 11782,
+        "household": 2821,
+        "transport": 5140,
+        "edu_culture": 4155,
+        "health": 2993,
+        "other": 889
+      }
+    },
+    "青岛": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《山东统计年鉴2025》表10-19「各市城镇居民人均收支情况(2024年)」青岛市行 tjj.shandong.gov.cn/tjnj/nj2025/zk/html/10-19.jpg；八项和 41438 vs 总支出 41438",
+      "total": 41438,
+      "items": {
+        "food": 11543,
+        "clothing": 3592,
+        "housing": 9272,
+        "household": 2534,
+        "transport": 6534,
+        "edu_culture": 4582,
+        "health": 2431,
+        "other": 950
+      }
+    },
+    "淄博": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《山东统计年鉴2025》表10-19「各市城镇居民人均收支情况(2024年)」淄博市行 tjj.shandong.gov.cn/tjnj/nj2025/zk/html/10-19.jpg；八项和 34305 vs 总支出 34306",
+      "total": 34306,
+      "items": {
+        "food": 8358,
+        "clothing": 2756,
+        "housing": 6760,
+        "household": 2676,
+        "transport": 4920,
+        "edu_culture": 5451,
+        "health": 2511,
+        "other": 873
+      }
+    },
+    "枣庄": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《山东统计年鉴2025》表10-19「各市城镇居民人均收支情况(2024年)」枣庄市行 tjj.shandong.gov.cn/tjnj/nj2025/zk/html/10-19.jpg；八项和 23955 vs 总支出 23955",
+      "total": 23955,
+      "items": {
+        "food": 7069,
+        "clothing": 1863,
+        "housing": 5108,
+        "household": 1910,
+        "transport": 3152,
+        "edu_culture": 2864,
+        "health": 1493,
+        "other": 496
+      }
+    },
+    "东营": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《山东统计年鉴2025》表10-19「各市城镇居民人均收支情况(2024年)」东营市行 tjj.shandong.gov.cn/tjnj/nj2025/zk/html/10-19.jpg；八项和 36424 vs 总支出 36424",
+      "total": 36424,
+      "items": {
+        "food": 9007,
+        "clothing": 3380,
+        "housing": 7398,
+        "household": 2042,
+        "transport": 7039,
+        "edu_culture": 4182,
+        "health": 2625,
+        "other": 751
+      }
+    },
+    "烟台": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《山东统计年鉴2025》表10-19「各市城镇居民人均收支情况(2024年)」烟台市行 tjj.shandong.gov.cn/tjnj/nj2025/zk/html/10-19.jpg；八项和 37235 vs 总支出 37236",
+      "total": 37236,
+      "items": {
+        "food": 10987,
+        "clothing": 3386,
+        "housing": 7361,
+        "household": 2358,
+        "transport": 5831,
+        "edu_culture": 3773,
+        "health": 2528,
+        "other": 1011
+      }
+    },
+    "潍坊": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《山东统计年鉴2025》表10-19「各市城镇居民人均收支情况(2024年)」潍坊市行 tjj.shandong.gov.cn/tjnj/nj2025/zk/html/10-19.jpg；八项和 30758 vs 总支出 30758",
+      "total": 30758,
+      "items": {
+        "food": 7397,
+        "clothing": 1868,
+        "housing": 5828,
+        "household": 2060,
+        "transport": 6088,
+        "edu_culture": 4196,
+        "health": 2705,
+        "other": 616
+      }
+    },
+    "济宁": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《山东统计年鉴2025》表10-19「各市城镇居民人均收支情况(2024年)」济宁市行 tjj.shandong.gov.cn/tjnj/nj2025/zk/html/10-19.jpg；八项和 26268 vs 总支出 26266",
+      "total": 26266,
+      "items": {
+        "food": 7003,
+        "clothing": 1814,
+        "housing": 5136,
+        "household": 2137,
+        "transport": 3617,
+        "edu_culture": 3864,
+        "health": 2103,
+        "other": 594
+      }
+    },
+    "泰安": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《山东统计年鉴2025》表10-19「各市城镇居民人均收支情况(2024年)」泰安市行 tjj.shandong.gov.cn/tjnj/nj2025/zk/html/10-19.jpg；八项和 26841 vs 总支出 26841",
+      "total": 26841,
+      "items": {
+        "food": 6466,
+        "clothing": 2059,
+        "housing": 5945,
+        "household": 1876,
+        "transport": 3565,
+        "edu_culture": 3696,
+        "health": 2509,
+        "other": 725
+      }
+    },
+    "威海": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《山东统计年鉴2025》表10-19「各市城镇居民人均收支情况(2024年)」威海市行 tjj.shandong.gov.cn/tjnj/nj2025/zk/html/10-19.jpg；八项和 36267 vs 总支出 36266",
+      "total": 36266,
+      "items": {
+        "food": 9049,
+        "clothing": 2735,
+        "housing": 7022,
+        "household": 2457,
+        "transport": 6848,
+        "edu_culture": 3295,
+        "health": 3602,
+        "other": 1259
+      }
+    },
+    "日照": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《山东统计年鉴2025》表10-19「各市城镇居民人均收支情况(2024年)」日照市行 tjj.shandong.gov.cn/tjnj/nj2025/zk/html/10-19.jpg；八项和 25334 vs 总支出 25335",
+      "total": 25335,
+      "items": {
+        "food": 7651,
+        "clothing": 1520,
+        "housing": 4256,
+        "household": 1520,
+        "transport": 4459,
+        "edu_culture": 3648,
+        "health": 1571,
+        "other": 709
+      }
+    },
+    "临沂": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《山东统计年鉴2025》表10-19「各市城镇居民人均收支情况(2024年)」临沂市行 tjj.shandong.gov.cn/tjnj/nj2025/zk/html/10-19.jpg；八项和 22168 vs 总支出 22168",
+      "total": 22168,
+      "items": {
+        "food": 5903,
+        "clothing": 1777,
+        "housing": 4459,
+        "household": 1543,
+        "transport": 4483,
+        "edu_culture": 2425,
+        "health": 1200,
+        "other": 378
+      }
+    },
+    "德州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《山东统计年鉴2025》表10-19「各市城镇居民人均收支情况(2024年)」德州市行 tjj.shandong.gov.cn/tjnj/nj2025/zk/html/10-19.jpg；八项和 20613 vs 总支出 20614",
+      "total": 20614,
+      "items": {
+        "food": 6153,
+        "clothing": 1501,
+        "housing": 4514,
+        "household": 963,
+        "transport": 3108,
+        "edu_culture": 2244,
+        "health": 1745,
+        "other": 385
+      }
+    },
+    "聊城": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《山东统计年鉴2025》表10-19「各市城镇居民人均收支情况(2024年)」聊城市行 tjj.shandong.gov.cn/tjnj/nj2025/zk/html/10-19.jpg；八项和 20460 vs 总支出 20460",
+      "total": 20460,
+      "items": {
+        "food": 5778,
+        "clothing": 1675,
+        "housing": 4419,
+        "household": 1030,
+        "transport": 2554,
+        "edu_culture": 2848,
+        "health": 1735,
+        "other": 421
+      }
+    },
+    "滨州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《山东统计年鉴2025》表10-19「各市城镇居民人均收支情况(2024年)」滨州市行 tjj.shandong.gov.cn/tjnj/nj2025/zk/html/10-19.jpg；八项和 28734 vs 总支出 28734",
+      "total": 28734,
+      "items": {
+        "food": 7995,
+        "clothing": 2127,
+        "housing": 5783,
+        "household": 2030,
+        "transport": 4305,
+        "edu_culture": 3572,
+        "health": 2185,
+        "other": 737
+      }
+    },
+    "菏泽": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《山东统计年鉴2025》表10-19「各市城镇居民人均收支情况(2024年)」菏泽市行 tjj.shandong.gov.cn/tjnj/nj2025/zk/html/10-19.jpg；八项和 22009 vs 总支出 22011",
+      "total": 22011,
+      "items": {
+        "food": 5910,
+        "clothing": 1546,
+        "housing": 5315,
+        "household": 1489,
+        "transport": 2643,
+        "edu_culture": 2613,
+        "health": 2127,
+        "other": 366
+      }
+    },
+    "杭州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《浙江统计年鉴2025》表17-24「各市城镇居民人均消费支出情况（2024年）」杭州市行；八项和 56878 vs 总支出 56878（1.00000）；电子版 tjj.zj.gov.cn/col/col1525563/art/2025/art_7953091e51dd43d295acd67166b78d55.html → cn/html/17-24 各市城镇居民人均消费支出情况（2024年）.html",
+      "total": 56878,
+      "items": {
+        "food": 13707,
+        "clothing": 2723,
+        "housing": 16147,
+        "household": 2897,
+        "transport": 8935,
+        "edu_culture": 6336,
+        "health": 3988,
+        "other": 2145
+      },
+      "income": 83356
+    },
+    "宁波": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《浙江统计年鉴2025》表17-24「各市城镇居民人均消费支出情况（2024年）」宁波市行；八项和 53285 vs 总支出 53285（1.00000）；电子版 tjj.zj.gov.cn/col/col1525563/art/2025/art_7953091e51dd43d295acd67166b78d55.html → cn/html/17-24 各市城镇居民人均消费支出情况（2024年）.html",
+      "total": 53285,
+      "items": {
+        "food": 13496,
+        "clothing": 2494,
+        "housing": 15065,
+        "household": 2709,
+        "transport": 8687,
+        "edu_culture": 5120,
+        "health": 3920,
+        "other": 1794
+      },
+      "income": 83110
+    },
+    "温州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《浙江统计年鉴2025》表17-24「各市城镇居民人均消费支出情况（2024年）」温州市行；八项和 56850 vs 总支出 56851（0.99998）；电子版 tjj.zj.gov.cn/col/col1525563/art/2025/art_7953091e51dd43d295acd67166b78d55.html → cn/html/17-24 各市城镇居民人均消费支出情况（2024年）.html",
+      "total": 56851,
+      "items": {
+        "food": 15379,
+        "clothing": 3042,
+        "housing": 12849,
+        "household": 4304,
+        "transport": 7515,
+        "edu_culture": 7784,
+        "health": 3055,
+        "other": 2922
+      },
+      "income": 81527
+    },
+    "嘉兴": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《浙江统计年鉴2025》表17-24「各市城镇居民人均消费支出情况（2024年）」嘉兴市行；八项和 50581 vs 总支出 50581（1.00000）；电子版 tjj.zj.gov.cn/col/col1525563/art/2025/art_7953091e51dd43d295acd67166b78d55.html → cn/html/17-24 各市城镇居民人均消费支出情况（2024年）.html",
+      "total": 50581,
+      "items": {
+        "food": 13328,
+        "clothing": 2594,
+        "housing": 10534,
+        "household": 3321,
+        "transport": 9530,
+        "edu_culture": 6112,
+        "health": 3623,
+        "other": 1539
+      },
+      "income": 78641
+    },
+    "湖州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《浙江统计年鉴2025》表17-24「各市城镇居民人均消费支出情况（2024年）」湖州市行；八项和 49443 vs 总支出 49442（1.00002）；电子版 tjj.zj.gov.cn/col/col1525563/art/2025/art_7953091e51dd43d295acd67166b78d55.html → cn/html/17-24 各市城镇居民人均消费支出情况（2024年）.html",
+      "total": 49442,
+      "items": {
+        "food": 13385,
+        "clothing": 3609,
+        "housing": 10721,
+        "household": 2690,
+        "transport": 8202,
+        "edu_culture": 6304,
+        "health": 3022,
+        "other": 1510
+      },
+      "income": 77551
+    },
+    "绍兴": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《浙江统计年鉴2025》表17-24「各市城镇居民人均消费支出情况（2024年）」绍兴市行；八项和 52701 vs 总支出 52702（0.99998）；电子版 tjj.zj.gov.cn/col/col1525563/art/2025/art_7953091e51dd43d295acd67166b78d55.html → cn/html/17-24 各市城镇居民人均消费支出情况（2024年）.html",
+      "total": 52702,
+      "items": {
+        "food": 13813,
+        "clothing": 3752,
+        "housing": 13625,
+        "household": 2397,
+        "transport": 8202,
+        "edu_culture": 6010,
+        "health": 3490,
+        "other": 1412
+      },
+      "income": 83579
+    },
+    "金华": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《浙江统计年鉴2025》表17-24「各市城镇居民人均消费支出情况（2024年）」金华市行；八项和 51790 vs 总支出 51790（1.00000）；电子版 tjj.zj.gov.cn/col/col1525563/art/2025/art_7953091e51dd43d295acd67166b78d55.html → cn/html/17-24 各市城镇居民人均消费支出情况（2024年）.html",
+      "total": 51790,
+      "items": {
+        "food": 12134,
+        "clothing": 3296,
+        "housing": 11727,
+        "household": 3463,
+        "transport": 8920,
+        "edu_culture": 6020,
+        "health": 4792,
+        "other": 1438
+      },
+      "income": 76866
+    },
+    "衢州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《浙江统计年鉴2025》表17-24「各市城镇居民人均消费支出情况（2024年）」衢州市行；八项和 37918 vs 总支出 37918（1.00000）；电子版 tjj.zj.gov.cn/col/col1525563/art/2025/art_7953091e51dd43d295acd67166b78d55.html → cn/html/17-24 各市城镇居民人均消费支出情况（2024年）.html",
+      "total": 37918,
+      "items": {
+        "food": 9140,
+        "clothing": 2239,
+        "housing": 9742,
+        "household": 2335,
+        "transport": 4919,
+        "edu_culture": 5897,
+        "health": 2607,
+        "other": 1039
+      },
+      "income": 63556
+    },
+    "舟山": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《浙江统计年鉴2025》表17-24「各市城镇居民人均消费支出情况（2024年）」舟山市行；八项和 50635 vs 总支出 50635（1.00000）；电子版 tjj.zj.gov.cn/col/col1525563/art/2025/art_7953091e51dd43d295acd67166b78d55.html → cn/html/17-24 各市城镇居民人均消费支出情况（2024年）.html",
+      "total": 50635,
+      "items": {
+        "food": 14479,
+        "clothing": 4334,
+        "housing": 10945,
+        "household": 2582,
+        "transport": 6170,
+        "edu_culture": 6244,
+        "health": 3426,
+        "other": 2455
+      },
+      "income": 79416
+    },
+    "台州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《浙江统计年鉴2025》表17-24「各市城镇居民人均消费支出情况（2024年）」台州市行；八项和 50043 vs 总支出 50044（0.99998）；电子版 tjj.zj.gov.cn/col/col1525563/art/2025/art_7953091e51dd43d295acd67166b78d55.html → cn/html/17-24 各市城镇居民人均消费支出情况（2024年）.html",
+      "total": 50044,
+      "items": {
+        "food": 14024,
+        "clothing": 3787,
+        "housing": 11244,
+        "household": 3039,
+        "transport": 8845,
+        "edu_culture": 5177,
+        "health": 2647,
+        "other": 1280
+      },
+      "income": 77582
+    },
+    "丽水": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《浙江统计年鉴2025》表17-24「各市城镇居民人均消费支出情况（2024年）」丽水市行；八项和 44568 vs 总支出 44568（1.00000）；电子版 tjj.zj.gov.cn/col/col1525563/art/2025/art_7953091e51dd43d295acd67166b78d55.html → cn/html/17-24 各市城镇居民人均消费支出情况（2024年）.html",
+      "total": 44568,
+      "items": {
+        "food": 12043,
+        "clothing": 3408,
+        "housing": 12026,
+        "household": 2108,
+        "transport": 5329,
+        "edu_culture": 4023,
+        "health": 4457,
+        "other": 1174
+      },
+      "income": 61629
+    },
+    "厦门": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《福建统计年鉴2025》表6-13「设区市城镇居民人均生活消费支出(2024年)」厦门行 tjj.fujian.gov.cn/tongjinianjian/dz2025/zk/ → html/06-13.jpg；macOS Vision OCR（原图放大 2 倍、归一化坐标按 y 容差 0.012 聚类成行）与人工读图逐格一致；八项和 50032 vs 总支出 50031（1.00002）；同期收入见表6-12「设区市城镇居民人均可支配收入(2024年)」html/06-12.jpg",
+      "total": 50031,
+      "items": {
+        "food": 14521,
+        "clothing": 2155,
+        "housing": 15935,
+        "household": 2627,
+        "transport": 5893,
+        "edu_culture": 4478,
+        "health": 2873,
+        "other": 1550
+      },
+      "income": 76118
+    },
+    "莆田": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《福建统计年鉴2025》表6-13「设区市城镇居民人均生活消费支出(2024年)」莆田行 tjj.fujian.gov.cn/tongjinianjian/dz2025/zk/ → html/06-13.jpg；macOS Vision OCR（原图放大 2 倍、归一化坐标按 y 容差 0.012 聚类成行）与人工读图逐格一致；八项和 33584 vs 总支出 33584（1.00000）；同期收入见表6-12「设区市城镇居民人均可支配收入(2024年)」html/06-12.jpg",
+      "total": 33584,
+      "items": {
+        "food": 11275,
+        "clothing": 1640,
+        "housing": 9841,
+        "household": 2133,
+        "transport": 2941,
+        "edu_culture": 3416,
+        "health": 1717,
+        "other": 621
+      },
+      "income": 50677
+    },
+    "三明": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《福建统计年鉴2025》表6-13「设区市城镇居民人均生活消费支出(2024年)」三明行 tjj.fujian.gov.cn/tongjinianjian/dz2025/zk/ → html/06-13.jpg；macOS Vision OCR（原图放大 2 倍、归一化坐标按 y 容差 0.012 聚类成行）与人工读图逐格一致；八项和 33810 vs 总支出 33810（1.00000）；同期收入见表6-12「设区市城镇居民人均可支配收入(2024年)」html/06-12.jpg",
+      "total": 33810,
+      "items": {
+        "food": 11217,
+        "clothing": 1651,
+        "housing": 7731,
+        "household": 2025,
+        "transport": 3892,
+        "edu_culture": 3770,
+        "health": 2644,
+        "other": 880
+      },
+      "income": 48577
+    },
+    "泉州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《福建统计年鉴2025》表6-13「设区市城镇居民人均生活消费支出(2024年)」泉州行 tjj.fujian.gov.cn/tongjinianjian/dz2025/zk/ → html/06-13.jpg；macOS Vision OCR（原图放大 2 倍、归一化坐标按 y 容差 0.012 聚类成行）与人工读图逐格一致；八项和 39415 vs 总支出 39415（1.00000）；同期收入见表6-12「设区市城镇居民人均可支配收入(2024年)」html/06-12.jpg",
+      "total": 39415,
+      "items": {
+        "food": 12111,
+        "clothing": 2418,
+        "housing": 9684,
+        "household": 2535,
+        "transport": 4998,
+        "edu_culture": 4132,
+        "health": 2110,
+        "other": 1427
+      },
+      "income": 63594
+    },
+    "漳州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《福建统计年鉴2025》表6-13「设区市城镇居民人均生活消费支出(2024年)」漳州行 tjj.fujian.gov.cn/tongjinianjian/dz2025/zk/ → html/06-13.jpg；macOS Vision OCR（原图放大 2 倍、归一化坐标按 y 容差 0.012 聚类成行）与人工读图逐格一致；八项和 35049 vs 总支出 35050（0.99997）；同期收入见表6-12「设区市城镇居民人均可支配收入(2024年)」html/06-12.jpg",
+      "total": 35050,
+      "items": {
+        "food": 11627,
+        "clothing": 1412,
+        "housing": 8784,
+        "household": 1815,
+        "transport": 4352,
+        "edu_culture": 3964,
+        "health": 2309,
+        "other": 786
+      },
+      "income": 51366
+    },
+    "南平": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《福建统计年鉴2025》表6-13「设区市城镇居民人均生活消费支出(2024年)」南平行 tjj.fujian.gov.cn/tongjinianjian/dz2025/zk/ → html/06-13.jpg；macOS Vision OCR（原图放大 2 倍、归一化坐标按 y 容差 0.012 聚类成行）与人工读图逐格一致；八项和 29124 vs 总支出 29123（1.00003）；同期收入见表6-12「设区市城镇居民人均可支配收入(2024年)」html/06-12.jpg",
+      "total": 29123,
+      "items": {
+        "food": 10504,
+        "clothing": 1703,
+        "housing": 5993,
+        "household": 1443,
+        "transport": 3226,
+        "edu_culture": 3501,
+        "health": 1938,
+        "other": 816
+      },
+      "income": 44815
+    },
+    "龙岩": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《福建统计年鉴2025》表6-13「设区市城镇居民人均生活消费支出(2024年)」龙岩行 tjj.fujian.gov.cn/tongjinianjian/dz2025/zk/ → html/06-13.jpg；macOS Vision OCR（原图放大 2 倍、归一化坐标按 y 容差 0.012 聚类成行）与人工读图逐格一致；八项和 33515 vs 总支出 33514（1.00003）；同期收入见表6-12「设区市城镇居民人均可支配收入(2024年)」html/06-12.jpg",
+      "total": 33514,
+      "items": {
+        "food": 11586,
+        "clothing": 1792,
+        "housing": 7724,
+        "household": 1870,
+        "transport": 3766,
+        "edu_culture": 4189,
+        "health": 1939,
+        "other": 649
+      },
+      "income": 50106
+    },
+    "宁德": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《福建统计年鉴2025》表6-13「设区市城镇居民人均生活消费支出(2024年)」宁德行 tjj.fujian.gov.cn/tongjinianjian/dz2025/zk/ → html/06-13.jpg；macOS Vision OCR（原图放大 2 倍、归一化坐标按 y 容差 0.012 聚类成行）与人工读图逐格一致；八项和 32457 vs 总支出 32457（1.00000）；同期收入见表6-12「设区市城镇居民人均可支配收入(2024年)」html/06-12.jpg",
+      "total": 32457,
+      "items": {
+        "food": 11304,
+        "clothing": 2094,
+        "housing": 6590,
+        "household": 2066,
+        "transport": 2895,
+        "edu_culture": 4091,
+        "health": 2658,
+        "other": 759
+      },
+      "income": 46511
+    },
+    "北京": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《北京统计年鉴2025》表5-7「城镇居民家庭人均收支情况（2015—2024年）」2024年列。官方年鉴在线版 nj.tjj.beijing.gov.cn/nj/main/2025-tjnj/zk/indexch.htm → e/indexch.htm → html/C05xx.jpg（北京市统计局主办）。城镇常住居民口径（表名明确「城镇居民家庭」），新口径「食品烟酒」。人均消费支出53214，八项10571/2159/20854/2383/5727/4958/4922/1640，和=53214差0；可支配收入92464，四项58692/907/13496/19369和=92464差0；表中「2024年为2023年%」消费104.6%与反算53214/50897=4.55%吻合、收入104.3%与反算4.30%吻合。300dpi原图逐位复核，证据 atlas/evidence/110100/北京统计年鉴2025_表5-7_城镇居民家庭人均收支情况_2015-2024.jpg。2024为年鉴最新可得完整八类年度（全体口径另有2025公报数据，各自取最新可得期）。",
+      "total": 53214,
+      "income": 92464,
+      "items": {
+        "food": 10571,
+        "clothing": 2159,
+        "housing": 20854,
+        "household": 2383,
+        "transport": 5727,
+        "edu_culture": 4958,
+        "health": 4922,
+        "other": 1640
+      },
+      "income_parts": {
+        "wage": 58692,
+        "business": 907,
+        "property": 13496,
+        "transfer": 19369
+      }
+    },
+    "上海": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《上海统计年鉴2025》表9.14「城镇常住居民人均消费支出及构成（2021～2024）」2024 年列 HTML 表 (2025tjnj/C0914.htm)；八项和 54980 与消费支出 54980 完全相等；收入取表9.10「城镇常住居民人均可支配收入及构成」2024 年列 93095。电子版 tjj.sh.gov.cn/tjnj/tjnj2025.htm → 第九章 人民生活",
+      "total": 54980,
+      "items": {
+        "food": 13877,
+        "clothing": 2011,
+        "housing": 18932,
+        "household": 2258,
+        "transport": 5746,
+        "edu_culture": 5733,
+        "health": 4570,
+        "other": 1853
+      },
+      "income": 93095
+    },
+    "天津": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《天津统计年鉴2025》表6-9「城镇居民人均消费支出及构成(2020-2024年)」2024 年列 jpg 表（html/06-09.jpg）；八项和 38309 与人均消费支出 38309 完全相等；收入取表6-8「城镇居民人均可支配收入及构成」57705。电子版 stats.tj.gov.cn/nianjian/2025nj/zk/indexch.htm",
+      "total": 38309,
+      "items": {
+        "food": 10766,
+        "clothing": 1982,
+        "housing": 8201,
+        "household": 1882,
+        "transport": 5343,
+        "edu_culture": 4261,
+        "health": 4282,
+        "other": 1592
+      },
+      "income": 57705
+    },
+    "重庆": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《重庆统计年鉴2025》表7-12「城镇常住居民人均消费支出情况(2023—2024年)」2024 年列；八项和 32360 与消费支出 32360 完全相等；收入取表7-11「城镇常住居民人均可支配收入与现金可支配收入情况」49778。电子版 tjj.cq.gov.cn/cslm/tjsjzl/202603/P020260330529346889373.pdf 第 168-169 页",
+      "total": 32360,
+      "items": {
+        "food": 9965,
+        "clothing": 1995,
+        "housing": 6386,
+        "household": 1847,
+        "transport": 4179,
+        "edu_culture": 3615,
+        "health": 3393,
+        "other": 980
+      },
+      "income": 49778
+    },
+    "大连": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《大连统计年鉴2025》表13-7「城乡居民人均可支配收入及消费支出情况」，城镇住户列；八项和 37237 与消费支出 37237 完全相等；可支配收入 56212 同表。电子版 stats.dl.gov.cn/col/col3811/index.html → /attach/0/2604220940529347.pdf 第 422 页",
+      "total": 37237,
+      "items": {
+        "food": 10286,
+        "clothing": 2178,
+        "housing": 9118,
+        "household": 2098,
+        "transport": 4641,
+        "edu_culture": 4316,
+        "health": 3267,
+        "other": 1333
+      },
+      "income": 56212
+    },
+    "长春": {
+      "caliber": "urban",
+      "period": "2023-12",
+      "source": "stats_yearbook",
+      "source_ref": "《长春统计年鉴2024》表8-1「2023年城市住户基本情况」，城市住户（城镇）列；八项和 33926 与生活消费支出 33925 差 1 元（0.00003%），属原文舍入；可支配收入 45480。注：长春年鉴最新版为 2024 版（数据年度 2023），2024 年数据尚未出年鉴，故期号为 2023-12。电子版 tjj.changchun.gov.cn/ztlm/tjnj/202505/P020250728514760503670.pdf 第 121-122 页",
+      "total": 33925,
+      "items": {
+        "food": 8304,
+        "clothing": 2094,
+        "housing": 7743,
+        "household": 1702,
+        "transport": 5762,
+        "edu_culture": 3791,
+        "health": 3345,
+        "other": 1185
+      },
+      "income": 45480
+    },
+    "南昌": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《南昌统计年鉴2025》表5-6「城镇住户平均每人每年消费支出及构成」2024 年列；八项和 36361 与消费支出 36361 完全相等；收入取表5-1「主要年份全市居民家庭生活基本情况」2024 年列 57294（该表 2023/2024 消费支出 34580/36361 与表5-6 完全一致，两表互证对齐无误）。电子版 tjj.nc.gov.cn/ncstjj/nj/2025/mobile/index.html，全文在 mobile/javascript/search_config.js 的 textForPages[70]/[75]",
+      "total": 36361,
+      "items": {
+        "food": 10668,
+        "clothing": 1818,
+        "housing": 8987,
+        "household": 1981,
+        "transport": 4677,
+        "edu_culture": 4572,
+        "health": 2562,
+        "other": 1096
+      },
+      "income": 57294
+    },
+    "贵阳": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《贵阳统计年鉴2025》表15-3「城镇住户消费支出情况」2024 年列；八项和 37386.70 与消费支出 37387.00 差 0.30 元（0.0008%），属原文舍入；收入取表15-2「城镇住户收支情况」2024 年列 50576（该表消费支出栏同值为 37386.71）。电子版 tjj.guiyang.gov.cn/2020_zwgk/2020_zdlygk/2020_sjfb/ydndsj/202601/t20260104_89113653.html → P020260206385768482895.pdf 第 270-272 页",
+      "total": 37387.0,
+      "items": {
+        "food": 11862.22,
+        "clothing": 2205.76,
+        "housing": 5913.58,
+        "household": 2017.07,
+        "transport": 6726.65,
+        "edu_culture": 4330.16,
+        "health": 3180.58,
+        "other": 1150.68
+      },
+      "income": 50576
+    },
+    "佛山": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《佛山统计年鉴2025》第二部分 统计资料 第12章 人民生活 表12-3「城镇居民家庭基本情况（2020-2024年）」2024 年列（xlsx 原表，未做任何换算）；八项和 45086 与居民人均生活消费支出 45085 差 1 元（0.00002%），属原文舍入；可支配收入 70088 同表。电子版 www.foshan.gov.cn/gzjg/stjj/ → attachment/0/608/608952/7128277.zip（整包 zip，按章分 .xls/.xlsx，文件名 GBK）",
+      "total": 45085,
+      "items": {
+        "food": 14135,
+        "clothing": 1463,
+        "housing": 11721,
+        "household": 2333,
+        "transport": 6887,
+        "edu_culture": 4981,
+        "health": 2446,
+        "other": 1120
+      },
+      "income": 70088
+    },
+    "东莞": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《东莞统计年鉴2025》第9章 人民生活 表9-5「历年城镇常住居民人均消费性支出」2024 年行（光盘版 zip 内 excel/09-05.xlsx 原表）；原表为长小数（总支出 42248.4918222306，八项和 42248.4918222306，完全相等），此处按 2 位小数记录，同为 42248.49；恩格尔系数 32.3。可支配收入 69769 见同章表9-4。zip 入口 tjj.dg.gov.cn/dgtjnj-cd/2025.zip（22MB，内含 directory/01~23 每章 html+xlsx 双份）",
+      "total": 42248.49,
+      "items": {
+        "food": 13635.96,
+        "clothing": 2217.53,
+        "housing": 8903.17,
+        "household": 2358.27,
+        "transport": 6739.67,
+        "edu_culture": 5106.17,
+        "health": 2037.69,
+        "other": 1250.03
+      },
+      "income": 69769
+    },
+    "石家庄": {
+      "caliber": "urban",
+      "period": "2023-12",
+      "source": "stats_yearbook",
+      "source_ref": "《石家庄统计年鉴2024》第七章 居民生活 表7-1「城乡居民人均收支情况」（2023年）（整本 PDF 文字层直读，页码 83-90）；该表列结构为 总计/城镇住户/农村住户，总计列即全体居民；第七章资料来源标注「国家统计局石家庄调查队」。同章表7-3 分县消费支出「石家庄市」25706 与表7-1 总计 25705.63 一致。 城镇住户列。",
+      "total": 31541.02,
+      "items": {
+        "food": 8021.0,
+        "clothing": 2300.71,
+        "housing": 7788.95,
+        "household": 2500.39,
+        "transport": 3896.3,
+        "edu_culture": 3120.78,
+        "health": 3126.0,
+        "other": 786.88
+      },
+      "income": 47563.84
+    },
+    "合肥": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《合肥统计年鉴2025》第八篇 物价和人民生活 表8-8「城乡居民人均收支（2024年）」第127页（八篇 PDF 为扫描件，200dpi 渲染后 OCR，原图存证 atlas/evidence/340100/）；该表列结构为 全体常住居民 / 城镇居民 / 农村居民，一表两口径齐全。篇首说明：本篇居民生活数据（2014—2024年）来源于一体化住户调查，国家统计局合肥调查队实施。入口 tjj.hefei.gov.cn/tjnj/2025nj/15505617.html 城镇居民列。",
+      "total": 36135,
+      "items": {
+        "food": 9910,
+        "clothing": 1844,
+        "housing": 9332,
+        "household": 1682,
+        "transport": 6037,
+        "edu_culture": 4904,
+        "health": 1721,
+        "other": 705
+      },
+      "income": 62685
+    },
+    "芜湖": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《芜湖统计年鉴2025》第九章 城乡居民生活 表9-3「居民家庭基本情况」（第132页 2015/2020 + 第133页续表 2021—2024）城镇列 2024 年。载体：市统计局年鉴栏目 frameset → 芜湖统计年鉴2025/___left.htm（dTree）→ files/2-9.pdf（整章 10 页，无文本层）；原图存证 atlas/evidence/340200/。篇首说明：本篇来自城乡一体化住户调查，国家统计局芜湖调查队整理。校验：八项和 31792 vs 总支出 31791（差 1 元舍入）；构成比 32.2/7.0/20.7/6.0/14.3/11.7/5.1/3.0 与金额反算全部吻合；收入 56953 与同章表9-2 完全一致。",
+      "total": 31791,
+      "items": {
+        "food": 10246,
+        "clothing": 2235,
+        "housing": 6594,
+        "household": 1906,
+        "transport": 4533,
+        "edu_culture": 3721,
+        "health": 1618,
+        "other": 939
+      },
+      "income": 56953
+    },
+    "滁州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《滁州统计年鉴2025》第九章 人民生活 表9-4「主要年份城镇居民家庭基本情况」（书页160-161 / PDF第90页）2024 年列。载体：整本 PDF（221页，有文本层），但该页无文本层，300dpi 渲染后 OCR；原图存证 atlas/evidence/341100/。表注：2014 年起采用国家统计局滁州调查队新口径。校验：八项和 23458 与总支出 23458 完全相等；构成比 30.4/8.8/21.7/7.6/14.5/8.7/6.5/1.8 与金额反算全部吻合。",
+      "total": 23458,
+      "items": {
+        "food": 7138,
+        "clothing": 2055,
+        "housing": 5078,
+        "household": 1785,
+        "transport": 3404,
+        "edu_culture": 2042,
+        "health": 1535,
+        "other": 421
+      },
+      "income": 45334
+    },
+    "安庆": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《安庆统计年鉴2025》第九篇 人民生活 表9-2「主要年份城镇居民家庭基本情况」（PDF第125页）2024 年列。载体：整本 PDF（有文本层，但表格为图像，400dpi 渲染后读图）。原图存证 atlas/evidence/340800/。四重校验：①八项和 7367+1356+5746+1430+2522+2524+2026+569=23540，与总支出 23540 完全相等；②构成比 31.3/5.8/24.4/6.1/10.7/10.7/8.6/2.4 由金额反算全部吻合；③可支配收入 45659 = 工资性 23498 + 经营净 10240 + 财产净 3001 + 转移净 8920；④市委市政府《2024年统计公报》载「城镇常住居民人均可支配收入45659元、人均消费性支出23540元、恩格尔系数31.3%」，与其增速反算的 2023 基期（食品6924/衣着1317/交通通信2272/教育文化娱乐2235）与本表 2023 列逐一相等。",
+      "total": 23540,
+      "items": {
+        "food": 7367,
+        "clothing": 1356,
+        "housing": 5746,
+        "household": 1430,
+        "transport": 2522,
+        "edu_culture": 2524,
+        "health": 2026,
+        "other": 569
+      },
+      "income": 45659
+    },
+    "蚌埠": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《蚌埠统计年鉴2025》第九篇 城乡人民生活 表9-2「城镇居民家庭基本情况」（书页164 / PDF第177页）2024 年列。载体：整本 PDF（468页 / 127MB，纯扫描件，全书无文本层），300dpi 渲染后读图，原图存证 atlas/evidence/340300/。校验：①八项和 9060+1568+4487+1375+2499+2981+1766+544=24280，与总支出完全相等；②可支配收入 48621 = 工资性 23920 + 经营净 11983 + 财产净 2526 + 转移净 10192；③市统计局《2024年统计公报》载「城镇居民人均可支配收入48621元、人均消费支出24280元、恩格尔系数37.3%」，其增速反算的 2023 基期（食品8583/医疗1706/交通通信2285/教育文娱2691）与本表 2023 列逐一相等。表注：家庭人口数为家庭常住人口指标。",
+      "total": 24280,
+      "items": {
+        "food": 9060,
+        "clothing": 1568,
+        "housing": 4487,
+        "household": 1375,
+        "transport": 2499,
+        "edu_culture": 2981,
+        "health": 1766,
+        "other": 544
+      },
+      "income": 48621
+    },
+    "宣城": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《宣城统计年鉴2025》第八篇 城乡人民生活和生活物价指数 表8-7「城镇居民家庭基本情况」（书页181 / PDF第194页）2024 年列。载体：整本 PDF（447页 / 151MB，纯扫描件无文本层），300dpi 渲染后读图，原图存证 atlas/evidence/341800/。校验：①可支配收入 53678 = 工资性 26907 + 经营性 16398 + 财产性 4038 + 转移性 6335，合计完全相等；②八项和 10559+2130+6697+2299+4070+3717+2004+841=32317，与总支出 32318 差 1 元（逐项四舍五入）；③构成比 32.7/6.6/20.7/7.1/12.6/11.5/6.2/2.6 由金额反算全部吻合；④市统计局发布稿载「城镇居民人均可支配收入53678元，增长4.6%」，反算 2023 基期 51318 与本表 2023 列一致。",
+      "total": 32318,
+      "items": {
+        "food": 10559,
+        "clothing": 2130,
+        "housing": 6697,
+        "household": 2299,
+        "transport": 4070,
+        "edu_culture": 3717,
+        "health": 2004,
+        "other": 841
+      },
+      "income": 53678
+    },
+    "淮南": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《淮南统计年鉴2025》第九篇 城乡人民生活 表9-2「城镇居民家庭基本情况」（书页115 / PDF第123页）2024 年列。载体：整本 PDF（328页 / 94MB，纯扫描件无文本层），300dpi 渲染后读图，原图存证 atlas/evidence/340400/。本表数值带一位小数，按原样入库、未做取整。校验：①可支配收入 47432.5 = 工资性 27314.7 + 经营净 6861.6 + 财产净 2136.3 + 转移净 11120.0（合计 47432.6，差 0.1 为逐项舍入）；②八项和 9097.2+1642.2+3593.8+1330.1+2643.5+2660.1+2088.3+627.3=23682.5，与总支出 23682.6 差 0.1；③构成比 38.4/6.9/15.2/5.6/11.2/11.2/8.8/2.6 由金额反算全部吻合；④市统计局《2024年统计公报》载「城镇居民人均可支配收入47433元，增长4.3%；人均消费支出23683元，增长4.8%」，正是本表 47432.5 / 23682.6 的四舍五入值，且 2023 基期 45477 / 22598 与本表 2023 列一致。",
+      "total": 23682.6,
+      "items": {
+        "food": 9097.2,
+        "clothing": 1642.2,
+        "housing": 3593.8,
+        "household": 1330.1,
+        "transport": 2643.5,
+        "edu_culture": 2660.1,
+        "health": 2088.3,
+        "other": 627.3
+      },
+      "income": 47432.5
+    },
+    "铜陵": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《铜陵统计年鉴2025》第九篇 城乡人民生活 表9-3「全市城乡居民人均收支情况（2024年）」（书页134 / PDF第134页）。载体：整本 PDF（374页，**有文本层**，直接抽取，未用 OCR）。原页图与文本层原文存证 atlas/evidence/340700/。表内第一类为「食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。校验：恩格尔系数由本表反算 城镇 9190/29925=30.7%、全体 7655/24400=31.4%，与市统计局《2024年统计公报》所载 30.7% / 31.4% 完全一致，确认口径为城乡一体化住户调查八大类。注：本篇说明载「本篇资料来源于城乡一体化住户调查」。 ①八项和 9190+2106+6085+1997+3350+4212+1921+1063=29924，与生活消费支出 29925 差 1 元（逐项舍入）；②可支配收入 51157 = 工资性 32428 + 经营净 6379 + 财产净 3011 + 转移净 9339，合计完全相等；③公报「城镇居民人均可支配收入51157元，增长4.9%；人均消费支出29925元，增长4.6%；城镇居民恩格尔系数30.7%」与本表逐项一致，表9-1「近年来城乡居民收支情况」2024 行亦为 51157 / 29925。",
+      "total": 29925,
+      "items": {
+        "food": 9190,
+        "clothing": 2106,
+        "housing": 6085,
+        "household": 1997,
+        "transport": 3350,
+        "edu_culture": 4212,
+        "health": 1921,
+        "other": 1063
+      },
+      "income": 51157
+    },
+    "阜阳": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《阜阳统计年鉴2025》第八篇 物价与城乡人民生活 表8-10「城镇居民家庭基本情况」（书页150 / PDF第168页）2024 年列。载体：整本 PDF（436页 / 5.8MB，**有文本层**，直接抽取，未用 OCR）。文本层原文存证 atlas/evidence/341200/。注意：本表行序与常见版本不同——医疗保健排在交通和通信之前，已按行名逐一对应，未按位置硬套。校验：①可支配收入 43096.5 = 工资性 19924.3 + 经营净 10699.1 + 财产性 4119.2 + 转移性 8353.9，合计完全相等；②八项和 7105.3+1374.1+4987.1+1391.1+1444.8+2524.3+2885.1+599.8=22311.6，与总支出 22311.7 差 0.1；③构成比 31.8/6.2/22.4/6.2/6.5/11.3/12.9/2.7 由金额反算全部吻合；④同册表8-1「人民物质文化生活情况」2024 列载 城镇居民人均可支配收入 43097、人均消费性支出 22312、恩格尔系数 31.8，与本表四舍五入一致；⑤市统计局《2024年统计公报》载「城镇常住居民人均可支配收入43097元、人均消费支出22312元、恩格尔系数31.8%」，逐项吻合。本篇说明载「有关城乡居民生活状况的数据来源于城乡一体化住户调查资料」。",
+      "total": 22311.7,
+      "items": {
+        "food": 7105.3,
+        "clothing": 1374.1,
+        "housing": 4987.1,
+        "household": 1391.1,
+        "transport": 2524.3,
+        "edu_culture": 2885.1,
+        "health": 1444.8,
+        "other": 599.8
+      },
+      "income": 43096.5
+    },
+    "马鞍山": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《马鞍山统计年鉴2025》第九篇 城乡人民生活（书页139-140 / PDF第152-154页）。载体：整本 PDF（457页 / 33.7MB，**有文本层**，直接抽取，未用 OCR）。文本层原文存证 atlas/evidence/340500/。本篇简要说明载「本篇资料来源于城乡一体化住户调查…由国家统计局马鞍山调查队整理」，自 2013 年起统一指标与抽样。 表9-2「城乡居民可支配收入（2024年）」+ 表9-3「城乡居民消费支出（2024年）」城镇居民列。校验：①可支配收入 65635 = 工资性 37208 + 经营净 11894 + 财产净 3399 + 转移净 13134，合计完全相等；②八项和 10665+2390+6246+2310+5303+4382+2976+913=35185，与消费支出 35184 差 1 元；③构成比 30.3/6.8/17.8/6.6/15.1/12.5/8.5/2.6 由金额反算全部吻合；④同册表9-1「主要年份人民生活物质文化生活情况」2024 列载 城镇居民可支配收入 65635、城镇居民恩格尔系数 30.3，与表9-2/9-3 一致；⑤市统计局《2024年统计公报》载「城镇居民人均可支配收入65635元、人均消费支出35184元、恩格尔系数30.3%」，逐项一致。",
+      "total": 35184,
+      "items": {
+        "food": 10665,
+        "clothing": 2390,
+        "housing": 6246,
+        "household": 2310,
+        "transport": 5303,
+        "edu_culture": 4382,
+        "health": 2976,
+        "other": 913
+      },
+      "income": 65635
+    },
+    "亳州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《亳州统计年鉴—2025》第十篇 人民生活（书页149-152 / PDF第180-183页）。载体：整本 PDF（474页 / 147MB，纯扫描件无文本层），300dpi 渲染后读图，原图存证 atlas/evidence/341600/。表内第一类为「食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。 表10-5「城镇居民家庭基本情况」（含平均每人消费性支出八项与构成）。校验：①可支配收入 43937 = 工资性 16371 + 经营净 17273 + 财产净 3553 + 转移净 6740，合计完全相等；②八项和 7461+1712+5098+1513+2483+2371+1373+575=22586，与平均每人消费性支出 22587 差 1 元（逐项舍入）；③构成比 33.0/7.6/22.6/6.7/11.0/10.5/6.1/2.5 由金额反算全部吻合；④市统计局《2024年统计公报》载「城镇常住居民人均可支配收入43937元，增长5.3%。人均消费支出22587元，增长5.7%。城镇居民恩格尔系数为33.0%」，其中恩格尔系数 33.0% 与本表构成比首行 33.0 完全对应，确认为城镇常住居民口径。",
+      "total": 22587,
+      "items": {
+        "food": 7461,
+        "clothing": 1712,
+        "housing": 5098,
+        "household": 1513,
+        "transport": 2483,
+        "edu_culture": 2371,
+        "health": 1373,
+        "other": 575
+      },
+      "income": 43937
+    },
+    "宜宾": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《宜宾统计年鉴-2025》第七篇 人民生活和社会保障（书页451 / PDF第166页；城镇表7-4 见书页951 / PDF第170页）。载体：整本 PDF（423页 / 9.3MB，**有文本层**，pypdf 直抽；数字为全角，已用 unicodedata.normalize('NFKC') 归一化后再解析，未做四舍五入改动）。文本层原文与页图存证 atlas/evidence/511500/。表内第一类为「食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。表注载「人民生活资料由国家统计局宜宾调查队提供。宜宾从2014年开始按照国家统计局要求开展了城乡一体化住户收支和生活状况调查」，并注明「由于2020年四川省乡镇行政区划调整和村级建制调整后，全省城乡属性和统计口径发生了较大变化，2023年四川各市县居民收支数据为按城乡属性变化后的新口径进行核算」。 表7-4「城镇居民家庭基本情况」2024年列。校验：①可支配收入 48124 = 工资性 26861 + 经营净 8877 + 财产净 3396 + 转移净 8990，合计完全相等，且公报把四项增速逐项列出（+8.6%/-1.9%/+5.0%/+0.3%）；②八项和 8865+1605+5546+1746+4006+3557+2809+804=28938，与平均每人消费支出 28938 完全相等（差 0 元）；③表内「城镇居民恩格尔系数」2024 列印 30.60，由金额反算 8865/28938=30.63%，吻合；④公报分类增速反算上年基期与本表 2023 列逐一相等：衣着 1605/1716-1=-6.5%、教育文化娱乐 3557/3164-1=+12.4%、交通通信 4006/3504-1=+14.3%，公报原文正是这四个数；⑤公报载「城镇居民人均可支配收入48124元，增长4.7%；城镇居民人均消费支出28938元，增长4.8%；城镇恩格尔系数30.6%」，逐项一致。**读数提示：本表「平均每人总支出」行 2024 列印 54578，紧邻的「平均每人消费支出」行才是 28938，两者相差 25640 元（实物+非消费支出），首次读取极易串行，须用恩格尔系数 30.6% 反算校正。**",
+      "total": 28938,
+      "items": {
+        "food": 8865,
+        "clothing": 1605,
+        "housing": 5546,
+        "household": 1746,
+        "transport": 4006,
+        "edu_culture": 3557,
+        "health": 2809,
+        "other": 804
+      },
+      "income": 48124
+    },
+    "德阳": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《德阳统计年鉴-2025》第八篇 人民生活（书页104-105 / PDF第130-131页）。载体：整本 PDF（365页 / 3.6MB，**有文本层**，pypdf 直抽；数字为全角/OCR 文本层，已用 unicodedata.normalize('NFKC') 归一化后再解析，未做四舍五入改动）。文本层原文与页图存证 atlas/evidence/510600/。表8-2「城镇居民人均可支配收入及构成」+ 表8-3「城镇居民人均消费支出及构成」2024 年列，均为「绝对额(元) + 比重(%)」双列。表内第一类为「食品烟酒」（下设食品/烟酒/饮料/饮食服务 4 个子项），即住户调查八大类中的食品烟酒，对应 metric food。公报注3载「由于2020年四川省乡镇行政区划调整和村级建制调整，全省城乡属性和统计口径发生了较大变化，2023年四川各市县居民收支数据按城乡属性变化后的新口径进行核算」。校验：①八项和 10634+2028+4555+1951+5600+3524+1945+906=31143，与消费支出 31143 完全相等（差 0 元）；②构成比 34.1/6.5/14.6/6.3/18.0/11.3/6.2/2.9 由金额反算逐项吻合（10634/31143=34.15→34.1、2028/31143=6.51→6.5、4555/31143=14.63→14.6、1951/31143=6.26→6.3、5600/31143=17.98→18.0、3524/31143=11.32→11.3、1945/31143=6.25→6.2、906/31143=2.91→2.9）；③可支配收入 49058 = 工资性 28638 + 经营净 7719 + 财产净 3124 + 转移净 9578（合计 49059，差 1 元为逐项舍入）；④市统计局《2024年统计公报》载「全年城镇居民人均可支配收入49058元，比上年增长5.1%；城镇居民人均消费支出31143元，增长5.9%」，逐项一致。⑤同册表8-1载2023 年城镇居民人均可支配收入 46700，公报增速 49058/46700-1=5.05%→5.1%，吻合。本表只发城镇口径（表8-1 为城镇/农村分列，无全体居民八类），故仅入 spend_urban.*。",
+      "total": 31143,
+      "items": {
+        "food": 10634,
+        "clothing": 2028,
+        "housing": 4555,
+        "household": 1951,
+        "transport": 5600,
+        "edu_culture": 3524,
+        "health": 1945,
+        "other": 906
+      },
+      "income": 49058
+    },
+    "南充": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《南充统计年鉴-2025》第九篇 人民生活和社会保障。载体：**整包 zip 按章分 xls**（南充市政府网 www.nanchong.gov.cn/zwgk/sjfb/tjnj/202605/P020260519336936861625.zip，468KB，内含 21 个章级 xls/xlsx；本表取自「（9）人民生活和社会保障.xls」，139KB，31 个 sheet）。原始 xls 与文本摘录存证 atlas/evidence/511700/。zip 内文件名为 GBK 且未设 UTF-8 标志位，需 `name.encode('cp437').decode('gbk')` 还原。**精度说明**：单元格原始值是全精度浮点（如 20289.4833064681），但单元格数字格式串为 `0.0_`，即年鉴正表印刷值就是一位小数。本次入库取 round(raw,1)，与印刷值一致；不保留浮点尾数，也不做二次舍入。表内第一类为「食品烟酒」（下设食品/烟酒/饮料/饮食服务），即住户调查八大类中的食品烟酒，对应 metric food。表注载「由于2020年四川省乡镇行政区划调整和村级建制调整后，全省城乡属性和统计口径发生了较大变化，2023年四川各市县居民收支数据按城乡属性变化后的新口径进行核算，并按可比口径计算与上年同比增幅」。 表9-7「城镇居民可支配收入及构成」+ 表9-8「城镇居民消费支出」2024年列。校验：①可支配收入 42189.1 = 工资性 21889.1 + 经营净 7132.4 + 财产净 2965.1 + 转移净 10202.5，合计完全相等；②八项和 8570.6+1899.3+4043.8+1919.3+3559.6+3003.3+2112.1+803.5=25911.5，与消费支出 25911.5 完全相等（差 0 元）；③恩格尔系数反算 8570.6/25911.5=33.08%→33.1%；④市统计局《2024年统计公报》载「城镇居民人均可支配收入42189元，比上年增长4.3%。其中，工资性收入21889元、经营净收入7132元、财产净收入2965元、转移净收入10203元。城镇居民人均消费支出25911元，增长4.4%。其中，教育文化娱乐支出增长11.4%，交通通信支出增长7.9%，其他用品和服务支出增长12.5%。城镇居民恩格尔系数33.1%」，与本表逐项一致；⑤用公报的四个增速反算本表 2023→2024 列，逐一命中：消费支出 24826.9→25911.5 = +4.4%、教育文化娱乐 2694.8→3003.3 = +11.4%、交通通信 3300.2→3559.6 = +7.9%、其他用品及服务 714.1→803.5 = +12.5%。",
+      "total": 25911.5,
+      "items": {
+        "food": 8570.6,
+        "clothing": 1899.3,
+        "housing": 4043.8,
+        "household": 1919.3,
+        "transport": 3559.6,
+        "edu_culture": 3003.3,
+        "health": 2112.1,
+        "other": 803.5
+      },
+      "income": 42189.1
+    },
+    "泸州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《泸州统计年鉴2025》第七篇 社会保障和人民生活。载体：**网页版年鉴，每张表是一张 JPG**（栏目 https://tjj.luzhou.gov.cn/tjsj/tjnj/2025ntjnj/qshbzhrmsh6 ，表页 URL 形如 .../74qsczjmrjxfzc20152024n，正文里只有 <img src=/upload/image/tjdata/nianjian/2025/2025_133.jpg>，没有 HTML table、没有 PDF/zip 全文）。原图 800×1104，105KB。读数方式：2 倍放大后先人工读图，再用 tools/ocr（macOS Vision）独立复核一遍，y 容差 0.012 聚类成行，两法读数逐格一致才采用。原图存证 atlas/evidence/510700/。表注载「本表中人均收支数据，2015 年起使用全国城乡一体化住户调查新统计口径；2023 年起采用城乡属性变化后的新核算口径」，确认为城镇常住居民口径。表内第一类为「食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。校验：①可支配收入 47748 = 工资性 26439 + 经营净 8742 + 财产净 2357 + 转移净 10210，合计完全相等；②八项和 10486+1998+4502+1877+4651+3334+2927+963=30738，与人均消费支出 30737 差 1 元（逐项舍入）；③恩格尔系数反算 10486/30737=34.11%→34.1%；④市统计局《2024年统计公报》载「全年城镇居民人均可支配收入47748元，比上年增长4.4%。其中，工资性收入26439元、经营净收入8742元、财产净收入2357元、转移净收入10210元。城镇居民人均生活消费支出30737元，增长3.8%。其中，交通通信支出比上年增长0.4%，教育文化娱乐支出增长9.1%，其他用品和服务消费支出增长4.8%。城镇居民恩格尔系数34.1%」，与本表逐项一致；⑤用公报增速反算本表 2023→2024 列：交通通信 4634→4651=+0.4%、教育文化娱乐 3056→3334=+9.1%，均命中。（其他用品和服务 918→963=+4.9%，公报印 4.8%，差 0.1pp，源于公报按未舍入内部值计算，不影响入库。）本篇只发城镇（7-2/7-3/7-4）与农村（7-7/7-8/7-9）两套，无全体居民八类，故仅入 spend_urban.*。",
+      "total": 30737,
+      "items": {
+        "food": 10486,
+        "clothing": 1998,
+        "housing": 4502,
+        "household": 1877,
+        "transport": 4651,
+        "edu_culture": 3334,
+        "health": 2927,
+        "other": 963
+      },
+      "income": 47748
+    },
+    "资阳": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《资阳统计年鉴2025》第七篇 人民生活（书页72 / PDF第93页；收入表7-6 见书页75 / PDF第96页）。载体：整本 PDF（249页 / 54.8MB，**有文本层**，pypdf 直抽，数字已用 unicodedata.normalize('NFKC') 归一化）。入口：资阳市政府网 CMS 的内联 listData（栏目 /zysrmzf/tjnj/pc/list.html，articleFiles 为空，须再打开内容页 content_2010873046438178816.html 才能取到 PDF 直链 /zysrmzf/tjnj/2010873046438178816/RD4a3ToR.pdf）。年鉴由资阳市统计局、国家统计局资阳调查队合编。表内第一类为「食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。**口径确认**：本表标题写「城镇住户」，但表7-6 内部结构为 工资性/经营净/财产净/转移净 + 实物可支配收入，且公报同值为 43754，可确认为城乡一体化住户调查的城镇常住居民口径（非老口径城市住户调查）。校验：①可支配收入 43754 = 工资性 24774 + 经营净 5478 + 财产净 2797 + 转移净 10705，合计完全相等；②八项和 8580+1494+4419+1831+3566+3346+2543+624=26403，与消费支出 26403 完全相等（差 0 元）；③恩格尔系数反算 8580/26403=32.50%→32.5%；④市统计局《2024年统计公报》载「城镇居民人均可支配收入43754元，比上年增加2025元，增长4.9%。其中，工资性收入24774元，增长6.6%；经营净收入5478元，增长1.2%；财产净收入2797元，增长3.3%；转移净收入10705元，增长3.4%。城镇居民人均消费支出26403元，增长5.1%。城镇居民恩格尔系数32.5%」，与本表逐项一致；⑤同册表7-8「城镇住户人均总支出情况」自带 2024/2023/增减/增长% 四列，其增速与公报完全对齐：消费支出 25125→26403 = +5.1%、交通通信 3122→3566 = +14.2%、教育文化娱乐 3078→3346 = +8.7%、医疗保健 2389→2543 = +6.5%，正是公报原文所列的四个数。本篇只发城镇（7-1~7-8）与农村（7-9~7-16）两套，无全体居民八类，故仅入 spend_urban.*。",
+      "total": 26403,
+      "items": {
+        "food": 8580,
+        "clothing": 1494,
+        "housing": 4419,
+        "household": 1831,
+        "transport": 3566,
+        "edu_culture": 3346,
+        "health": 2543,
+        "other": 624
+      },
+      "income": 43754
+    },
+    "云浮": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《云浮统计年鉴——2025》第十篇 人民生活和物价指数（书页207-210 / PDF第225-228页）。载体：整本 PDF（327页 / 8.6MB，**有文本层**，pypdf 直抽，数字已 NFKC 归一化）。入口：云浮市统计局「统计年鉴」栏目 /tjj/zdht/sy/tjnj/ → 「2025年云浮统计年鉴（PDF）」content/post_1985266.html → 附件直链 /attachment/0/135/135411/1985266.pdf。本篇简要说明载「本篇资料反映云浮市居民家庭基本情况、收入与消费支出结构、消费、商品零售、工业生产者出厂价格指数」「本篇资料由国家统计局云浮调查队整理编辑」，表下注「表中数据来源于云浮调查队」——确认为城乡一体化住户调查口径。表内第一类为「食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。两表都自带「2024年比2023年增长(%)」列，是校验金矿。 表10-2「城镇居民家庭基本情况」及其续表 2024 年列。校验：①可支配收入 34887 = 工资性 24337 + 经营净 4149 + 财产净 2755 + 转移净 3647（合计 34888，差 1 元为逐项舍入）；②八项和 8384+582+4746+738+2867+1980+1350+396=21043，与人均消费支出 21044 差 1 元（逐项舍入）；③构成比 39.8/2.8/22.6/3.5/13.6/9.4/6.4/1.9 由金额反算逐项吻合；④市统计局《2024年统计公报》载「按常住地分，城镇居民人均可支配收入34887元，增长3.7%；城镇居民人均消费支出21044元，上升5.0%……其中城镇为39.8%（恩格尔系数）」，与本表逐项一致；⑤本表自带增速列反算：消费支出 20043→21044=+5.0%、教育文化娱乐 1756→1980=+12.8%、其他用品和服务 361→396=+9.8%，与表内印刷增速完全一致。",
+      "total": 21044,
+      "items": {
+        "food": 8384,
+        "clothing": 582,
+        "housing": 4746,
+        "household": 738,
+        "transport": 2867,
+        "edu_culture": 1980,
+        "health": 1350,
+        "other": 396
+      },
+      "income": 34887
+    },
+    "汕头": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《汕头统计年鉴2025》第六篇 人民生活（书页95-97 / PDF第3、7 页）。载体：**按章分 PDF 的单章附件**——汕头市统计局年鉴页 post_2520809.html 里把 19 章各挂一个 PDF 附件，「6.人民生活」对应 https://www.shantou.gov.cn/attachment/0/150/150173/2520809.pdf（18 页 / 24.7MB，纯扫描无文本层）。读数方式：300dpi 渲染后逐格读图，再用 tools/ocr（macOS Vision）独立复核 2024 列与构成比列，两法一致才采用；最后用市统计局《2024年统计公报》图 10 的饼图标注做终局互证。原图存证 atlas/evidence/440500/。表内第一类为「食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。 表6-5「城镇居民家庭收支基本情况」2024 年列（书页97 / PDF第7页）。校验：①可支配收入 39289 = 工资性 26335 + 经营净 5367 + 财产净 2867 + 转移净 4720，合计完全相等；②八项和 11012+1123+5559+1514+2229+2202+1600+1022=26261，与人均消费支出 26261 完全相等（差 0 元）；③恩格尔系数反算 11012/26261=41.93%→41.9%，与公报「其中，城镇为41.9%」及表内构成比首行 41.9 三处一致；④市统计局《2024年统计公报》载「按常住地分，城镇居民人均可支配收入39289元，增长3.2%；城镇居民人均消费支出26261元，增长4.5%」，逐项吻合。【注意】汕头本章只发全市/城镇/农村三套表（6-1、6-5、6-10），城镇表不含全体口径交叉列，故全体与城镇分别登记为两条记录。",
+      "total": 26261,
+      "items": {
+        "food": 11012,
+        "clothing": 1123,
+        "housing": 5559,
+        "household": 1514,
+        "transport": 2229,
+        "edu_culture": 2202,
+        "health": 1600,
+        "other": 1022
+      },
+      "income": 39289
+    },
+    "保山": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《保山统计年鉴2025》第十篇 物价人民生活 表三「城市住户基本情况」（书页129 / PDF第145页）2024 年列。载体：整本 PDF（350 页 / 17.7MB，**有文本层**，pypdf 直抽，数字已 NFKC 归一化）。**入口坑**：保山年鉴页 https://www.baoshan.gov.cn/info/7106/10338634.htm 的附件不是普通链接，而是 `showVsbpdfIframe(\"/virtual_attach_file.vsb?afc=…\")` 虚拟附件接口——把页面里的 afc 参数拼到域名后直接 GET，返回的就是 PDF 本体（本次 17.7MB / 350 页），带 Referer 与普通 UA 即可，不需要 token。本表行序与常见版本不同：食品烟酒/衣着/**生活用品及服务/医疗保健/交通通信/教育文化娱乐/居住**/其他用品和服务，已按行名逐项对位，未按列位硬套。**口径确认**：本表标题写「城市住户」，但同册《2024年保山市国民经济和社会发展统计公报》原文写「城镇常住居民人均消费支出 26565 元，增长 4.5%」，与本表 2024 年「(一)消费支出 26565」完全相等，且表内 ±% 列印 +4.5%，与公报增速一致——确认本表即城镇常住居民口径（非老口径城市住户调查）。校验：①可支配收入 44033 = 工资性 26708 + 经营净 7406 + 财产净 4444 + 转移净 5475，合计完全相等；②八项和 7501+1321+1290+3018+3304+3159+6276+696=26565，与消费支出 26565 完全相等（差 0 元）；③同册表五「主要年份城镇居民人均可支配收入」合计列 2024 年 = 44033，与本表一致；④公报载「全年居民人均消费支出 19762 元，比上年增长 5.8%，城镇常住居民人均消费支出 26565 元，增长 4.5%」，逐项吻合。本篇只发城镇（六、?）与农村（六、农村住户调查基本情况）两套住户调查表，无全体居民八类表，故只入 spend_urban.*。",
+      "total": 26565,
+      "items": {
+        "food": 7501,
+        "clothing": 1321,
+        "housing": 6276,
+        "household": 1290,
+        "transport": 3304,
+        "edu_culture": 3159,
+        "health": 3018,
+        "other": 696
+      },
+      "income": 44033
+    },
+    "攀枝花": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《攀枝花统计年鉴—2025》第八篇 人民生活 表8-2「城镇居民收支情况（2024年）」（书页70-73 / PDF第92-95页）。载体：整本 PDF（394 页 / 4.3MB，**有文本层**，pypdf 直抽，数字已 NFKC 归一化）。入口：tjj.panzhihua.gov.cn/uploadfiles/202608/13/2026081310173286699811.pdf。表内第一类为「食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。本表数值带一位小数，按原样入库。校验：①可支配收入 49930.9 = 工资性 31502.4 + 经营净 6354.8 + 财产净 2279.3 + 转移净 9794.4，合计完全相等；其中工资性 31502.4 = 工资 28613.6 + 实物福利 140.1 + 其他 2748.7，转移净 9794.4 = 转移性收入 14125.6 - 转移性支出 4331.2；②八项和 9616.7+1577.1+4449.6+1977.9+4459.4+3335.6+3673.1+930.0=30019.4，与消费支出 30019.4 完全相等（差 0 元）；③子项交叉验证：交通通信 4459.4 = 交通 3457.4 + 通信 1002.0；教育文化娱乐 3335.6 = 教育 2234.4 + 文化娱乐 1101.2；医疗保健 3673.1 = 医疗器具及药品 1009.6 + 医疗服务 2663.5；居住 4449.6 = 房租 161.7 + 维修管理 1008.4 + 水电燃料 890.0 + 自有住房折算租金 2389.5；其他用品和服务 930.0 = 其他用品 292.5 + 其他服务 637.6；④市统计局《2024年统计公报》载「全年城镇居民人均可支配收入49931元，比上年增长4.5%」，正是本表 49930.9 的四舍五入值。【读数提示】该表跨 4 页、列序在抽取时整体错位一行（首行 66638.4 是「总支出」而非「消费支出」），已用八项和 = 30019.4 的恒等式定位正确起点，未按视觉顺序硬读。",
+      "total": 30019.4,
+      "items": {
+        "food": 9616.7,
+        "clothing": 1577.1,
+        "housing": 4449.6,
+        "household": 1977.9,
+        "transport": 4459.4,
+        "edu_culture": 3335.6,
+        "health": 3673.1,
+        "other": 930.0
+      },
+      "income": 49930.9
+    },
+    "定西": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《定西统计年鉴—2025》资料篇「人民生活、物价」表9-1「2024年分县区城镇居民人均可支配收入」+ 表9-3「2024年分县区城镇居民人均总支出」（书页287、289 / PDF第297、299页）**定西市列**（首列）。载体：整本 PDF（424 页 / 4.1MB，**有文本层**，pypdf 直抽，数字已 NFKC 归一化）。入口：tjj.dingxi.gov.cn/module/download/downfile.jsp?classid=0&filename=2d2127ea44984337888a8c9ed7d65390.pdf。表注「1.因四舍五入原因,可能存在分项之和与总量不等情况。2.以上数据均为抽样调查样本数据,不代表总体情况。」表内第一类为「食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。校验：①可支配收入 34720 = 工资性 26502 + 经营净 2615 + 财产净 1756 + 转移净 3847，合计完全相等；②八项和 6958+1993+4930+1613+3143+2644+1800+443=23524，与消费支出 23525 差 1 元（逐项舍入）；③市统计局《2024年统计公报》载「全年城镇居民人均可支配收入34720元，比上年增长5.1%；城镇居民人均消费支出23525元，增长5.0%；城镇居民家庭恩格尔系数为29.6%」——恩格尔系数由本表反算 6958/23525=29.58%→29.6%，三者逐项吻合；④同册表9-2「分县区城镇居民人均总收入」可交叉核对工资性 26502、经营性 4921 等分项一致。",
+      "total": 23525,
+      "items": {
+        "food": 6958,
+        "clothing": 1993,
+        "housing": 4930,
+        "household": 1613,
+        "transport": 3143,
+        "edu_culture": 2644,
+        "health": 1800,
+        "other": 443
+      },
+      "income": 34720
+    },
+    "揭阳": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《揭阳统计年鉴2025》光盘版**单文件 HTML**（整包 zip：www.jieyang.gov.cn/attachment/0/176/176287/1000579.zip，107KB，内含唯一文件「2025年统计年鉴.htm」966KB，**UTF-8 编码**，全 362 张表内联在一个 HTML 里，用 `<a href=\"#bN\">` 锚点导航）。**入口坑**：①zip 内文件名是 GBK，需 `name.encode('cp437').decode('gbk')` 还原；②HTML 是 UTF-8 不是 GBK，用 gb18030 解会直接失败（pd.read_html 会静默产出乱码表）；③pandas 的表格序号与 HTML 源码里 `<table>` 的序号不一致（版面表格被 read_html 丢弃），定位表要用「按源码位置数 `<table>` 的个数」而不是 pandas 的 index。本年鉴对应的两张表：源码第 409 张表「全市居民人均可支配收入及消费性支出」、第 412 张表「城镇居民人均可支配收入及消费性支出」、第 415 张表「农村居民人均可支配收入及消费性支出」。表内第一类为「食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。 「城镇居民人均可支配收入及消费性支出」表（2024 年）。校验：①可支配收入 32898 = 工资性 18574 + 经营净 7108 + 财产净 2344 + 转移净 4873（合计 32899，差 1 元为逐项舍入）；②八项和 9576+705+5027+885+1924+1842+976+647=21582，与消费性支出 21582 完全相等（差 0 元）；③市统计局《2024年统计公报》载「其中，城镇居民人均可支配收入32898元，增长5.1%；农村居民人均可支配收入21245元，增长7.0%」，与本表及农村表（21245）逐项一致。",
+      "total": 21582,
+      "items": {
+        "food": 9576,
+        "clothing": 705,
+        "housing": 5027,
+        "household": 885,
+        "transport": 1924,
+        "edu_culture": 1842,
+        "health": 976,
+        "other": 647
+      },
+      "income": 32898
+    },
+    "襄阳": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《襄阳统计年鉴2025》第七篇 人民生活 表7-2「2024年襄阳市居民收支情况」（书页92 / b 卷 PDF 第52页）。载体：**按章分 PDF 的正文卷**——襄阳市统计局年鉴页 post_4005671.html 把年鉴拆成 3 个 PDF（a 卷 46 页 = 目录+特载，b 卷 144 页 = 正文，c 卷 68 页 = 附录），正文卷无文本层，纯扫描。b 卷页码与书页偏移 40（b 卷 p45 = 书页 85 = 6-1 消费价格指数）。读数方式：300dpi 渲染读图 + tools/ocr 复核；表头为「全体居民 / 城镇居民 / 农村居民」三列同表，一次拿到两套口径。原页图存证 atlas/evidence/420600/。表内第一类为「食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。校验：【全体居民】①可支配收入 39741 = 工资性 19445 + 经营净 9788 + 财产净 2497 + 转移净 8011，合计完全相等；②八项和 8202+1643+4567+1476+3509+3165+2377+819=25758，与消费支出 25758 完全相等（差 0 元）；【城镇居民】③可支配收入 48194 = 26088 + 8801 + 3664 + 9641，合计完全相等；④八项和 9248+1943+5154+1675+3985+3606+2617+1013=29241，与消费支出 29241 完全相等（差 0 元）；【农村居民】⑤可支配收入 25583 = 8262+11385+557+5379，消费支出 19960 = 6502+1123+3564+1135+2688+2454+1989+505，两式均完全相等，证明本表三列同源、口径一致（农村列用于自检，不入库）；⑥市统计局《2024年统计公报》载「全市全体居民人均可支配收入39741元，比上年增长4.9%。按常住地分，城镇居民人均可支配收入48194元，增长4.5%；农村居民人均可支配收入25583元，增长5.8%。全体居民人均生活消费支出25758元，增长2.7%。按常住地分，城镇居民人均生活消费支出29241元，增长3.0%；农村居民人均生活消费支出19960元，增长1.8%」——与本表逐项完全一致。",
+      "total": 29241,
+      "items": {
+        "food": 9248,
+        "clothing": 1943,
+        "housing": 5154,
+        "household": 1675,
+        "transport": 3985,
+        "edu_culture": 3606,
+        "health": 2617,
+        "other": 1013
+      },
+      "income": 48194
+    },
+    "恩施土家族苗族自治州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《恩施统计年鉴2024》第八章 住户调查 表8-4「全体常住居民人均可支配收入和生活消费支出」+ 表8-5「城镇常住居民人均可支配收入和生活消费支出」（书页159、162 / PDF第173、176 页）**恩施州列**（首列）。载体：整本 PDF（373 页 / 135MB，**纯扫描无文本层**），300dpi 渲染读图 + tools/ocr 复核；原页图存证 atlas/evidence/422800/。入口：http://upload.enshi.cn/userfiles/ztjj/tjnj/2024esztjnj.pdf（恩施州统计局文件服务器，年鉴文件按 <年份>esztjnj.pdf 命名；2025/2026 命名均 404，2024 版已是最新，内含 2024 年数据）。表内第一类为「食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。表注「由于四舍五入原因，部分分项、增幅、分项合计数据存在细微差异。」表中列序为 恩施州 / 恩施市 / 利川市…，本条取**恩施州（州级）列**，不是州首府恩施市。 表8-5 城镇常住居民 2024 年列。校验：①可支配收入 40015 = 工资性 23881 + 经营净 5419 + 财产净 2997 + 转移净 7718，合计完全相等；②八项和 9473+2226+5304+1965+3723+4262+2669+617=30239，与生活消费支出 30239 完全相等（差 0 元）；③《2024年恩施州国民经济和社会发展统计公报》载「全年城镇常住居民人均可支配收入40015元，增长4.6%；人均生活消费支出30239元，增长3.7%」——与本表逐项完全一致；④表内自带 2023 年列与增幅列，可反算：人均可支配收入 38248→40015 = +4.6%、生活消费支出 29160→30239 = +3.7%，与公报增速一致；⑤表内 2023 列的八项也能自洽（9473/30239=31.3% 恩格尔、2226、5304、1965、3723、4262、2669、617），证明本表行序未串行。",
+      "total": 30239,
+      "items": {
+        "food": 9473,
+        "clothing": 2226,
+        "housing": 5304,
+        "household": 1965,
+        "transport": 3723,
+        "edu_culture": 4262,
+        "health": 2669,
+        "other": 617
+      },
+      "income": 40015
+    },
+    "荆门": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《荆门统计年鉴2025》第六章 人民生活和物价指数 表6-4「荆门城镇居民收入与消费」（sheet「6-4、5城镇居民收支及耐用品」）。载体：**整包 zip 按章分 xls**——荆门市统计局年鉴下载 http://tjj.jingmen.gov.cn/module/download/downfile.jsp?classid=0&filename=a374aab09d424fb3ab76f992b5058c2a.zip（618KB，内含 21 个章级 xls；zip 内文件名为 GBK，需 `name.encode('cp437').decode('gbk')` 还原）。本表为「年份 × 指标」矩阵，列序 2016-2024，**2024 年为末列**。原 xls 存证 atlas/evidence/420800/。表内第一类为「食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。校验：①城镇常住居民人均可支配收入 45468 = 工资性 25039 + 经营净 7496 + 财产净 3335 + 转移净 9598，合计完全相等；②八项和 9638+2743+5452+1999+3747+3948+2280+1085=30892，与平均每人每年消费性支出 30892 完全相等（差 0 元）；③市统计局《2024年统计公报》载「全年全市城镇常住居民人均可支配收入为45468元，比上年增长4.4%；农村常住居民人均可支配收入为27450元，增长6.5%……按常住地分，城镇居民人均消费支出30892元，增长4.3%」，逐项一致；④用公报增速反算本表 2023→2024 列：45468/43543-1=+4.4%、30892/29618-1=+4.3%，与公报两个增速完全一致。本册只发城镇（6-4）与农村（6-6~6-9）两套，公报虽载「全市居民人均消费支出25452元」但未拆八类，故本条只入 spend_urban.*。",
+      "total": 30892,
+      "items": {
+        "food": 9638,
+        "clothing": 2743,
+        "housing": 5452,
+        "household": 1999,
+        "transport": 3747,
+        "edu_culture": 3948,
+        "health": 2280,
+        "other": 1085
+      },
+      "income": 45468
+    },
+    "十堰": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《十堰统计年鉴-2025》第八章 居民生活（书页105-109 / PDF第124-128页）。载体：整本 PDF（436页 / 10.7MB，**有文本层**，pypdf 直抽；数字为半角与全角混排，已用 unicodedata.normalize('NFKC') 归一化后再解析，未做四舍五入改动）。文本层原文存证 atlas/evidence/420600/。表8-4「各县市区城镇居民人均生活消费支出(2024)」首行「全市」即十堰市域城镇口径；表内第一类为「食品烟酒」（表8-1 中另列「生活用品及服务」），即住户调查八大类中的食品烟酒，对应 metric food。表8-1 注载「2012年开展城乡一体化住户调查工作，2014年以后的指标做相应调整，较往年老口径的数据不可比」，说明本表是 2013 年后城乡一体化的城镇常住居民口径，非老口径城市住户。校验：①八项和 8530+2229+4985+1783+4010+4161+2142+615=28455，与「生活消费支出」28455 完全相等（差 0 元）；②表8-1「城镇居民人均收入与支出情况」2024 年列：可支配收入 41529、消费性支出 24895、工薪收入 28455、食品烟酒 8530、衣着 2229、生活用品及服务 1783，食品烟酒/衣着/生活用品三列与表8-4 逐格一致（内部互证）；③市统计局《2024年统计公报》载「全年全市全体居民人均可支配收入32140元，比上年增长5.2%。按常住地分，城镇居民人均可支配收入41529元，增长4.2%。农村居民人均可支配收入16294元，增长6.1%。全年全市居民人均消费支出23274元，比上年增长3.0%。按常住地分，城镇居民人均消费支出28455元，增长2.9%；农村居民人均消费支出14805元，增长3.2%」，逐项一致；④用公报增速反算本表上年列：可支配收入 39851→41529 = +4.21%→公报 4.2%、消费支出 27652(表8-1 2023 列)→28455 = +2.9%、农村可支配收入 15354→16294 = +6.12%→公报 6.1%、农村消费支出 14345(表8-3)→14805 = +3.2%，四项全部命中。本表只发城镇口径（8-4 城镇、8-8 农村，另有 8-3 全市居民仅给总量），故仅入 spend_urban.*。",
+      "total": 28455,
+      "items": {
+        "food": 8530,
+        "clothing": 2229,
+        "housing": 4985,
+        "household": 1783,
+        "transport": 4010,
+        "edu_culture": 4161,
+        "health": 2142,
+        "other": 615
+      },
+      "income": 41529
+    },
+    "怀化": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《怀化统计年鉴-2025》「城市高质量发展基本情况表(2024年)」续3（书页39 / PDF第47页）。载体：整本 PDF（326页 / 2.6MB，**有文本层**，pypdf 直抽；已用 NFKC 归一化）。因该表在 PDF 中的文本流顺序被打乱（数值集中在页尾、指标名在页首），故另以 pdftoppm 200dpi 渲染该页读图核对，页图存证 atlas/evidence/431800/。表中「城镇居民人均消费支出」及「其中:食品烟酒/衣着/居住/生活用品及服务/交通和通信/教育文化娱乐/医疗保健/其他用品及服务」八项，为「全市」列（该表第3列「其中:市辖区」这几行全为「-」，因市辖区无独立住户调查样本）；表内第一类为「食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。同表「续2」页载：居民人均可支配收入 26017、城镇居民人均可支配收入 37742、农村居民人均可支配收入 16365、城镇居民人均消费支出 27317、农村居民人均消费支出 13835。校验：①八项和 8478+2063+4462+1678+3102+4604+2081+850=27318，与「城镇居民人均消费支出」27317 差 1 元（逐项舍入）；②同表续2 的「城镇居民人均可支配收入 37742」与「农村居民人均消费支出 13835」同页互证，且城镇/农村两条消费支出（27317 / 13835）均与国调信息网分季度表全年数一致；③国家统计局湖南调查总队《2024年怀化市城乡居民人均可支配收入和消费(分季度)》载全年「城镇居民人均可支配收入 37742 增速5.0%」「城镇居民人均消费支出 27317 增速5.5%」「农村居民人均可支配收入 16365 增速6.6%」「农村居民人均消费支出 13835 增速4.9%」「全体居民人均可支配收入 26017 增速6.0%」「全体居民人均消费支出 19923 增速5.6%」——逐项一致；④《怀化市2024年1-12月主要经济指标完成情况表》载「全体居民人均可支配收入 26017 元 同比6.0、城镇居民人均可支配收入 37742 元 同比5.0、农村居民人均可支配收入 16365 元 同比6.6」，与上表互证。本表只发城镇口径消费八类（农村仅给总量 13835），故仅入 spend_urban.*。",
+      "total": 27317,
+      "items": {
+        "food": 8478,
+        "clothing": 2063,
+        "housing": 4462,
+        "household": 1678,
+        "transport": 3102,
+        "edu_culture": 4604,
+        "health": 2081,
+        "other": 850
+      },
+      "income": 37742
+    },
+    "岳阳": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《岳阳统计数据集(2024年-2025年)》第二章 人民生活（书页83-84 / basic-html page93-94）。载体：**「名编辑」电子书**（岳阳统计局 tjj.yueyang.gov.cn/tjnj2425/，620 页），`mobile/javascript/search_config.js` 的 `textForPages` 数组逐页存有 OCR 全文（1.98MB），**零 PDF 下载、零 OCR 成本**；配套 `files/basic-html/pageN.html` 可逐页对照。表2-10「全市城乡居民住户收支」一表三段（全市城乡居民 / 城镇居民 / 农村居民），单位元，列 2023年、2024年。表内第一类为「食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。 第二段「二、城镇居民住户收支」2024年列（城镇口径）。校验：①八项和 9610+2155+5065+1847+4667+4306+2357+916=30923，与「消费支出」30923 完全相等（差 0 元）；②可支配收入 45763 = 工资性 28439 + 经营净 5421 + 财产净 3030 + 转移净 8873，合计完全相等；③市统计局《2024年统计公报》载「其中城镇居民人均可支配收入45763元，增长3.9%；农村居民人均可支配收入24522元，增长5.8%。其中城镇居民人均消费支出30923元，增长5.0%；农村居民人均消费支出21379元，增长4.3%」，逐项一致；④国家统计局湖南调查总队分季度表载全年「城镇居民人均可支配收入 45763 增速3.9」「城镇居民人均消费支出 30923 增速5.0」，逐项一致；⑤用公报增速反算本表 2023 列：消费支出 29451→30923 = +4.99%→公报 5.0%、可支配收入 44045→45763 = +3.90%→公报 3.9%，全部命中；⑥表2-11「各县市区居民人均可支配收入」岳阳市行城镇 45763 与本表一致，且《湖南省各市州城镇居民可支配收入》表中岳阳市 2024 年 45763 同样吻合（三方互证）。",
+      "total": 30923,
+      "items": {
+        "food": 9610,
+        "clothing": 2155,
+        "housing": 5065,
+        "household": 1847,
+        "transport": 4667,
+        "edu_culture": 4306,
+        "health": 2357,
+        "other": 916
+      },
+      "income": 45763
+    },
+    "娄底": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《娄底统计年鉴-2025》第六章 人民生活（书页181、189 / PDF第225、233页）。载体：整本 PDF（593页 / 19.8MB，**有文本层但数字为字形编码**（pypdf 抽出 `/G21` 一类字形名），按书页号定位后用 pdftoppm 300dpi 渲染读图，原图存证 atlas/evidence/431300/）。表6-1「居民收支情况(2024年)」与表6-9「居民人均生活消费支出(2024年)」均为「全体居民 / 城镇居民 / 农村居民」三列同表，取**城镇居民列**。表6-9 指标序列为「(一)食品烟酒 (二)衣着 (三)居住 (四)生活用品及服务 (五)交通通信 (六)教育文化娱乐 (七)医疗保健 (八)其他用品和服务」，第一类即住户调查八大类中的食品烟酒，对应 metric food。校验（城镇口径）：①八项和 8256+1983+4243+1825+2841+4257+2762+608=26775，与表6-1/表6-9「消费支出」26776 差 1 元（逐项舍入）；②可支配收入 39826 = 工资性 23085 + 经营净 3767 + 财产净 2200 + 转移净 10775，合计 39827，差 1 元（逐项舍入）；③市统计局《2024年统计公报》载「城镇居民人均可支配收入39826元，增长4.1%，其中，工资性收入23085元，经营净收入3767元，转移净收入10775元，财产净收入2200元」——四项金额逐项一致；「城镇居民人均消费支出26776元，增长5.3%」「城镇居民恩格尔系数为30.8%」；④恩格尔系数反算 8256/26776=30.83%→公报 30.8%，吻合；⑤市统计局《2024年1-12月人民生活与物价指标》载「城镇居民人均可支配收入 39826 累计同比4.1」「城镇居民人均生活消费支出 26776 累计同比5.3」，一致；⑥同册表13-59「住户调查主要指标(2024年)」中娄底市行（全体 28491 / 城镇 39826 / 农村 19074）与本表一致，且《湖南省各市州城镇居民可支配收入》表中娄底市 2024 年 39826 亦吻合（省年鉴级互证）。",
+      "total": 26776,
+      "items": {
+        "food": 8256,
+        "clothing": 1983,
+        "housing": 4243,
+        "household": 1825,
+        "transport": 2841,
+        "edu_culture": 4257,
+        "health": 2762,
+        "other": 608
+      },
+      "income": 39826
+    },
+    "邵阳": {
+      "caliber": "urban",
+      "period": "2023-12",
+      "source": "stats_yearbook",
+      "source_ref": "《邵阳统计年鉴-2024》第六篇「城市社会经济基本情况」表6-1（书页217-218 / PDF第227-228页）。载体：整本 PDF（468页 / 14.2MB，**有文本层但数字为字形编码**——pypdf 抽出的是 `/G21` `/G2A` 一类字形名而非数字，故按书页号定位后用 pdftoppm 300dpi 渲染，并以 tools/ocr（macOS Vision）读数，原图与 OCR 摘录存证 atlas/evidence/430700/）。**页码偏移**：本册 PDF 页 = 书页 + 10（书页216→PDF226、书页217→PDF227 两处实测一致）。**数据年份**：表6-1 表头写「邵阳市城市社会经济基本情况(2023年)」，即本册装的是 **2023 年**数据，故入 2023-12 期。表内「(四)收入和消费 / 2.支出」段：居民人均消费支出 19966、城镇居民人均消费支出 22930、其中：食品烟酒 7103（书页217），衣着 1494、居住 5023、生活用品及服务 1320、交通和通信 2689、教育文化娱乐 3017、医疗保健 1766、其他用品及服务 517（书页218）。**表内用「食品烟酒」（前一页作「食品烟酒」，本册正文用「烟酒食品」）指住户调查八大类中的食品烟酒，对应 metric food。**口径说明：本表「城镇居民人均消费支出」为城镇常住居民口径——《邵阳市2023年国民经济和社会发展统计公报》原文为「按常住地分，城镇居民人均可支配收入36877元、增长4.8%，人均消费性支出22930元、增长5.1%，其中烟酒食品类支出7103元、下降2.2%」，数值完全一致。**校验：①八项和 7103+1494+5023+1320+2689+3017+1766+517=22929，与城镇居民人均消费支出 22930 差 1 元（逐项舍入）；②公报「烟酒食品类支出7103元」与本表「食品烟酒 7103」逐项一致；③市统计局《新中国75年邵阳市经济社会发展成就综述》载「2023年城镇居民人均生活消费支出22930元……食品在消费支出中占23.0%」，本表反算 7103/22930=30.98%（食品烟酒占比）与公报所载 23.0%（食品占消费支出比重，另一口径）并存不悖；④国家统计局邵阳调查队《2023年邵阳居民收入报告》载「城镇居民人均消费支出22930元，比上年增长5.1%；农村居民人均消费支出17693元，增长6.4%」，一致；⑤国家统计局湖南调查总队《2023年邵阳市居民人均可支配收入和消费(分季度)》载全年「城镇居民人均可支配收入 36877」「城镇居民人均消费支出 22930」，一致；⑥同表载城镇居民人均可支配收入 36877（书页217），与公报一致。本表只发城镇口径八类（居民人均消费支出 19966 全市仅给总量，无八类拆分；农村 17693 亦仅给总量），故仅入 spend_urban.*。",
+      "total": 22930,
+      "items": {
+        "food": 7103,
+        "clothing": 1494,
+        "housing": 5023,
+        "household": 1320,
+        "transport": 2689,
+        "edu_culture": 3017,
+        "health": 1766,
+        "other": 517
+      },
+      "income": 36877
+    },
+    "黄冈": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《黄冈统计年鉴-2025》第十三篇 居民收入（书页478 / PDF第488页）。载体：整本 PDF（524页 / 8.1MB，**有文本层**，pypdf 直抽；该表为跨县市宽表，文本层里数值与指标名分列且带「...」省略标记，故按书页号定位后用 pdftoppm 200dpi 渲染读图核对，原图存证 atlas/evidence/421100/）。表「2024年城镇常住居民人均收支情况」首列「黄冈市」即全市城镇口径；表内第一类为「食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。校验：①八项和 10400+2638+2956+2698+2827+4447+2125+1065=29156，与「二、人均生活消费支出(元)」29156 完全相等（差 0 元）；②可支配收入 40324 = 工资性 26760 + 经营净 4207 + 财产净 2123 + 转移净 7234，合计完全相等；③市统计局《2024年统计公报》载「全年城镇常住居民人均可支配收入40324元，增长4.8%；农村常住居民人均可支配收入20553元，增长6.2%。城镇居民恩格尔系数35.67%，农村居民恩格尔系数35.76%」；④恩格尔系数反算 10400/29156=35.67%，与公报**逐位一致**；⑤《2024年黄冈经济运行情况》载「按常住地分，城镇居民人均可支配收入40324元，增长4.8%」，一致；⑥用公报增速反算本表「增幅」行：人均生活消费支出增幅 3.1%、食品烟酒增幅 0.4%、衣着增幅 3.5%、居住增幅 -1.6%、生活用品及服务增幅 6.6%、交通和通信增幅 9.5%、教育文化娱乐增幅 10.3%、医疗保健增幅 -4.8%，与公报「八大类商品和服务价格呈六涨二降」结构一致。本表只发城镇口径八类（农村另表），故仅入 spend_urban.*。",
+      "total": 29156,
+      "items": {
+        "food": 10400,
+        "clothing": 2638,
+        "housing": 2956,
+        "household": 2698,
+        "transport": 2827,
+        "edu_culture": 4447,
+        "health": 2125,
+        "other": 1065
+      },
+      "income": 40324
+    },
+    "潜江": {
+      "caliber": "urban",
+      "period": "2023-12",
+      "source": "stats_yearbook",
+      "source_ref": "《潜江统计年鉴-2024》第八章 人民生活（书页169 / PDF第176页）表8-1「城镇常住居民人均收支情况」。载体：整本 PDF（265页 / 13.3MB，**有文本层**，pypdf 直抽；已用 unicodedata.normalize('NFKC') 归一化，未做四舍五入改动）。文本层原文存证 atlas/evidence/429004/。**数据年份**：本册为《潜江统计年鉴2024》，表内注载「2023年潜江市城镇居民恩格尔系数30.6%」，表内「指标值」为 2023 年数据，故入 2023-12 期。表内第一类为「食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。校验：①八项和 7802+2511+3080+2433+3008+3341+2453+875=25503，与「二、人均生活消费支出」25503 完全相等（差 0 元）；②可支配收入 41462 = 工资性 18970 + 经营性 5557 + 财产净 2626 + 转移净 14309，合计完全相等；③恩格尔系数反算 7802/25503=30.59%→表内注「2023年潜江市城镇居民恩格尔系数30.6%」，吻合；④表内「增幅」列：消费支出 +8.3%、食品烟酒 +2.6%、衣着 +8.0%、居住 +11.5%、生活用品及服务 +7.7%、交通通信 +9.3%、教育文化娱乐 +12.7%、医疗保健 +17.3%、其他用品和服务 +10.8%，自洽。本表只发城镇口径八类（农村另表 8-2），故仅入 spend_urban.*。",
+      "total": 25503,
+      "items": {
+        "food": 7802,
+        "clothing": 2511,
+        "housing": 3080,
+        "household": 2433,
+        "transport": 3008,
+        "edu_culture": 3341,
+        "health": 2453,
+        "other": 875
+      },
+      "income": 41462
+    },
+    "咸宁": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《咸宁统计年鉴-2025》第四章 人民生活（书页77 / PDF第88页）表4-5「城镇常住居民主要收支指标」。载体：整本 PDF（275页 / 5.2MB，**有文本层但数字逐位分隔**（如「9 0 3 7 9 1 5 3」），直接按文本流取数会把「2023年列」误当「2024年列」，故按书页号定位后用 pdftoppm 300dpi 渲染读图核对，原图存证 atlas/evidence/421200/）。表内「(一)食品烟酒」即住户调查八大类中的食品烟酒，对应 metric food。**读数警示：本表有 2023年 / 2024年 / 增幅(%) 三列，文本层把三列数字连在一起（如 2024 年列读作 9037/1731/5395/1401/3654/3889/2543/603 实际是 2023 年列），必须读图确认列位。本条入库取的是图中 2024 年列。校验：①八项和 9153+1727+5339+1351+4173+4068+2514+606=28931，与「二、人均生活消费支出」28931 完全相等（差 0 元）；②可支配收入 42145 = 工资性 20889 + 经营净 9575 + 财产净 3376 + 转移净 8305，合计完全相等；③表内印「恩格尔系数(%) 31.64」，由金额反算 9153/28931=31.64%，逐位一致；④表内印「支出占收入比重(%) 68.65」，由金额反算 28931/42145=68.65%，逐位一致；⑤市统计局《2024年统计公报》载「全年城镇居民人均可支配收入42145元，比上年增长4.4%；农村常住居民人均可支配收入22867元，增长5.8%；城乡居民收入比为1.84」；⑥国家统计局咸宁调查队《2024年咸宁市居民人均可支配收入和消费支出》载「城镇居民人均可支配收入42145元，同比增长4.4%；城镇居民人均工资性收入20889元，增长5.0%；人均经营净收入9575元，增长4.8%；人均财产净收入3376元；人均转移净收入8305元，增长4.5%。城镇居民人均消费支出28931元，增长2.4%」——逐项一致；⑦用公报/调查队增速反算本表 2023 列：40361→42145 = +4.42%→4.4%、28253→28931 = +2.40%→2.4%，全部命中。本表只发城镇口径八类（农村另表 4-6），故仅入 spend_urban.*。",
+      "total": 28931,
+      "items": {
+        "food": 9153,
+        "clothing": 1727,
+        "housing": 5339,
+        "household": 1351,
+        "transport": 4173,
+        "edu_culture": 4068,
+        "health": 2514,
+        "other": 606
+      },
+      "income": 42145
+    },
+    "宜昌": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《宜昌统计年鉴-2025》第四章 人民生活与物价（书页93、96 / PDF第104、106、107页）。载体：整本 PDF（293页 / 4.7MB，**有文本层**，用 `pdftotext -layout` 抽表，表格列位清晰无歧义；已用 unicodedata.normalize('NFKC') 归一化，未做四舍五入改动）。文本层原文存证 atlas/evidence/420500/。表4-1「历年宜昌市城镇常住居民家庭收支情况」2024 年行：人均可支配收入 48543、人均消费支出 30925、恩格尔系数 30.17%；表4-3「主要年份宜昌市城乡常住居民人均可支配收入」城镇 2024 年列：48543 = 工资性 27418 + 经营净 6686 + 财产净 3088 + 转移净 11351；表4-4「主要年份宜昌市城乡常住居民人均消费支出」城镇 2024 年列：消费支出 30925，食品烟酒 9330、衣着 1861、居住 6844、生活用品及服务 1860、交通通信 3677、教育文化娱乐 4407、医疗保健 2537、其他用品和服务 409。表内第一类为「食 品 烟酒」（表4-1 简写为「食品烟酒」），即住户调查八大类中的食品烟酒，对应 metric food。校验：①八项和 9330+1861+6844+1860+3677+4407+2537+409=30925，与人均消费支出 30925 完全相等（差 0 元）；②可支配收入 48543 = 27418+6686+3088+11351，合计完全相等；③恩格尔系数反算 9330/30925=30.17%，与表4-1 印的「恩格尔系数 30.17」逐位一致；④市统计局《2024年统计公报》载「全市城镇常住居民人均可支配收入48543元，比上年增长4.5%；农村常住居民人均可支配收入25982元，增长6.1%。城镇常住居民人均消费支出30925元，增长4.0%；农村常住居民人均消费支出20690元，增长1.6%」，逐项一致；⑤用公报增速反算本表上年列：可支配收入 46448→48543 = +4.51%→公报 4.5%、消费支出 29736→30925 = +4.00%→公报 4.0%，全部命中。本表只发城镇口径八类（农村另列于同一表下半段），故仅入 spend_urban.*。",
+      "total": 30925,
+      "items": {
+        "food": 9330,
+        "clothing": 1861,
+        "housing": 6844,
+        "household": 1860,
+        "transport": 3677,
+        "edu_culture": 4407,
+        "health": 2537,
+        "other": 409
+      },
+      "income": 48543
+    },
+    "荆州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《荆州统计年鉴-2025》第六章 人民生活与价格指数 表6-5「居民家庭人均收支情况」及续表1（书页109-110 / PDF第303页附近）。载体：整本 PDF（336页 / 8.9MB，**有文本层**，用 `pdftotext -layout` 抽表，列位清晰；已用 unicodedata.normalize('NFKC') 归一化，未做四舍五入改动）。文本层原文存证 atlas/evidence/421000/。表6-5 续表1「支出（不含自产自用）」段「一、生活消费支出」2024 年城镇常住居民列：生活消费支出 30026，食品烟酒 9132、衣着 2053、居住 5609、生活用品及服务 1564、交通通信 4308、教育文化娱乐 3856、医疗保健 2602、其他用品和服务 902。同表上方「可支配收入」行：城镇 2024 年 44872；其下四项：工资性 22841、经营净 7925、财产净 3346、转移净 10760。表内第一类为「（一）食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。校验：①八项和 9132+2053+5609+1564+4308+3856+2602+902=30026，与生活消费支出 30026 完全相等（差 0 元）；②可支配收入 44872 = 22841+7925+3346+10760，合计完全相等；③同表另段「一、现金消费支出」城镇 2024 年 25664，其八项 8758+2051+2574+1562+4307+3854+1672+886=25664，完全相等——**现金口径与实物口径两套恒等式同时成立**，确认读数列位无误；④同册表1-2「主要年份全市主要社会经济指标」载「城镇常住居民人均可支配收入 44872、城镇常住居民人均消费支出 30038、#食品烟酒 9132」——食品烟酒 9132 与本表一致；⑤表1-2 与表6-5 的「人均消费支出」30038 与 30026 差 12 元，为「含自产自用」与「不含自产自用」的统计口径差异，本条取表6-5 的「生活消费支出 30026」（住户调查标准口径），已在证据中备案说明。本表只发城镇口径八类（农村同表另列），故仅入 spend_urban.*。",
+      "total": 30026,
+      "items": {
+        "food": 9132,
+        "clothing": 2053,
+        "housing": 5609,
+        "household": 1564,
+        "transport": 4308,
+        "edu_culture": 3856,
+        "health": 2602,
+        "other": 902
+      },
+      "income": 44872
+    },
+    "抚顺": {
+      "caliber": "urban",
+      "period": "2023-12",
+      "source": "stats_yearbook",
+      "source_ref": "《2023年抚顺统计年鉴》第二篇 统计资料 十二、人民生活（书页180 / 该章 PDF 第4页）。载体：**按章分 PDF**（抚顺市统计局 fstjj.fushun.gov.cn 站点，文章页把年鉴拆成「一、综合」…「十二、人民生活」各一个 PDF，章节标题即链接文字；只下「十二、人民生活.pdf」8 页即可，无需整本 464 页年鉴）。该章 PDF **无文本层**（纯扫描），故用 pdftoppm 200dpi 渲染读图，原图存证 atlas/evidence/210400/。表「城镇住户基本情况」列 2023年 / 2022年 / 同比增长%。表内第一类为「1.食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。**数据年份**：表头写「2023年」，本册为《2023年抚顺统计年鉴》，故入 2023-12 期。校验：①八项和 8476+1660+4033+1301+2961+3199+3229+798=25657，与「二、消费支出」25657 完全相等（差 0 元）；②可支配收入 40236 = 工资性 21469 + 经营净 3652 + 财产净 1422 + 转移净 13693，合计完全相等；③表内「三、消费支出构成」八项占比 33.0/6.5/15.7/5.1/11.5/12.5/12.6/3.1，由金额逐项反算 8476/25657=33.04→33.0、1660/25657=6.47→6.5、4033/25657=15.72→15.7、1301/25657=5.07→5.1、2961/25657=11.54→11.5、3199/25657=12.47→12.5、3229/25657=12.58→12.6、798/25657=3.11→3.1，**八项全部逐位一致**；④表内「同比增长%」列自洽：可支配收入 40236/38489-1=+4.54%→4.5%、消费支出 25657/24136-1=+6.30%→6.3%、衣着 1660/1656-1=+0.24%→0.2%、生活用品及服务 1301/1282-1=+1.48%→1.5%、交通通信 2961/2548-1=+16.21%→16.2%、教育文化娱乐 3199/2820-1=+13.44%→13.4%、医疗保健 3229/2927-1=+10.32%→10.3%、其他用品及服务 798/717-1=+11.30%→11.3%，九项全部命中。本表只发城镇口径八类（农村住户基本情况另表），故仅入 spend_urban.*。",
+      "total": 25657,
+      "items": {
+        "food": 8476,
+        "clothing": 1660,
+        "housing": 4033,
+        "household": 1301,
+        "transport": 2961,
+        "edu_culture": 3199,
+        "health": 3229,
+        "other": 798
+      },
+      "income": 40236
+    },
+    "鞍山": {
+      "caliber": "urban",
+      "period": "2023-12",
+      "source": "stats_yearbook",
+      "source_ref": "《鞍山市2024年统计年鉴》第七篇/人民生活（书页157-161 / PDF第~380页区间）。载体：整本 PDF（464页 / 18.8MB，**有文本层**，用 `pdftotext -layout` 抽表，列位清晰；已用 unicodedata.normalize('NFKC') 归一化，未做四舍五入改动）。文本层原文存证 atlas/evidence/210300/。三张表并列：「全体居民人均可支配收入与消费支出」「城镇居民人均可支配收入与消费支出」「农村居民人均可支配收入与消费支出」，指标为「一、可支配收入」及其四项来源，「消费支出」及其八项「（一）食品烟酒」…「（八）其他用品和服务」。**数据年份**：本册为《鞍山市2024年统计年鉴》，按「今年年鉴装去年数据」惯例，本册表内数值为 2023 年数据（全体可支配收入 37484、城镇 43471），而《二〇二四年鞍山市国民经济和社会发展统计公报》载 2024 年全体 38980、城镇 45036，两者可区分，故本条入 **2023-12 期**。表内第一类为「（一）食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。校验（全体居民口径）：①八项和 7572+1559+3760+1233+2893+2429+1973+744=22163，与「消费支出」22163 完全相等（差 0 元）；②可支配收入 37484 = 工资性 20579 + 经营净 6059 + 财产净 1674 + 转移净 9172，合计完全相等；校验（城镇口径）：③八项和 8665+1787+4179+1474+3000+2619+2092+856=24672，与「消费支出」24672 完全相等（差 0 元）；④可支配收入 43471 = 工资性 25743 + 经营净 3452 + 财产净 2423 + 转移净 11854，合计完全相等；校验（农村口径）：⑤八项和 5012+1026+2778+670+2642+1984+1693+481=16286，与「消费支出」16286 完全相等（差 0 元）；⑥三套口径（全体 22163 / 城镇 24672 / 农村 16286）互相自洽，且城镇 > 全体 > 农村，结构合理；⑦同册表「城镇居民人均可支配收入」历年序列末列 43471，与本表一致；⑧《二〇二四年鞍山市国民经济和社会发展统计公报》载「全年全体居民人均可支配收入38980元，比上年增长4.0%。其中，城镇常住居民人均可支配收入45036元，增长3.6%。农村常住居民人均可支配收入24640元，增长5.0%」——**与本表 2023 年数值（37484/43471/23464）明确区分，确认本表为 2023 年数据**，避免串年份。本册同时提供全体与城镇两套口径，故分别入 spend.* 与 spend_urban.*。",
+      "total": 24672,
+      "items": {
+        "food": 8665,
+        "clothing": 1787,
+        "housing": 4179,
+        "household": 1474,
+        "transport": 3000,
+        "edu_culture": 2619,
+        "health": 2092,
+        "other": 856
+      },
+      "income": 43471
+    },
+    "鹰潭": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《鹰潭统计年鉴-2025》第十篇 人民生活（书页214-218 / PDF第~300页区间）。载体：整本 PDF（311页 / 3.2MB，**有文本层**，用 `pdftotext -layout` 抽表，列位清晰；已用 unicodedata.normalize('NFKC') 归一化，未做四舍五入改动）。文本层原文存证 atlas/evidence/360600/。表10-1「城镇住户平均每人每年现金收支」+ 表10-2「城镇住户平均每人每年消费性支出和构成」，列 2024年/2023年/同比增长%。表10-2 指标序列为「食品烟酒 / 衣着 / 居住 / 家庭设备用品及服务 / 医疗保健 / 交通和通信 / 教育文化娱乐 / 其他商品和服务」——**注意本表行序与住户调查标准序不同**（医疗保健在交通通信之前，家庭设备用品及服务=生活用品及服务，其他商品和服务=其他用品及服务），已按行名对位而非按列位。表内第一类为「食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。校验：①八项和 9758+3180+5350+1833+3016+5591+1375+885=30988，与「消费性支出」30986 差 2 元（逐项舍入）；②表内印「构成(%) 2024年」八项 31.49/10.26/17.26/5.92/4.44/9.73/18.04/2.85，由金额逐项反算 9758/30986=31.49→31.49、3180/30986=10.26→10.26、5350/30986=17.26→17.26、1833/30986=5.92→5.92、1375/30986=4.44→4.44、3016/30986=9.73→9.73、5591/30986=18.05→18.04、885/30986=2.86→2.85，**八项全部吻合**；③可支配收入 48281 = 工资性 27320 + 经营净 9373 + 财产净 4054 + 转移净 7534，合计完全相等；④市统计局《2024年统计公报》载「全年城镇居民人均可支配收入48281元，比上年增长5.0%；农村居民人均可支配收入24851元，增长6.0%。城镇住户人均年生活消费支出30986元，增长5.3%；农村住户人均年生活消费支出21691元，增长6.3%」——逐项一致；⑤用公报/表内增速反算上年列：可支配收入 45999→48281 = +4.96%→5.0%、消费性支出 29440→30986 = +5.25%→5.3%，命中。本表只发城镇口径八类（农村另表 10-10/10-11），故仅入 spend_urban.*。",
+      "total": 30986,
+      "items": {
+        "food": 9758,
+        "clothing": 3180,
+        "housing": 5350,
+        "household": 1833,
+        "transport": 3016,
+        "edu_culture": 5591,
+        "health": 1375,
+        "other": 885
+      },
+      "income": 48281
+    },
+    "九江": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《九江统计年鉴-2025》第九章 人民生活（表9-5 城镇居民人均可支配收入及构成、9-6 城镇居民人均生活消费支出及构成、9-11 农村居民人均生活消费支出及构成）。载体：整本 PDF（373页 / 61.4MB，**有文本层**，用 `pdftotext -layout` 抽表，列位清晰；已用 unicodedata.normalize('NFKC') 归一化，未做四舍五入改动）。文本层原文存证 atlas/evidence/360400/。各表列 2023年 / 2024年 / 增长%。表内第一类为「（一）食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。校验（城镇口径）：①八项和 9789+1892+5659+2288+3917+3921+2013+771=30250，与「生活消费支出」30251 差 1 元（逐项舍入）；②可支配收入 49174 = 工资性 31171 + 经营净 5359 + 财产净 3500 + 转移净 9144，合计完全相等；③表内「增长%」列自洽：消费支出 28905→30251 = +4.65%→4.7%、食品烟酒 9404→9789 = +4.09%→4.1%、衣着 1853→1892 = +2.10%→2.1%、居住 5463→5659 = +3.59%→3.6%、生活用品及服务 2272→2288 = +0.70%→0.7%、交通通信 3677→3917 = +6.53%→6.5%、教育文化娱乐 3536→3921 = +10.89%→10.9%、医疗保健 1972→2013 = +2.08%→2.1%、其他用品和服务 728→771 = +5.91%→5.8%，九项全部命中；④农村口径八项和 7284+1048+3967+1038+2098+2424+1610+347=19816，与「生活消费支出」19816 完全相等（差 0 元）；⑤农村可支配收入 22856 = 14926+3208+169+4553，合计完全相等；⑥城镇 > 农村 且两套口径内部均自洽。本表只发城镇口径八类（农村另表），故仅入 spend_urban.*。",
+      "total": 30251,
+      "items": {
+        "food": 9789,
+        "clothing": 1892,
+        "housing": 5659,
+        "household": 2288,
+        "transport": 3917,
+        "edu_culture": 3921,
+        "health": 2013,
+        "other": 771
+      },
+      "income": 49174
+    },
+    "柳州": {
+      "caliber": "urban",
+      "period": "2023-12",
+      "source": "stats_yearbook",
+      "source_ref": "《柳州统计年鉴-2024》第一部分 特辑「九、人民生活和社会保障」（书页22-23 区间 / PDF第~20页）。载体：整本 PDF（**有文本层**，用 `pdftotext -layout` 抽表；已用 unicodedata.normalize('NFKC') 归一化，未做四舍五入改动）。文本层原文存证 atlas/evidence/450200/。该部分是《2023年柳州市国民经济和社会发展统计公报》全文，**逐项列出了城镇与农村居民的八类消费金额与增速**——是本项目见过的最省力载体：公报正文即八类明细，无需定位表格页。**数据年份**：公报原文写「2023 年 城 镇 居 民 人 均 生 活 消 费 性 支 出 27098 元」（本册为《柳州统计年鉴-2024》，装 2023 年数据，与年鉴体例自洽），故入 2023-12 期。表内第一类为「食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。校验（城镇口径）：①八项和 9345+1792+3242+2049+4792+3291+1766+821=27098，与「城镇居民人均生活消费性支出 27098 元」完全相等（差 0 元）；②公报原文「城镇居民家庭恩格尔系数为 34.5%」，由金额反算 9345/27098=34.49%→34.5%，逐位一致；③公报同时给出八类各自的同比增速（食品烟酒 +8.5%、衣着 +8.3%、居住 +9.4%、生活用品及服务 +8.3%、交通通信 +8.0%、教育文化娱乐 +9.6%、医疗保健 +10.0%、其他用品和服务 +8.9%），可用于反算上年基期互证。校验（农村口径）：④八项和 4730+549+3599+692+829+941+1755+288=13383，与「农民居民人均生活消费支出 13383 元」完全相等（差 0 元）；⑤公报原文「农村居民家庭恩格尔系数 35.3%」，由金额反算 4730/13383=35.34%→35.3%，逐位一致；⑥公报载「全年全市居民人均可支配收入 35816 元，比上年名义增长 5.0%，按常住地分，城镇居民人均可支配收入 44177 元，比上年名义增长 4.0%；农村居民人均可支配收入 19811 元，比上年名义增长 7.0%」。本条按「按常住地分」的城镇口径入 spend_urban.*。",
+      "total": 27098,
+      "items": {
+        "food": 9345,
+        "clothing": 1792,
+        "housing": 3242,
+        "household": 2049,
+        "transport": 4792,
+        "edu_culture": 3291,
+        "health": 1766,
+        "other": 821
+      },
+      "income": 44177
+    },
+    "平凉": {
+      "caliber": "urban",
+      "period": "2025-12",
+      "source": "stats_bulletin",
+      "source_ref": "《2025年平凉市国民经济和社会发展统计公报》表8「2025年平凉市城乡居民家庭人均收支情况」城镇列（平凉市人民政府门户PDF，api-gateway直链 fileUrl=...fileName=2025年平凉市国民经济和社会发展统计公报.pdf；镜像 http://www.crei.com.cn/file/br.aspx?id=20260729163728 交叉核对）。公报正文「城镇居民人均可支配收入40942元、消费性支出24980元、恩格尔系数30.3%」。校验：①八项和7559+1965+5535+1810+2803+2532+2151+626=24981 vs 消费24980（差+1整数舍入）；②收入四项28172+2476+2309+7985=40942=可支配40942（差0）；③恩格尔7559/24980=30.26%≈公报30.3%；④公报口径「按常住地分」城镇常住居民。period 2025-12。",
+      "total": 24980,
+      "items": {
+        "food": 7559,
+        "clothing": 1965,
+        "housing": 5535,
+        "household": 1810,
+        "transport": 2803,
+        "edu_culture": 2532,
+        "health": 2151,
+        "other": 626
+      },
+      "income": 40942
+    },
+    "随州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《随州统计年鉴-2025》第四篇 人民生活（书页35-36 / PDF第57-58页）。载体：整本 PDF（304页 / 39.5MB，**纯扫描件无文本层**（pdftotext 仅抽出 17KB 封面文字），故用 pdftoppm 300dpi 渲染读图，原图存证 atlas/evidence/421300/。**页码偏移说明**：本册 PDF 页 = 书页 + 22（书页33→PDF55、书页35→PDF57 两处实测一致；因特载「政府工作报告」占了前 14 页）。表4-1「城镇居民人均收支情况」+ 表4-2「农村居民人均收支情况」，列 2018年-2024年 共 7 列，取 2024 年列。表内第一类为「食品烟酒」，即住户调查八大类中的食品烟酒，对应 metric food。校验（城镇口径）：①八项和 8351+2100+4225+1810+3226+3837+2506+548=26603，与「二、人均生活消费支出」26603 完全相等（差 0 元）；②可支配收入 39459 = 工资性 22326 + 经营净 8210 + 财产净 2216 + 转移净 6707，合计完全相等；校验（农村口径）：③八项和 6658+1165+3010+1260+1925+2351+2228+434=19031，与「二、人均生活消费支出」19031 完全相等（差 0 元）；④可支配收入 24257 = 工资性 9400 + 经营净 10105 + 财产净 412 + 转移净 4340，合计完全相等；⑤市统计局《2024年统计公报》载「城镇常住居民人均可支配收入39459元，比上年增长4.7%，人均生活消费支出26603元，增长3.5%；农村常住居民人均可支配收入24257元，增长5.4%，人均生活消费支出19031元，增长3.0%」——四项逐项一致；⑥用公报增速反算本表 2023 列：城镇可支配收入 37684→39459 = +4.71%→公报 4.7%、城镇消费支出 25703→26603 = +3.50%→公报 3.5%、农村可支配收入 23012→24257 = +5.41%→公报 5.4%、农村消费支出 18477→19031 = +2.997%→公报 3.0%，四项全部命中；⑦城镇 > 农村，且城乡收入比 39459/24257=1.63 与《2024年全市经济运行情况》「城乡居民人均可支配收入比为1.63」一致。本册同时提供城镇与农村两套口径，故分别入 spend_urban.* 与 spend.*。",
+      "total": 26603,
+      "items": {
+        "food": 8351,
+        "clothing": 2100,
+        "housing": 4225,
+        "household": 1810,
+        "transport": 3226,
+        "edu_culture": 3837,
+        "health": 2506,
+        "other": 548
+      },
+      "income": 39459
+    },
+    "孝感": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《孝感统计年鉴-2025》第二篇 人民生活（书页36-37 / PDF第58-59页）表2-3「城镇住户收支情况」。载体：整本 PDF（412页 / 105MB，**纯扫描件无文本层**（pdftotext 仅抽出 412 字节），故用 pdftoppm 300dpi 渲染读图，原图存证 atlas/evidence/421200/）。**页码偏移说明**：本册 PDF 页 = 书页 + 22（书页28→PDF50、书页36→PDF58 两处实测一致）。表2-3 为跨两页的宽表：书页36 给「可支配收入 / 工资性收入 / 经营净收入 / 财产净收入 / 转移净收入 / 消费支出 / 食品烟酒类支出」，书页37 给「衣着类支出 / 居住类支出 / 生活用品及服务支出 / 交通通信类支出 / 教育文化娱乐类支出 / 医疗保健类支出 / 其它用品及服务支出」，行 2005年-2024年，取 2024 年列。表内第一类为「食品烟酒类支出」，即住户调查八大类中的食品烟酒，对应 metric food。表注载「2013年数据为按照新口径调整后的数据，2014年以后为新口径数据」。校验：①八项和 11315+2989+3824+2771+4134+4346+2234+832=32445，与「消费支出」32445 完全相等（差 0 元）；②可支配收入 46151 = 工资性 28669 + 经营净 4400 + 财产净 3330 + 转移净 9752，合计完全相等；③市统计局《2024年统计公报》载「全年全市居民人均可支配收入37883元，比上年增长5.2%。按常住地分，城镇居民人均可支配收入46151元，增长4.6%；农村居民人均可支配收入24139元，增长6.4%」；④《2024年12月统计月报》载「城镇居民人均可支配收入 46151 增长4.6」——一致；⑤用公报增速反算本表 2023 列：可支配收入 44117→46151 = +4.61%→公报 4.6%、消费支出 31018→32445 = +4.60%，命中；⑥《武汉都市圈年鉴(2025)》孝感市条载「2024年，孝感市城镇居民人均可支配收入46151元」，三方互证。本表只发城镇口径八类（农村另表 2-6），故仅入 spend_urban.*。",
+      "total": 32445,
+      "items": {
+        "food": 11315,
+        "clothing": 2989,
+        "housing": 3824,
+        "household": 2771,
+        "transport": 4134,
+        "edu_culture": 4346,
+        "health": 2234,
+        "other": 832
+      },
+      "income": 46151
+    },
+    "绵阳": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《绵阳统计年鉴-2025》第九章 人民生活，「城镇居民人均可支配收入及消费支出（2020-2024）」表（书页约257 / PDF文本层行6650-6678；原文存证 atlas/evidence/510700/）。载体：整本 PDF 348页 / 7.8MB，有文本层，pdftotext -layout 直抽。2024列：人均消费支出30546，八类 食品烟酒10024/衣着2098/居住4699/生活用品及服务1991/医疗保健4648/交通通信3463/教育文化娱乐2561/其他用品和服务1062。校验：①八项和 10024+2098+4699+1991+4648+3463+2561+1062=30546，与表内「人均消费支出30546」完全相等（差0）；②同表可支配收入49666=工资性29031+经营净6674+财产净3750+转移净10211，完全相等；③表内印「城镇居民恩格尔系数32.8」，10024/30546=32.82%，吻合；④《绵阳市2024年国民经济和社会发展统计公报》/ 市政府新闻发布会确认「2024年全市城镇居民人均可支配收入49666元、农村居民23124元」（中新网四川 2025-12-17 引绵阳市新闻办），与年鉴一致。注：文本层「其他用品和服务」2023列误抽为3121（与教育文化娱乐串列），但2024列1062独立且八项和校验通过，不采用该错列。",
+      "total": 30546,
+      "items": {
+        "food": 10024,
+        "clothing": 2098,
+        "housing": 4699,
+        "household": 1991,
+        "transport": 3463,
+        "edu_culture": 2561,
+        "health": 4648,
+        "other": 1062
+      },
+      "income": 49666
+    },
+    "巴中": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《巴中统计年鉴-2025》第七章 民生改善 / 7-2 人民生活，表7-2-2「城镇居民人均可支配收入」（书页325 / PDF第337页）与表7-2-3「城镇居民人均支出」（书页326 / PDF第338页）。载体：整本PDF，纯扫描件无文本层，pdftoppm -r 300 渲染后读图，原图存证 atlas/evidence/511900/。表7-2-3 2024列：消费性支出27014，八类 食品烟酒9626/衣着2221/居住3843/生活用品及服务1961/医疗保健2003/交通通信3040/教育文化和娱乐3659/其它用品及服务662。校验：①八项和 9626+2221+3843+1961+2003+3040+3659+662=27015，与表内27014差1元——该年鉴及同期公报均明示「部分数据因四舍五入原因存在总计与分项合计不等，未作机械调整」，属官方自身舍入，逐项数值照录不作调平；②表内印「城镇居民恩格尔系数35.6」，9626/27014=35.63%，吻合；③表7-2-2 2024列 可支配收入41996=工资性20016+经营净12773+财产净2028+转移净7179，完全相等；④《2024年巴中市国民经济和社会发展统计公报》（巴中市统计局/国家统计局巴中调查队，2025年3月）及年鉴表2-1-2 均确认 2024 城镇居民人均可支配收入41996、人均消费支出27014。",
+      "total": 27014,
+      "items": {
+        "food": 9626,
+        "clothing": 2221,
+        "housing": 3843,
+        "household": 1961,
+        "transport": 3040,
+        "edu_culture": 3659,
+        "health": 2003,
+        "other": 662
+      },
+      "income": 41996
+    },
+    "珠海": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《珠海统计年鉴2025》第十篇 人民生活 表10-6「城镇常住居民家庭基本情况」（书页233 / PDF第7页）。载体：按章分册 PDF（18页/8.8MB，纯扫描无文本层），pdftoppm 200-300dpi 渲染读图，原图存证 atlas/evidence/440400/。表10-6 列示 2018-2024 年，「人均消费支出」及其下八项「1.食品烟酒 2.衣着 3.居住 4.生活用品及服务 5.交通通信 6.教育文化娱乐 7.医疗保健 8.其他用品和服务」，第一类即住户调查八大类中的食品烟酒，对应 metric food。数据年份为表头 2024 年列（本册为2025年鉴，但表内含2024当年数据，与《2025珠海统计公报》「城镇常住居民人均消费支出44465元、城镇恩格尔30.5%」明确区分，故入 2024-12 期）。校验（城镇常住居民口径）：①八项和 13541+1533+11900+2410+5335+4869+3159+1379=44126，与「人均消费支出」44125 差1元（逐项舍入，比值1.00002）通过；②可支配收入 70052 = 工资性51203 + 经营净5305 + 财产净9239 + 转移净4305，合计完全相等；③构成比反算八项逐项误差≤0.04个百分点（食品30.69%vs30.7%、衣着3.47%vs3.5%、居住26.97%vs27.0%、生活5.46%vs5.5%、交通12.09%vs12.1%、教育11.03%vs11.0%、医疗7.16%vs7.2%、其他3.13%vs3.1%）；④恩格尔系数 13541/44125=30.69%→表内30.7%，且与《2025珠海统计公报》城镇恩格尔30.5%逐年区分；⑤同册表10-11「城镇居民人均可支配收入及消费性支出指数」2024 行消费支出44125、恩格尔30.7%，与本表一致；⑥2024版年鉴（有文本层）表10-8的2023列（消费43526/食品13238/衣着1488/居住12154/生活2306/交通5155/教育4683/医疗3202/其他1300）与本册2023列逐格一致，确认列位无串位。来源：国家统计局广东调查总队「广东省及21个市统计年鉴专栏」gdzd.stats.gov.cn/dcsj/gdsnjsj/ 所列珠海统计年鉴官方入口。",
+      "total": 44125,
+      "items": {
+        "food": 13541,
+        "clothing": 1533,
+        "housing": 11900,
+        "household": 2410,
+        "transport": 5335,
+        "edu_culture": 4869,
+        "health": 3159,
+        "other": 1379
+      },
+      "income": 70052
+    },
+    "中山": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《中山统计年鉴2025》第九章 人民生活 表9-3「城镇居民家庭基本情况」（xlsx 分表包，原表存证 atlas/evidence/442000/）。表列 2023/2024 两年，取 2024 年列。xlsx 单元格存全精度浮点（如 13863.15、40809.97），但数字格式串为 `0_);[Red]\\(0\\)`（0 位小数，整数印刷），故按印刷值 round 到整数入库，不保留未发布的精度尾数。校验（城镇常住居民口径）：①八项和 round 后 13863+1563+8958+2498+5979+4317+2779+853=40810，与「人均消费支出」40809.97 round=40810 完全相等（差0）；②可支配收入 67478.54 round=67479 = 工资性46067.6+经营净7894.99+财产净7712.8+转移净5803.15 各自 round（46068+7895+7713+5803）合计 67479，完全相等；③2024版年鉴（同名表9-3，PDF文本层整数印刷）2023列（消费40366/食品13724/衣着1534/居住9082/生活2479/交通5813/教育4186/医疗2769/其他779）与本表2023列全精度round后逐格一致，确认列位无串位；④《2024年中山统计公报》载「城镇居民人均消费支出40366元」= 本表2023列，确认本表2024列（40810）为最新年度值。来源：国家统计局广东调查总队「广东省及21个市统计年鉴专栏」所列中山统计年鉴官方入口。",
+      "total": 40810,
+      "items": {
+        "food": 13863,
+        "clothing": 1563,
+        "housing": 8958,
+        "household": 2498,
+        "transport": 5979,
+        "edu_culture": 4317,
+        "health": 2779,
+        "other": 853
+      },
+      "income": 67479
+    },
+    "肇庆": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《肇庆统计年鉴2025》第十章 人民生活 表10-1「全市城乡居民家庭基本情况（2024年）」（xlsx 分表包，原表存证 atlas/evidence/441200/），取「城镇居民」列；同册表10-3「城镇居民家庭基本情况」续表（10-3-1.xlsx，2024列）逐格互证。数值为一位小数印刷值，原样入库。校验（城镇常住居民口径）：①八项和 9163.4+871+5612.5+1190.1+3080.3+3009.9+1638+488.4=25053.6，与消费支出25053.5差0.1元（比值1.00000）通过；②可支配40923.6=工资27446.9+经营5048.8+财产2965.3+转移5462.6，合计完全相等；③恩格尔9163.4/25053.5=36.58%→表内36.6%，命中；④构成比误差≤0.05pp；⑤10-3续表2024列（消费25053.5/食品9163.4/教育3009.9/医疗1638/其他488.4）一致。",
+      "total": 25053.5,
+      "items": {
+        "food": 9163.4,
+        "clothing": 871,
+        "housing": 5612.5,
+        "household": 1190.1,
+        "transport": 3080.3,
+        "edu_culture": 3009.9,
+        "health": 1638,
+        "other": 488.4
+      },
+      "income": 40923.6
+    },
+    "惠州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《惠州统计年鉴2025》第十章 人民生活 表10-2「惠州市城镇居民人均可支配收支情况」（书页250，PDF文本层原文存证 atlas/evidence/441300/），取2024年总量列。校验（城镇常住居民口径）：①八项和 11841+1447+7737+1964+4859+3860+1549+814=34071，与消费支出34071差0；②可支配54572=工资37101+经营9479+财产5728+转移2263=54571，差1元（逐项舍入）；③恩格尔11841/34071=34.75%与表内34.8%一致；④构成比逐项吻合。",
+      "total": 34071,
+      "items": {
+        "food": 11841,
+        "clothing": 1447,
+        "housing": 7737,
+        "household": 1964,
+        "transport": 4859,
+        "edu_culture": 3860,
+        "health": 1549,
+        "other": 814
+      },
+      "income": 54572
+    },
+    "汕尾": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《汕尾统计年鉴2025》第十一篇 表11-6「城镇常住居民家庭基本情况」续表1（书页267，原文存证 atlas/evidence/441500/），取2024年列。校验：①八项和 13182.0+1153.1+5089.3+1789.2+2633.6+2074.4+1592.3+807.8=28321.7，与消费支出28321.7差0；②可支配38423.0=工资21887.2+经营8034.6+财产2344.5+转移6156.7，差0；③恩格尔13182/28321.7=46.54%→表内46.5%，命中；④构成比误差≤0.05pp。",
+      "total": 28321.7,
+      "items": {
+        "food": 13182.0,
+        "clothing": 1153.1,
+        "housing": 5089.3,
+        "household": 1789.2,
+        "transport": 2633.6,
+        "edu_culture": 2074.4,
+        "health": 1592.3,
+        "other": 807.8
+      },
+      "income": 38423.0
+    },
+    "河源": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《河源统计年鉴2025》人民生活章「城乡居民家庭收支情况（全市）」xls，取「城镇居民」2024年列。校验：①八项和 8684+978+4632+1128+2375+2360+1614+245=22016，与「城镇居民人均消费支出」22016差0；②可支配34454=23005+5050+1659+4740=34454，差0；恩格尔8684/22016=39.44%。",
+      "total": 22016,
+      "items": {
+        "food": 8684,
+        "clothing": 978,
+        "housing": 4632,
+        "household": 1128,
+        "transport": 2375,
+        "edu_culture": 2360,
+        "health": 1614,
+        "other": 245
+      },
+      "income": 34454
+    },
+    "潮州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《潮州统计年鉴2025》「城镇居民收支主要数据（按年人平均计算）」表（书页140，原文存证 atlas/evidence/445100/）。校验：①八项和 10255+848+5066+1106+2220+2033+1144+756=23428，与消费支出23427差1元（表注四舍五入）；②可支配32789=工资19804+经营4408+财产2546+转移6030=32788，差1元；③恩格尔10255/23427=43.77%；④历年表2024城镇23427一致。",
+      "total": 23427,
+      "items": {
+        "food": 10255,
+        "clothing": 848,
+        "housing": 5066,
+        "household": 1106,
+        "transport": 2220,
+        "edu_culture": 2033,
+        "health": 1144,
+        "other": 756
+      },
+      "income": 32789
+    },
+    "茂名": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《茂名统计年鉴2025》表9-6「城镇居民人均收支情况」（书页225 / PDF第241页，原图存证 atlas/evidence/440900/）。校验：①八项和 8101+974+4329+1221+2744+2806+1672+333=22180，与消费支出22180差0；②可支配36624=工资23882+经营6270+财产2416+转移4057=36625，差1元（逐项舍入）；③恩格尔8101/22180=36.52%→表内36.5%，命中。",
+      "total": 22180,
+      "items": {
+        "food": 8101,
+        "clothing": 974,
+        "housing": 4329,
+        "household": 1221,
+        "transport": 2744,
+        "edu_culture": 2806,
+        "health": 1672,
+        "other": 333
+      },
+      "income": 36624
+    },
+    "阳江": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《阳江统计年鉴2025》第十章 人民生活 表10-1「阳江市城乡居民收支情况（2024年）」（xlsx分表包 10、人民生活.xlsx，原表存证 atlas/evidence/441700/阳江统计年鉴2025_表10-1城乡居民收支情况.xlsx），取「城镇居民」列（口径声明：城镇居民）。原单元格全精度浮点，格式串#0/0_ 为整数印刷，按印刷位round取整。校验（城镇居民口径）：①八项和 9462+838+5035+1272+3513+2716+1505+477=24818，与消费支出24818差0；②可支配38778=工资24167+经营净6592+财产净3064+转移净4955，差0；③恩格尔反算 9462/24818=38.13%→表内公布38.1%，命中；④表10-2城镇居民消费24817.89/恩格尔38.1、表10-3续表2024行城镇消费24817.89/收入38777.95 均一致。来源：阳江市政府门户统计年鉴栏目官方zip。",
+      "total": 24818,
+      "items": {
+        "food": 9462,
+        "clothing": 838,
+        "housing": 5035,
+        "household": 1272,
+        "transport": 3513,
+        "edu_culture": 2716,
+        "health": 1505,
+        "other": 477
+      },
+      "income": 38778
+    },
+    "梅州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《梅州统计年鉴2025》第十三章 人民生活 表13-2「城镇居民家庭基本情况」（书页275/PDF第276页，原图存证 atlas/evidence/441400/），2024年列。纯扫描件220dpi渲染读图。校验（城镇居民口径）：①八项和 9231+909+5311+1148+2819+2355+1757+557=24087，与人均消费支出24087差0；②可支配36472=工资21538+经营5529+财产2339+转移7066，差0；③恩格尔反算9231/24087=38.32%→表内38.3%，命中；④构成比八项38.3/3.8/22.1/4.8/11.7/9.8/7.3/2.3反算逐项误差≤0.05pp。来源：梅州市政府门户统计局年鉴栏目官方PDF。",
+      "total": 24087,
+      "items": {
+        "food": 9231,
+        "clothing": 909,
+        "housing": 5311,
+        "household": 1148,
+        "transport": 2819,
+        "edu_culture": 2355,
+        "health": 1757,
+        "other": 557
+      },
+      "income": 36472
+    },
+    "韶关": {
+      "caliber": "urban",
+      "period": "2023-12",
+      "source": "stats_yearbook",
+      "source_ref": "《韶关统计年鉴2024》第十二章 人民生活 表12-5「全市城乡居民收支分项指标」（书页544/PDF第558页，原图存证 atlas/evidence/440200/）。⚠ 年鉴名2024但数据年份为2023（该年鉴2026-08才发布，表内只有2023一期，与2024公报值23657/27779不同，故period标2023-12）。PDF文本层为字形编码乱码（中文字符=0、全角数字），pdftoppm 400dpi 渲染读图逐位核对。表按「全体居民/城镇居民/农村居民」三口径并列。来源：韶关市政府门户统计局年鉴栏目 post_2871253 挂载的官方PDF。 口径取「城镇居民」列。校验：①八项和 9521+1221+4957+1511+3416+2918+2015+538=26097，与消费支出26099差2元（比值0.99992）通过；②可支配40305=工资27204+经营4980+财产2182+转移5938，差1；③恩格尔反算9521/26099=36.48%；④同册12-2城镇可支配40305与12-5一致。",
+      "total": 26099,
+      "items": {
+        "food": 9521,
+        "clothing": 1221,
+        "housing": 4957,
+        "household": 1511,
+        "transport": 3416,
+        "edu_culture": 2918,
+        "health": 2015,
+        "other": 538
+      },
+      "income": 40305
+    },
+    "湛江": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《湛江统计年鉴2025》第十四章 物价居民生活「2024年收入年鉴数据/2024年年鉴（城镇）.xls」内 sheet「2023-2024收支」「2023-2024消费支出构成」（原表存证 atlas/evidence/440800/湛江统计年鉴2025_2024年年鉴（城镇）.xls），2024年列，口径明确为「城镇居民」。来源：湛江市政府门户统计局年鉴栏目 post_2133225 挂载的官方zip。原单元格存全精度浮点（如24285.493361250017），数字格式串为'0_ '即整数印刷，故按印刷位round取整。校验（城镇居民口径）：①八项和 9890+815+5266+1140+2533+2696+1468+478=24286，与消费支出24285差1元（逐项舍入，比值1.00004）通过；②可支配38452≈工资23001+经营5221+财产3430+转移6801=38453，差1元；③恩格尔反算 9890/24285=40.72%，与「2023-2024消费支出构成」sheet公布的40.7234%逐位命中；④构成比八项40.72/3.35/21.69/4.69/10.43/11.10/6.05/1.97反算与八项金额一致。",
+      "total": 24285,
+      "items": {
+        "food": 9890,
+        "clothing": 815,
+        "housing": 5266,
+        "household": 1140,
+        "transport": 2533,
+        "edu_culture": 2696,
+        "health": 1468,
+        "other": 478
+      },
+      "income": 38452
+    },
+    "达州": {
+      "caliber": "urban",
+      "period": "2025-12",
+      "source": "stats_communique",
+      "source_ref": "《2025年达州市国民经济和社会发展统计公报》第十四节「人民生活和社会保障」。官方 PDF 直链 https://www.dazhou.gov.cn/uploadfile/43/Attachment/b705a0fba6.pdf（253KB，有文本层，pdftotext -layout 直抽，原文与PDF存证 atlas/evidence/511700/）。原文：「城镇居民人均可支配收入44292元...工资性收入25282元...经营净收入6666元...转移净收入10122元...财产净收入2221元。城镇居民人均消费支出27599元，同比增长4.4%。其中，食品烟酒类支出9324元...衣着类支出1813元...居住类支出4089元...生活用品及服务支出1968元...交通通讯类支出3510元...教育文化娱乐类支出4129元...医疗保健类支出2030元...其它用品及服务736元。城镇居民恩格尔系数33.8%」。校验：①八项和 9324+1813+4089+1968+3510+4129+2030+736=27599，与公报「人均消费支出27599元」完全相等（差0元）；②恩格尔反算 9324/27599=33.78%，与公报「33.8%」吻合；③收入四项 25282+6666+10122+2221=44291，与公报「44292元」差1元，系公报逐项取整所致，各数均按原文照录，不配平、不改动；④公报「全年居民人均消费支出21297元」仅有全体总数、无全体八类分项，故本条只入城镇口径，不做城乡加权推算全体。",
+      "total": 27599,
+      "items": {
+        "food": 9324,
+        "clothing": 1813,
+        "housing": 4089,
+        "household": 1968,
+        "transport": 3510,
+        "edu_culture": 4129,
+        "health": 2030,
+        "other": 736
+      },
+      "income": 44292
+    },
+    "眉山": {
+      "caliber": "urban",
+      "period": "2025-12",
+      "source": "stats_yearbook",
+      "source_ref": "《2025年眉山市统计资料》（眉山市统计局 2026-11-20 主动公开，索引号 971045726/stjj/2026-00029）11-1「全市城镇居民全年收支情况」2025年列，书页171 / PDF第177页。官方 PDF 直链 https://www.ms.gov.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=971045726&wbfileid=5073997（33MB / 219页）。载体有文本层但数字为字形编码损坏（如「ｇ９１２」「２ｏｚ４」「４５Ｓ２」），已用 pdftoppm 300dpi 渲染逐位读图，原图存证 atlas/evidence/511400/。2025列逐项：可支配收入49455（工资性27575/经营净9937/财产净3147/转移净8795）；消费支出29745；食品烟酒9912/衣着2074/居住4592/生活用品及服务1893/交通通信4238/教育文化娱乐3512/医疗保健2729/其他用品和服务794。校验：①八项和 9912+2074+4592+1893+4238+3512+2729+794=29744，与印刷「消费支出29745」差1元；表下原注明确「部分数据因四舍五入的原因，存在总计与分项合计不等的情况，未作机械调整」，各数按原文照录，不配平、不改动。②收入四项 27575+9937+3147+8795=49454，与「49455」差1元，同为逐项取整。③公报增速反算互证：同表2024列消费支出28412，29745/28412-1=4.69%，对应《2025年眉山市国民经济和社会发展统计公报》「城镇居民人均消费支出增长4.7%」；收入49455/47253-1=4.66%，对应公报「城镇居民人均可支配收入增长4.7%」；两项独立发布的增速逐位反算命中上年基期，排除列位串位。④恩格尔反算 9912/29745=33.3%（公报未单列，不作外部对撞）。注：本年鉴人民生活章仅有城镇表11-1~11-3与农村表11-4~11-6，无全体居民八类表，眉山全体口径仍缺，不做城乡加权。",
+      "total": 29745,
+      "items": {
+        "food": 9912,
+        "clothing": 2074,
+        "housing": 4592,
+        "household": 1893,
+        "transport": 4238,
+        "edu_culture": 3512,
+        "health": 2729,
+        "other": 794
+      },
+      "income": 49455
+    },
+    "雅安": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《雅安统计年鉴—2025》第八篇 人民生活，表8-2「城镇住户调查」2024年列（书页78，PDF第80页，文本层行4253附近）。官方PDF直链 https://res.yaan.gov.cn/UploadFiles/2026/04/01/8ddd1d17-d737-4461-b49b-a5070704049b.pdf（雅安市统计局 2026-03-20 发布，6.3MB/326页，有文本层，pdftotext -layout 直抽；PDF与文本层存证 atlas/evidence/511800/）。年鉴名称2025但表头最右列为「2024年」，period 标 2024-12。2024列逐项：可支配收入42913（工资性24689/经营净8107/财产净1930/转移净8187）；消费支出26721；食品烟酒9457/衣着1926/居住3751/生活用品及服务1940/交通通信3680/教育文化娱乐2642/医疗保健2800/其他用品和服务524。校验：①八项和 9457+1926+3751+1940+3680+2642+2800+524=26720，与印刷「消费支出26721」差1元，系逐项取整，按原文照录不配平；②收入四项 24689+8107+1930+8187=42913，与「可支配收入42913」完全相等（差0元）；③《2024年雅安市国民经济和社会发展统计公报》反算上年基期逐格命中本表2023列：消费支出 26721/25579-1=4.46%↔公报「上涨4.5%」；居住 3751/4383-1=-14.42%↔公报「居住支出下降14.4%」；生活用品及服务 1940/1747-1=11.05%↔公报「上涨11.1%」；交通通信 3680/3222-1=14.21%↔公报「上涨14.2%」；收入 42913/41044-1=4.55%↔公报「增长4.6%」。四项独立增速逐位对撞成功，排除列位串位与OCR错行。④恩格尔反算 9457/26721=35.39%。公报未单列城镇恩格尔系数，本项仅作自洽校验。读数提示：本表2015年列「生活用品及服务3462」与相邻年份明显串位，但2024列独立且经四项增速反算验证，不采用异常列。",
+      "total": 26721,
+      "items": {
+        "food": 9457,
+        "clothing": 1926,
+        "housing": 3751,
+        "household": 1940,
+        "transport": 3680,
+        "edu_culture": 2642,
+        "health": 2800,
+        "other": 524
+      },
+      "income": 42913
+    },
+    "大理白族自治州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《大理统计年鉴—2025》第十篇 人民生活，表10-1「大理州2024年住户调查主要调查指标（人均）」书页226-227（PDF第234-235页），「二、城镇居民」分组2024年列。官方PDF直链 https://www.dali.gov.cn/dlzrmzf/c105898/2026922665711800320/HDPPLZG7.pdf（年鉴页面 https://www.dali.gov.cn/dlzrmzf/xxgkml/c105898/pc/content/2026922665711800320/content_2026922665711800320.html）；PDF 249MB 纯扫描无文本层，pdftoppm -r 300 渲染读图，证据存证 atlas/evidence/532900/。年鉴2025、表内最右列2024年，period 标 2024-12。2024列逐项：城镇居民人均可支配收入45504（工资32274/经营4522/财产3475/转移5233）；人均消费支出33295；食品烟酒7822/衣着1578/居住8486/生活用品及服务1455/交通通信6335/教育文化娱乐3737/医疗保健3146/其他用品和服务736。交叉验证：书页227 表10-3 大理州行城镇居民人均消费支出33295，与10-1一致。校验：①八项和 7822+1578+8486+1455+6335+3737+3146+736=33295，与印刷总支出完全相等（差0元）；②收入四项 32274+4522+3475+5233=45504，与印刷可支配收入完全相等（差0元）；③八项同比反算逐位命中表列：食品7822/7386-1=5.9%、衣着1578/1522-1=3.7%、居住8486/8198-1=3.5%、生活用品1455/1447-1=0.5%、交通6335/6067-1=4.4%、教育3737/3544-1=5.4%、医疗3146/3052-1=3.1%、其他736/696-1=5.7%；消费总支出33295/31913-1=4.33%↔4.3%、收入45504/43880-1=3.70%↔3.7%，排除串位与OCR错行；④恩格尔反算 7822/33295=23.49%，年鉴未单列，仅作自洽校验。",
+      "total": 33295,
+      "items": {
+        "food": 7822,
+        "clothing": 1578,
+        "housing": 8486,
+        "household": 1455,
+        "transport": 6335,
+        "edu_culture": 3737,
+        "health": 3146,
+        "other": 736
+      },
+      "income": 45504
+    },
+    "丽江": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《丽江统计年鉴2024》第二章 人口和人民生活，表2-7「城镇常住居民家庭生活基本情况」2024年列（书页37）+ 表2-5「城镇常住居民家庭基本情况」2024年列（书页36）。官方PDF直链 https://www.lijiang.gov.cn/ljsrmzf/c102169/202601/e4f847e942604ff89561a35256199582/files/25baac4bc9a5485c9f699edb3b78a86c.pdf（文章页 https://www.lijiang.gov.cn/ljsrmzf/c102169/202601/e4f847e942604ff89561a35256199582.shtml，丽江市政府「统计数据」栏目）；PDF 2.3MB/200页，有文本层，pdftotext -layout 直抽；PDF与文本层存证 atlas/evidence/530700/。表内最右列为2024年，period 标 2024-12。2024列逐项：可支配收入45333（工资28174/经营6031/财产6820/转移4308）；人均生活消费支出28790；食品烟酒8287/衣着1697/居住5831/生活用品及服务1850/交通通信4587/教育文化娱乐3310/医疗保健2543/其他用品和服务686。校验：①八项和 8287+1697+5831+1850+4587+3310+2543+686=28791，与印刷总支出28790差1元，系逐项取整，照录不配平；②收入四项 28174+6031+6820+4308=45333，与印刷可支配收入完全相等（差0元）；③公布恩格尔系数28.8%，反算 8287/28790=28.78%，四舍五入一位小数完全对撞；④八项同比反算逐位命中表列：食品8287/8042-1=3.05%↔3.1、衣着1697/1632-1=3.98%↔4.0、居住5831/5342-1=9.15%↔9.2、生活用品1850/1673-1=10.58%↔10.6、交通4587/4339-1=5.72%↔5.7、教育3310/3196-1=3.57%↔3.6、医疗2543/2454-1=3.63%↔3.6、其他686/576-1=19.10%↔19.0，排除列位串位与OCR错行；⑤《丽江统计年鉴2024》特载《2024年丽江市国民经济和社会发展统计公报》独立给出「城镇居民人均消费支出28790元」「城镇居民人均可支配收入45333元」，与表2-5/2-7完全一致，外部对撞成功。全体口径否证：本年鉴表2-6为农村、无全体居民八类表，公报「全体居民人均消费支出20916元」仅有总数无八类，故本条只入城镇口径，不推算全体。",
+      "total": 28790,
+      "items": {
+        "food": 8287,
+        "clothing": 1697,
+        "housing": 5831,
+        "household": 1850,
+        "transport": 4587,
+        "edu_culture": 3310,
+        "health": 2543,
+        "other": 686
+      },
+      "income": 45333
+    },
+    "德宏傣族景颇族自治州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《德宏统计年鉴2024》第十四章 人民生活，表14-2「分县市城镇居民人均收支情况（2024年）」书页260（PDF第264页）德宏州列。详情页 https://www.dh.gov.cn/tjj/Web/_F0_0_6FGY8GR950F9360594BF461AAD.htm，官方PDF直链 https://www.dh.gov.cn/tjj/Attach/2512/07JFD0LEVY25121917340503C9015A.pdf（13MB/303页）；字体无ToUnicode，pdftotext中文全乱码（中文字符=0），pdftoppm渲染书页视觉识读，PDF与原图存证 atlas/evidence/533100/。表内为2024年，period 标 2024-12。2024列逐项：可支配收入35702（工资19100/经营6850/财产2700/转移7052）；消费支出21672；食品烟酒6900/衣着1330/居住4432/生活用品及服务1376/交通通信2734/教育文化娱乐2043/医疗保健2356/其他用品和服务500。校验：①八项和 6900+1330+4432+1376+2734+2043+2356+500=21671，与印刷总支出21672差1元，照录不配平；②收入四项 19100+6850+2700+7052=35702，与印刷可支配收入完全相等（差0元）；③外部对撞《云南调查年鉴2025》（ynzd.stats.gov.cn 调查总队官方公开年鉴）表1-39「2022-2024年各州市县城镇常住居民人均消费支出」德宏州行2022=19084/2023=20706/2024=21672，表1-36「各州市县城镇常住居民人均可支配收入」德宏州行2024=35702，两项与州年鉴逐格一致，排除读图错行；④恩格尔反算 6900/21672=31.84%，年鉴未单列，仅作自洽校验。全体口径否证：本年鉴第十四章14-1/14-2为城镇、14-4为农村，无全体居民八类表，云南调查年鉴1-38全体表德宏州2024=16735仅总数，不做城乡加权推算。",
+      "total": 21672,
+      "items": {
+        "food": 6900,
+        "clothing": 1330,
+        "housing": 4432,
+        "household": 1376,
+        "transport": 2734,
+        "edu_culture": 2043,
+        "health": 2356,
+        "other": 500
+      },
+      "income": 35702
+    },
+    "银川": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《宁夏统计年鉴2025》第10篇 居民生活 表10-26「2024年各市县城镇居民人均生活消费支出情况」（全区+5地级市+各区县28列，单位元/人）。载体：统计年鉴JPG表体 data.tj.nx.gov.cn/files_nx_pub/html/tjnj/2025/zk/html/10-26.jpg（2926×1293）；用多模态读取、裁出标签列+地级市列放大2倍逐格抄录，原图与裁图存 atlas/evidence/900000/宁夏攻坚/。列头明确「城镇居民」，故入 spend_urban.*。校验：①5市八项和与总支出差均≤0.1（银川31657.4/31657.5差-0.1、石嘴山23263.8/23263.8差0、吴忠21457.0/21457.0差0、固原24586.4/24586.3差+0.1、中卫22364.5/22364.6差-0.1）；②口径核对：同册表10-25「各市县城镇居民人均可支配收入」全区44448.5，《宁夏回族自治区2024年国民经济和社会发展统计公报》第九部分「按常住地分，城镇居民人均可支配收入44449元」（tj.nx.gov.cn/tjxx/202501/t20250123_4805109.html），差0.5元，证明为城镇常住居民新口径（非城市住户老口径）；③公报同段「城镇居民人均消费支出28469元」，与表10-19全区城镇口径可比。旧证据中OCR曾误记银川总支出31631.3，本次多模态读图+八项和自洽确认应为31657.5。",
+      "total": 31657.5,
+      "items": {
+        "food": 8467.5,
+        "clothing": 1930.4,
+        "housing": 6944.9,
+        "household": 1752.1,
+        "transport": 4802.8,
+        "edu_culture": 3843.4,
+        "health": 3001.3,
+        "other": 915.0
+      }
+    },
+    "石嘴山": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《宁夏统计年鉴2025》第10篇 居民生活 表10-26「2024年各市县城镇居民人均生活消费支出情况」（全区+5地级市+各区县28列，单位元/人）。载体：统计年鉴JPG表体 data.tj.nx.gov.cn/files_nx_pub/html/tjnj/2025/zk/html/10-26.jpg（2926×1293）；用多模态读取、裁出标签列+地级市列放大2倍逐格抄录，原图与裁图存 atlas/evidence/900000/宁夏攻坚/。列头明确「城镇居民」，故入 spend_urban.*。校验：①5市八项和与总支出差均≤0.1（银川31657.4/31657.5差-0.1、石嘴山23263.8/23263.8差0、吴忠21457.0/21457.0差0、固原24586.4/24586.3差+0.1、中卫22364.5/22364.6差-0.1）；②口径核对：同册表10-25「各市县城镇居民人均可支配收入」全区44448.5，《宁夏回族自治区2024年国民经济和社会发展统计公报》第九部分「按常住地分，城镇居民人均可支配收入44449元」（tj.nx.gov.cn/tjxx/202501/t20250123_4805109.html），差0.5元，证明为城镇常住居民新口径（非城市住户老口径）；③公报同段「城镇居民人均消费支出28469元」，与表10-19全区城镇口径可比。旧证据中OCR曾误记银川总支出31631.3，本次多模态读图+八项和自洽确认应为31657.5。",
+      "total": 23263.8,
+      "items": {
+        "food": 7176.8,
+        "clothing": 1753.2,
+        "housing": 3426.3,
+        "household": 1542.4,
+        "transport": 3448.8,
+        "edu_culture": 2512.5,
+        "health": 2794.9,
+        "other": 608.9
+      }
+    },
+    "吴忠": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《宁夏统计年鉴2025》第10篇 居民生活 表10-26「2024年各市县城镇居民人均生活消费支出情况」（全区+5地级市+各区县28列，单位元/人）。载体：统计年鉴JPG表体 data.tj.nx.gov.cn/files_nx_pub/html/tjnj/2025/zk/html/10-26.jpg（2926×1293）；用多模态读取、裁出标签列+地级市列放大2倍逐格抄录，原图与裁图存 atlas/evidence/900000/宁夏攻坚/。列头明确「城镇居民」，故入 spend_urban.*。校验：①5市八项和与总支出差均≤0.1（银川31657.4/31657.5差-0.1、石嘴山23263.8/23263.8差0、吴忠21457.0/21457.0差0、固原24586.4/24586.3差+0.1、中卫22364.5/22364.6差-0.1）；②口径核对：同册表10-25「各市县城镇居民人均可支配收入」全区44448.5，《宁夏回族自治区2024年国民经济和社会发展统计公报》第九部分「按常住地分，城镇居民人均可支配收入44449元」（tj.nx.gov.cn/tjxx/202501/t20250123_4805109.html），差0.5元，证明为城镇常住居民新口径（非城市住户老口径）；③公报同段「城镇居民人均消费支出28469元」，与表10-19全区城镇口径可比。旧证据中OCR曾误记银川总支出31631.3，本次多模态读图+八项和自洽确认应为31657.5。",
+      "total": 21457.0,
+      "items": {
+        "food": 6442.5,
+        "clothing": 1869.2,
+        "housing": 3663.7,
+        "household": 1432.4,
+        "transport": 3318.1,
+        "edu_culture": 2388.7,
+        "health": 1862.3,
+        "other": 480.1
+      }
+    },
+    "固原": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《宁夏统计年鉴2025》第10篇 居民生活 表10-26「2024年各市县城镇居民人均生活消费支出情况」（全区+5地级市+各区县28列，单位元/人）。载体：统计年鉴JPG表体 data.tj.nx.gov.cn/files_nx_pub/html/tjnj/2025/zk/html/10-26.jpg（2926×1293）；用多模态读取、裁出标签列+地级市列放大2倍逐格抄录，原图与裁图存 atlas/evidence/900000/宁夏攻坚/。列头明确「城镇居民」，故入 spend_urban.*。校验：①5市八项和与总支出差均≤0.1（银川31657.4/31657.5差-0.1、石嘴山23263.8/23263.8差0、吴忠21457.0/21457.0差0、固原24586.4/24586.3差+0.1、中卫22364.5/22364.6差-0.1）；②口径核对：同册表10-25「各市县城镇居民人均可支配收入」全区44448.5，《宁夏回族自治区2024年国民经济和社会发展统计公报》第九部分「按常住地分，城镇居民人均可支配收入44449元」（tj.nx.gov.cn/tjxx/202501/t20250123_4805109.html），差0.5元，证明为城镇常住居民新口径（非城市住户老口径）；③公报同段「城镇居民人均消费支出28469元」，与表10-19全区城镇口径可比。旧证据中OCR曾误记银川总支出31631.3，本次多模态读图+八项和自洽确认应为31657.5。",
+      "total": 24586.3,
+      "items": {
+        "food": 7054.6,
+        "clothing": 1845.3,
+        "housing": 4289.3,
+        "household": 1476.0,
+        "transport": 4354.3,
+        "edu_culture": 2729.4,
+        "health": 2226.3,
+        "other": 611.2
+      }
+    },
+    "中卫": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《宁夏统计年鉴2025》第10篇 居民生活 表10-26「2024年各市县城镇居民人均生活消费支出情况」（全区+5地级市+各区县28列，单位元/人）。载体：统计年鉴JPG表体 data.tj.nx.gov.cn/files_nx_pub/html/tjnj/2025/zk/html/10-26.jpg（2926×1293）；用多模态读取、裁出标签列+地级市列放大2倍逐格抄录，原图与裁图存 atlas/evidence/900000/宁夏攻坚/。列头明确「城镇居民」，故入 spend_urban.*。校验：①5市八项和与总支出差均≤0.1（银川31657.4/31657.5差-0.1、石嘴山23263.8/23263.8差0、吴忠21457.0/21457.0差0、固原24586.4/24586.3差+0.1、中卫22364.5/22364.6差-0.1）；②口径核对：同册表10-25「各市县城镇居民人均可支配收入」全区44448.5，《宁夏回族自治区2024年国民经济和社会发展统计公报》第九部分「按常住地分，城镇居民人均可支配收入44449元」（tj.nx.gov.cn/tjxx/202501/t20250123_4805109.html），差0.5元，证明为城镇常住居民新口径（非城市住户老口径）；③公报同段「城镇居民人均消费支出28469元」，与表10-19全区城镇口径可比。旧证据中OCR曾误记银川总支出31631.3，本次多模态读图+八项和自洽确认应为31657.5。",
+      "total": 22364.6,
+      "items": {
+        "food": 6293.3,
+        "clothing": 1678.3,
+        "housing": 4216.8,
+        "household": 1439.8,
+        "transport": 3242.9,
+        "edu_culture": 2572.1,
+        "health": 2296.7,
+        "other": 624.6
+      }
+    },
+    "佳木斯": {
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《佳木斯经济统计年鉴2025》人民生活与物价指数章「150户城镇居民家庭收支与生活状况——第四部分 生活收支情况」（印刷页454），2024年。PDF：https://www.jms.gov.cn/jms/c100022/202602/285406/files/2025年佳木斯市经济统计年鉴.pdf（文本层为逐位分隔全角数字，NFKC归一化后读取），原PDF存 atlas/evidence/900000/东北攻坚/。表名「150户城镇居民家庭收支」，列头「城镇住户（城镇+城中村）」=城镇常住居民口径。校验：①八项和8305.1+2610.5+4698.0+1797.8+3459.5+2830.9+4264.0+903.1=28868.9=生活消费支出28868.9（差0）；②收入四项22747.7+2155.8+1299.2+11668.3=37871.0=可支配37871.0；③《佳木斯市2024年统计公报》「城镇居民人均可支配收入(市本级)37871.0元」差0%，排除老口径。period 2024-12。",
+      "total": 28868.9,
+      "items": {
+        "food": 8305.1,
+        "clothing": 2610.5,
+        "housing": 4698.0,
+        "household": 1797.8,
+        "transport": 3459.5,
+        "edu_culture": 2830.9,
+        "health": 4264.0,
+        "other": 903.1
+      },
+      "income": 37871.0,
+      "caliber": "urban"
+    },
+    "齐齐哈尔": {
+      "period": "2023-12",
+      "source": "stats_yearbook",
+      "source_ref": "《齐齐哈尔经济统计年鉴2024》第9章人民生活表9-1「城市居民人均收入和支出情况(2023年)」市区列。PDF：https://qqhr.gov.cn/qqhe/c100658/202503/537271/files/2024年齐齐哈尔经济统计年鉴.pdf（277页有文本层，表9-1原文直读），存 atlas/evidence/900000/东北攻坚/。本篇资料由国家统计局齐齐哈尔调查队统计，表9-2「主要年份城镇居民家庭生活基本情况」=城镇常住居民一体化调查口径。校验：①八项和8032+1373+5233+1270+2953+2124+4095+829=25909=消费支出25909（差0）；②收入四项17535.11+1801.80+1795.98+14614.50=35747.39=可支配35747.39；③《齐齐哈尔市2023年统计公报》「全市城镇居民人均可支配收入35747元」年鉴35747.39差0.39元(0.001%)，排除老口径。period 2023-12。",
+      "total": 25909.0,
+      "items": {
+        "food": 8032,
+        "clothing": 1373,
+        "housing": 5233,
+        "household": 1270,
+        "transport": 2953,
+        "edu_culture": 2124,
+        "health": 4095,
+        "other": 829
+      },
+      "income": 35747.39,
+      "caliber": "urban"
+    },
+    "三亚": {
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《三亚统计年鉴2025》第十四章人民生活表14-9「城镇居民家庭人均消费性支出及构成」2024年列（书页262-263，PNG直链 https://tjj.sanya.gov.cn/tjjsite/attachment/2025nj/2025-273.png 与 2025-274.png，目录 https://tjj.sanya.gov.cn/tjjsite/2025nnj/ntjnj.shtml，PNG存 atlas/evidence/900000/华南攻坚/）。表题明确「城镇居民家庭」=城镇口径。校验：①八项和12845+1193+10682+1527+3636+3968+2216+771=36838=消费支出36838（差0）；②城镇收入四项29216+7128+5607+5715=47666=表14-5城镇可支配47666；③《2024年三亚市国民经济和社会发展统计公报》「按常住地分，城镇常住居民人均可支配收入47666元」差0，城镇口径有效。注：表下注「2024年医疗服务细项指标调整，合计数据不等」指细项，八项大类合计恰等于总支出不受影响。period 2024-12。",
+      "total": 36838,
+      "items": {
+        "food": 12845,
+        "clothing": 1193,
+        "housing": 10682,
+        "household": 1527,
+        "transport": 3636,
+        "edu_culture": 3968,
+        "health": 2216,
+        "other": 771
+      },
+      "income": 47666,
+      "caliber": "urban"
+    },
+    "鹤岗": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《鹤岗统计年鉴2025》第6章人民生活表6-4「城镇常住居民家庭人均消费支出情况」(印刷页76)，配套表6-3「城镇常住居民家庭人均收入情况」。PDF：https://www.hegang.gov.cn/hegang/tjnj/202605/89643/files/2025年鹤岗统计年鉴.pdf（条目页 https://www.hegang.gov.cn/hegang/tjnj/202605/89643.shtml，文本层直读），原PDF存 atlas/evidence/900000/东北攻坚/。表名明确「城镇常住居民」=一体化改革后城镇口径，非老口径。校验：①八项和7533+1720+2898+1181+2348+2085+3841+760=22366=消费支出22366（差0，PDF文本层逐项核对）；②表6-3收入四项16151+976+270+12032=29429=可支配29429；③《鹤岗市2023年统计公报》城镇常住居民可支配28712，2024年鉴29429增2.5%、口径表述一致序列连贯（2024公报未列居民收入）。period 2024-12。",
+      "total": 22366,
+      "items": {
+        "food": 7533,
+        "clothing": 1720,
+        "housing": 2898,
+        "household": 1181,
+        "transport": 2348,
+        "edu_culture": 2085,
+        "health": 3841,
+        "other": 760
+      },
+      "income": 29429
+    },
+    "张家口": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《张家口经济年鉴2025》人民生活篇表10-1「居民家庭生活情况(2024年)」城镇居民列（PDF第131页）。http://tjj.zjk.gov.cn/xxgk/content.thtml?contentId=232026；PDF /content/clientDf.do?id=7402903；文本层与PDF存 atlas/evidence/900000/华北攻坚/。校验：①八项和8312+2766+7092+2071+3605+3042+3278+850=31016 vs 消费支出31017（差-1，整数舍入≤0.01%）；②城镇收入四项26704+3995+2570+10166=43435=可支配43435；③《张家口市2024年统计公报》「按常住地分，城镇居民人均可支配收入43435元」与年鉴43435完全一致（差0），排除老口径；④年鉴时序表城镇消费2023=29494、2024=31017，序列连贯。period 2024-12。",
+      "total": 31017,
+      "items": {
+        "food": 8312,
+        "clothing": 2766,
+        "housing": 7092,
+        "household": 2071,
+        "transport": 3605,
+        "edu_culture": 3042,
+        "health": 3278,
+        "other": 850
+      },
+      "income": 43435
+    },
+    "乐山": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《乐山统计年鉴2025》第八章人民生活表8-1「城镇居民人均收支情况」2024年列（在线HTML版 https://www.leshan.gov.cn/yearbook/2025/CHINESE/8-1.htm，乐山市政府门户）。表8-2时序表注「1988-2005年为中心城区数据，2015年起为城乡一体化调查数据」——确认城镇常住居民新口径。校验：①八项和10528+1907+4673+1937+4888+3423+2441+757=30554 vs 消费支出30555（差-1，整数舍入≤0.01%）；②收入四项25780+7578+3435+10483=47276=可支配47276（差0）；③表8-2时序表2024城镇可支配47276/消费30555/食品烟酒10528与表8-1逐项一致，恩格尔系数10528/30555=34.46%与表8-2完全一致；④《2024年乐山市国民经济和社会发展统计公报》城镇人均可支配收入增长4.2%、消费增长4.2%，与表8-1「比上年±%」列一致。注：表8-2明确「国家统计局乐山调查队未公布城乡居民人均收支绝对数」，全体口径无解，仅入城镇。period 2024-12。",
+      "total": 30555,
+      "items": {
+        "food": 10528,
+        "clothing": 1907,
+        "housing": 4673,
+        "household": 1937,
+        "transport": 4888,
+        "edu_culture": 3423,
+        "health": 2441,
+        "other": 757
+      },
+      "income": 47276
+    },
+    "沧州": {
+      "caliber": "urban",
+      "period": "2023-12",
+      "source": "stats_yearbook",
+      "source_ref": "《2024沧州统计年鉴》表10-3「住户收支与生活状况调查表(2023年)」城镇住户列。https://tj.cangzhou.gov.cn/tj/c101222/202601/ec7dc187c8be4a1eadc2eb7ebc65155e.shtml；文本层与PDF存 atlas/evidence/900000/华北攻坚/。校验：①八项和8139+2203+8315+2038+4078+2821+2432+875=30901=消费支出30901（差0）；②收入四项28098+6735+4091+5371=44295 vs 可支配44294（差+1舍入）；③《沧州市2023年统计公报》「按常住地分，城镇居民人均可支配收入44294、消费支出30901」与年鉴完全一致（差0<5%），城镇口径有效。period 2023-12。",
+      "total": 30901,
+      "items": {
+        "food": 8139,
+        "clothing": 2203,
+        "housing": 8315,
+        "household": 2038,
+        "transport": 4078,
+        "edu_culture": 2821,
+        "health": 2432,
+        "other": 875
+      },
+      "income": 44294
+    },
+    "天水": {
+      "caliber": "urban",
+      "period": "2025-12",
+      "source": "stats_bulletin",
+      "source_ref": "《2025年天水市国民经济和社会发展统计公报》表7「2025年天水市城乡居民家庭人均收支情况」城镇列（天水市人民政府门户 https://www.tianshui.gov.cn/info/3711/1264352.htm，免费全文）。公报口径「按常住地分」城镇常住居民。校验：①八项和5770+1595+5250+1592+2121+2282+1835+493=20938=生活消费支出20938（差0）；②收入四项25169+4024+3625+6604=39422=可支配39422（差0）；③公报正文「全年全市城镇居民人均消费支出20938元，比上年增长5.7%…恩格尔系数27.6%」，食品烟酒5770/20938=27.6%与恩格尔系数完全一致；④同公报农村列消费13157/食品4098，城镇20938介于合理区间。period 2025-12。",
+      "total": 20938,
+      "items": {
+        "food": 5770,
+        "clothing": 1595,
+        "housing": 5250,
+        "household": 1592,
+        "transport": 2121,
+        "edu_culture": 2282,
+        "health": 1835,
+        "other": 493
+      },
+      "income": 39422
+    },
+    "兰州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_bulletin",
+      "source_ref": "《2024年兰州市国民经济和社会发展统计公报》表9「2024年兰州市城乡居民家庭人均收支情况」城镇列（兰州市统计局 tjj.lanzhou.gov.cn/art/2025/3/20/art_4850_1469822.html，2025-03-20；国家统计局兰州调查队联合发布。全文转载 https://www.gsei.com.cn/html/1288/2025-10-13/content-626780.html 交叉核对）。公报正文「城镇居民人均可支配收入50489元、消费支出32312元、恩格尔系数30.3%」。校验：①八项和9792+2031+8299+2138+3512+3596+2247+697=32312=消费32312（差0）；②收入四项29338+1868+5740+13543=50489=可支配50489（差0）；③恩格尔9792/32312=30.30%与公报30.3%完全一致；④口径「按常住地分」城镇常住居民。period 2024-12。",
+      "total": 32312,
+      "items": {
+        "food": 9792,
+        "clothing": 2031,
+        "housing": 8299,
+        "household": 2138,
+        "transport": 3512,
+        "edu_culture": 3596,
+        "health": 2247,
+        "other": 697
+      },
+      "income": 50489
+    },
+    "酒泉": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_bulletin",
+      "source_ref": "《2024年酒泉市国民经济和社会发展统计公报》表8「2024年城乡居民人均收支情况」城镇列（酒泉市人民政府 https://www.jiuquan.gov.cn/jiuquan/c100068/202504/4874c79c0af1420cb8139a318edfcb4f.shtml；酒泉市统计局+国家统计局酒泉调查队联合发布，2025-03-31。甘肃省统计局转载 tjj.gansu.gov.cn/tjj/c109457/202504/174113839.shtml）。公报正文「城镇居民人均生活消费支出34540元、恩格尔系数27.5%」。校验：①八项和9521+2610+5635+2241+6153+4119+3171+1090=34540=消费34540（差0）；②收入四项33927+8991+2477+4419=49814=可支配49814（差0）；③恩格尔9521/34540=27.57%≈公报27.5%；④口径「按常住地分」城镇常住居民。period 2024-12。",
+      "total": 34540,
+      "items": {
+        "food": 9521,
+        "clothing": 2610,
+        "housing": 5635,
+        "household": 2241,
+        "transport": 6153,
+        "edu_culture": 4119,
+        "health": 3171,
+        "other": 1090
+      },
+      "income": 49814
+    },
+    "遵义": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《遵义统计年鉴2025》第18章人民生活表18-4「城镇居民家庭人均消费性支出情况」2024年列 + 表18-2「城镇居民家庭生活基本情况」2024年列（遵义市人民政府/统计局法定主动公开 https://www.zunyi.gov.cn/sjfb/tjxx/tjnj_5860125/202602/t20260210_89487840.html，章节PDF P020260210559574944902.pdf）。证据：atlas/evidence/900000/陕黔攻坚/遵义_城镇_2024.txt。校验：①八项和8048+1974+1805+2037+4765+3812+4378+1087=27906=消费性支出27906（差0）；②收入四项24852+12686+3473+5516.16=46527.16≈可支配46527（差0.16，原值照录）；③无构成比列；④《贵州统计年鉴2025》25-9遵义城镇消费27906完全一致（双源互证）。注：表18-3「平均每人年消费性支出27800」为未同步旧值，采用分项加总与省年鉴一致的18-4。period 2024-12。",
+      "total": 27906,
+      "items": {
+        "food": 8048,
+        "clothing": 1974,
+        "housing": 4378,
+        "household": 1805,
+        "transport": 4765,
+        "edu_culture": 3812,
+        "health": 2037,
+        "other": 1087
+      },
+      "income": 46527
+    },
+    "黔东南苗族侗族": {
+      "caliber": "urban",
+      "period": "2022-12",
+      "source": "stats_bulletin",
+      "source_ref": "黔东南州统计局《2022年居民收入和消费支出情况》表2「2022年城乡居民收支主要数据」城镇列（黔东南州人民政府门户法定主动公开 https://tjj.qdn.gov.cn/tjsj/zxsjfbyjd_57096/202301/t20230117_77953242.html）。证据：atlas/evidence/900000/陕黔攻坚/黔东南_城镇_2022.txt。校验：①八项和8958+1735+7644+1800+3909+3050+2481+814=30391=城镇人均消费支出30391（差0）；②收入四项29578+5584+5238+8882=49282≈可支配49283（差-1整数舍入，原值照录）；③无构成比列；④同城农村消费16632，城镇30391自洽。period 2022-12。",
+      "total": 30391,
+      "items": {
+        "food": 8958,
+        "clothing": 1735,
+        "housing": 7644,
+        "household": 1800,
+        "transport": 3909,
+        "edu_culture": 3050,
+        "health": 2481,
+        "other": 814
+      },
+      "income": 49283
+    },
+    "榆林": {
+      "caliber": "urban",
+      "period": "2020-12",
+      "source": "survey_team",
+      "source_ref": "国家统计局榆林调查队住户科官方发布稿《2020年榆林市城镇居民人均可支配收入增长5.2%》（官方微信公众号「居民收入」 https://mp.weixin.qq.com/s?__biz=MzA4MzAyNjg5OQ==&mid=2247485453&idx=1&sn=1e4ce9acf6a44081f39129ad0616e07b），文末标注「数据来源：榆林调查队住户科」。发布主体为国家统计局榆林调查队（政府统计调查机构法定主动公开渠道）。证据：atlas/evidence/900000/陕黔攻坚/榆林_城镇_2020.txt。校验：①八项和5909+1860+5166+1319+2528+1708+1314+380=20184=城镇人均生活消费支出20184（差0）；②收入四项19816+6310+4068+5488=35682=可支配35682（差0），收入占比55.5/17.7/11.4/15.4%逐项吻合；③消费无构成比列；④同城2018年城镇消费19007→2020年20184趋势合理。period 2020-12。",
+      "total": 20184,
+      "items": {
+        "food": 5909,
+        "clothing": 1860,
+        "housing": 5166,
+        "household": 1319,
+        "transport": 2528,
+        "edu_culture": 1708,
+        "health": 1314,
+        "other": 380
+      },
+      "income": 35682
+    },
+    "宝鸡": {
+      "caliber": "urban",
+      "period": "2022-12",
+      "source": "stats_bulletin",
+      "source_ref": "宝鸡市统计局《【2022】城镇居民家庭人均收支情况》2023-09-28（法定主动公开 https://tjj.baoji.gov.cn/zzzb/tjsj/202308/t20230810_755804.html）。证据：atlas/evidence/900000/陕黔攻坚/宝鸡_城镇_2022.txt。校验：①八项和7297+1891+5304+1708+2710+2771+3002+635=25318=人均消费支出25318（差0）；②原文仅给工资性收入24250，未列经营/财产/转移，收入四项加总N/A，但可支配40388为原文直接给出的绝对值，非推算；③无构成比列；④本表即市统计局城镇居民住户调查发布，口径自洽。period 2022-12。",
+      "total": 25318,
+      "items": {
+        "food": 7297,
+        "clothing": 1891,
+        "housing": 5304,
+        "household": 1708,
+        "transport": 2710,
+        "edu_culture": 2771,
+        "health": 3002,
+        "other": 635
+      },
+      "income": 40388
+    },
+    "毕节": {
+      "caliber": "urban",
+      "period": "2018-12",
+      "source": "stats_bulletin",
+      "source_ref": "《毕节市2018年国民经济和社会发展统计公报》表18「2018年全市城乡常住居民人均消费支出」城镇列 + 表17收入四项（毕节市统计局、国家统计局毕节调查队2019-04-26发布，毕节市人民政府门户法定主动公开 https://www.bijie.gov.cn/hhbj/sq/jjfz/201906/t20190620_74910193.html）。证据：atlas/evidence/900000/陕黔攻坚/毕节_城镇_2018.txt。校验：①八项和4390+1464+3304+1107+1509+3005+2064+326=17169 vs 正文城镇消费17168（差+1印刷舍入；表18总额「171678」系原文多打一位笔误，取正文值）；②收入四项14715+9823+1903+3448=29889≈可支配29888（差+1）；③八项占比25.6/8.5/19.2/6.5/17.5/12.0/8.8/1.9%反算吻合；④同城农村消费8920，城镇17168居间自洽。period 2018-12。",
+      "total": 17168,
+      "items": {
+        "food": 4390,
+        "clothing": 1464,
+        "housing": 3304,
+        "household": 1107,
+        "transport": 3005,
+        "edu_culture": 2064,
+        "health": 1509,
+        "other": 326
+      },
+      "income": 29888
+    },
+    "黔西南布依族苗族": {
+      "caliber": "urban",
+      "period": "2019-12",
+      "source": "stats_bulletin",
+      "source_ref": "《黔西南州2019年国民经济和社会发展统计公报》表16「城乡常住居民人均消费支出」城镇列 + 表15「城乡常住居民人均可支配收入」城镇列（黔西南州统计局，州政府门户法定主动公开 https://www.qxn.gov.cn/zwgk/zdlygk/tjxx_5763665/tjgb_5763668/202009/t20200917_63220862.html，PDF P020200608643820511499.pdf）。证据：atlas/evidence/900000/陕黔攻坚/黔西南_城镇_2019.txt。校验：①八项和5294.25+1628.79+4525.72+1589.26+4027.78+2685.59+1236.70+472.70=21460.79≈total21461（差-0.21舍入，小数原值照录）；②收入四项19405+8248+2930+2726=33309=可支配33309（差0）；③原文构成比24.7/7.6/21.1/7.4/18.8/12.5/5.8/2.2%逐项反算全吻合；④同城农村消费9844，城镇21461居间自洽。period 2019-12。",
+      "total": 21461,
+      "items": {
+        "food": 5294.25,
+        "clothing": 1628.79,
+        "housing": 4525.72,
+        "household": 1589.26,
+        "transport": 4027.78,
+        "edu_culture": 2685.59,
+        "health": 1236.7,
+        "other": 472.7
+      },
+      "income": 33309
+    },
+    "西宁": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_bulletin",
+      "source_ref": "《西宁市2024年国民经济和社会发展统计公报》表8「2024年居民人均消费支出及其增长速度」城镇常住居民列 + 表7收入四项（西宁市统计局法定主动公开 https://tjj.xining.gov.cn/zwgk/fdzdgknr/tjxx/tjgb/202504/P020250429337463214770.pdf；PDF与文本层存 atlas/evidence/630000/青海攻坚/）。口径「按常住地分」城镇常住居民。校验：①八项和8321+1843+6731+1495+4023+2512+2691+1010=28626=城镇常住居民人均消费支出28626（差0）；②收入四项27234+3245+2141+11184=43804 vs 城镇可支配43803（差+1印刷舍入，原值照录）；③无构成比列；④城镇28626>全体25003>农村15095，公报口径自洽。period 2024-12。",
+      "total": 28626,
+      "items": {
+        "food": 8321,
+        "clothing": 1843,
+        "housing": 6731,
+        "household": 1495,
+        "transport": 4023,
+        "edu_culture": 2512,
+        "health": 2691,
+        "other": 1010
+      },
+      "income": 43803
+    },
+    "黄石": {
+      "caliber": "urban",
+      "period": "2023-12",
+      "source": "stats_yearbook",
+      "source_ref": "《2024年黄石统计年鉴》表3-4「城镇居民家庭人均消费性支出情况」2023年列 + 表3-3「城镇居民家庭人均现金收支情况」收入四项（黄石市统计局法定主动公开 https://huangshi.gov.cn/sjfb/tjnj/202505/t20250506_1218794.html，PDF P020250611593415218414.pdf；PDF与文本层存 atlas/evidence/420000/黄石鄂州/）。年鉴名2024但表头为2023/2022，按实际数据年份写period 2023-12。校验：①八项和9874+2273+5386+1974+3266+5349+2459+959=31540=消费支出31540（差0）；②收入四项27500+5403+3132+10759=46794=可支配46794（差0）；③恩格尔9874/31540=31.31%与表3-2印列31.31%完全一致；④2024公报城镇消费32407/年鉴2023=31540反算增速2.75%≈公报2.7%，无老口径迹象。period 2023-12。",
+      "total": 31540,
+      "items": {
+        "food": 9874,
+        "clothing": 2273,
+        "housing": 5386,
+        "household": 1974,
+        "transport": 3266,
+        "edu_culture": 5349,
+        "health": 2459,
+        "other": 959
+      },
+      "income": 46794
+    },
+    "鄂州": {
+      "caliber": "urban",
+      "period": "2023-12",
+      "source": "stats_yearbook",
+      "source_ref": "《鄂州统计年鉴2024》表8-1「城镇常住居民全年人均收支情况」2023年列（鄂州市统计局法定主动公开 https://www.ezhou.gov.cn/gk/xxgkml/tjxx/tjnj/202505/t20250523_704571.html，PDF P020260323614418667687.pdf，书页123/PDF第133页；纯扫描已渲染读图，原图与PDF存 atlas/evidence/420000/黄石鄂州/）。年鉴名2024载2023年数据，period 2023-12。校验：①八项和10081+2253+4093+1533+2234+4017+2637+740=27588=人均生活消费支出27588（差0）；②收入四项25398+5222+2475+9901=42996=人均可支配42996（差0）；③无构成比列；④2024公报城镇可支配44939增长4.5%反算2023约43004，与年鉴42996差0.02%，口径无误。period 2023-12。",
+      "total": 27588,
+      "items": {
+        "food": 10081,
+        "clothing": 2253,
+        "housing": 4093,
+        "household": 1533,
+        "transport": 2234,
+        "edu_culture": 4017,
+        "health": 2637,
+        "other": 740
+      },
+      "income": 42996
+    },
+    "景德镇": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "景德镇市统计局《景德镇统计年鉴2025》「九、人民生活」篇《城镇居民人均消费支出》表2024年列（书页141-142），收入取同篇《城镇居民家庭按相对收入等距分组情况》表「合计」列（书页141；全体城镇居民口径）https://tjj.jdz.gov.cn/zwgk/fdzdgknr/zdly/tjxx/t1083550.shtml ，PDF P020260608386267563131.pdf。校验：①八项和10459+2232+5856+1519+4887+3731+1719+767=31170=人均消费支出31170（差0）；②收入四项29959+5988+4765+10627=51339 vs 可支配51340（差-1印刷舍入）；③无构成比列；④同源官方年鉴，口径自洽。period 2024-12。",
+      "total": 31170,
+      "items": {
+        "food": 10459,
+        "clothing": 2232,
+        "housing": 5856,
+        "household": 1519,
+        "transport": 4887,
+        "edu_culture": 3731,
+        "health": 1719,
+        "other": 767
+      },
+      "income": 51340
+    },
+    "上饶": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "上饶市统计局、国家统计局上饶调查队《上饶统计年鉴2025》「七、人民生活」篇表7-1《城镇住户基本情况》2024年列（600户城镇常住住户调查，全角数字文本层）https://tjj.zgsr.gov.cn/tjj/rdzxsj/202512/f7c597bd57dd494aba099cd799a80f6e.shtml ，PDF files/33acd56850ad418499d9ca09f4c6f05c.pdf。校验：①八项和8298+1687+6042+1330+3452+2994+2030+712=26545 vs 消费支出26543（差+2，0.008%舍入）；②收入四项25639+8051+4114+11284=49088 vs 可支配49087（差+1）；③同书页另有协调发展表列同组八类可交叉；④与同城公报口径自洽。period 2024-12。",
+      "total": 26543,
+      "items": {
+        "food": 8298,
+        "clothing": 1687,
+        "housing": 6042,
+        "household": 1330,
+        "transport": 3452,
+        "edu_culture": 2994,
+        "health": 2030,
+        "other": 712
+      },
+      "income": 49087
+    },
+    "赣州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "赣州市统计局、国家统计局赣州调查队《赣州统计年鉴2025》「十三、人民生活」篇表13-6《居民总支出与消费支出》城镇居民2024年列 + 表13-5《居民可支配收入》城镇居民列 https://www.ganzhou.gov.cn/zfxxgk/tjzdtjnj/202602/a7c1967009ad4fa4aa75b0d51185b26f.shtml ，PDF files/90776cc1ce35478aa940a826bbaaba28.pdf（农村列不入库）。校验：①八项和8909+1514+7192+1630+3698+3377+2213+582=29115=消费支出29115（差0）；②收入四项27656+5356+4479+8680=46171 vs 可支配46170（差+1）；③公报城镇恩格尔30.6%，8909/29115=30.6%完全吻合；④与公报同源无老口径。period 2024-12。",
+      "total": 29115,
+      "items": {
+        "food": 8909,
+        "clothing": 1514,
+        "housing": 7192,
+        "household": 1630,
+        "transport": 3698,
+        "edu_culture": 3377,
+        "health": 2213,
+        "other": 582
+      },
+      "income": 46170
+    },
+    "新余": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "新余市统计局《新余统计年鉴2025》人民生活篇表13-4《城镇居民平均每人每年消费支出和构成》2024年列 + 表13-3《城镇居民平均每人每年收支》2024年列（政府站在线XLS预览 https://tjj.xinyu.gov.cn/statistical_yearbook/file-portal?year=2025 ；文本层存 atlas/evidence/900000/华中攻坚/新余人民生活XLS_文本层.txt）。校验：①八项和10625.4+2632.2+5466.2+1740.3+4483.8+4152.0+2029.4+878.2=32007.5=消费支出32007.5（差0，小数原值照录）；②收入四项40929.33+734.69+3514.21+5929.82=51108.05=可支配51108.05（差0）；③原表有构成比列，逐项反算吻合；④与同城公报对撞一致。period 2024-12。",
+      "total": 32007.5,
+      "items": {
+        "food": 10625.4,
+        "clothing": 2632.2,
+        "housing": 5466.2,
+        "household": 1740.3,
+        "transport": 4483.8,
+        "edu_culture": 4152.0,
+        "health": 2029.4,
+        "other": 878.2
+      },
+      "income": 51108.05
+    },
+    "抚州": {
+      "caliber": "urban",
+      "period": "2023-12",
+      "source": "stats_yearbook",
+      "source_ref": "抚州市统计局《抚州统计年鉴2024》（2023年数据年刊）「十一、人民生活」篇表11-8《城镇居民人均年生活消费支出及构成》2023年列 + 表11-4《城镇居民人均可支配收入》2023年列 https://tjj.jxfz.gov.cn/art/2026/3/2/art_19997_4429107.html ，PDF downfile.jsp?classid=0&filename=a659ed0132984882840f0b69446d5664.pdf。校验：①八项和8037+1347+6192+1451+2196+2410+2122+551=24306 vs 消费支出24307（差-1舍入）；②收入四项27758+3294+3961+8104=43117=可支配43117（差0）；③原表构成比33.06/5.54/25.48%等逐项反算吻合；④年鉴内2023公报篇城镇收入43117、消费24307与表完全一致。period 2023-12。",
+      "total": 24307,
+      "items": {
+        "food": 8037,
+        "clothing": 1347,
+        "housing": 6192,
+        "household": 1451,
+        "transport": 2196,
+        "edu_culture": 2410,
+        "health": 2122,
+        "other": 551
+      },
+      "income": 43117
+    },
+    "吉安": {
+      "caliber": "urban",
+      "period": "2025-12",
+      "source": "stats_yearbook",
+      "source_ref": "吉安市统计局《吉安统计年鉴2026》（2025年数据年刊）「十三、人民生活」篇表13-6《城镇住户年人均生活消费支出（新口径）》2025年合计列 + 表13-7《城镇居民人均可支配收入》合计列；年份由表13-3历年表确认为2025 http://tj.jian.gov.cn/xxgk-show-10178194.html ，PDF /uploadfile/55/Attachment/e718fc45d0.pdf。校验：①八项和9177+1683+6005+1849+3858+4104+2196+779=29651 vs 消费支出29649（差+2，0.007%舍入）；②收入四项29403+8493+4320+8935=51151 vs 可支配51150（差+1）；③无构成比列，恩格尔9177/29649=30.95%合理；④与同城公报同源对撞无冲突。period 2025-12。",
+      "total": 29649,
+      "items": {
+        "food": 9177,
+        "clothing": 1683,
+        "housing": 6005,
+        "household": 1849,
+        "transport": 3858,
+        "edu_culture": 4104,
+        "health": 2196,
+        "other": 779
+      },
+      "income": 51150
+    },
+    "克拉玛依": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_bulletin",
+      "source_ref": "《克拉玛依市2024年国民经济和社会发展统计公报》「九、居民收入消费和社会保障」章表7《2024年城镇居民人均消费性支出额》（克拉玛依市统计局法定主动公开 https://klmy.gov.cn/klmys/tjgb/202504/6dafbd6df4644c3a91d582e912ba0fd9.shtml；公告图片已转录，证据 atlas/evidence/900000/新疆攻坚/克拉玛依_城镇_2024.txt 及同目录公报图片）。校验：①八项和12451+2490+6054+2198+7285+3459+2688+1862=38487=人均消费性支出38487（差0）；②收入四项47536+2348+1253+10035=61172=城镇居民人均可支配收入61172（差0）；③公报恩格尔系数与食品占比对撞吻合；④ tableName与正文均明确「城镇居民」，口径自洽。period 2024-12。",
+      "total": 38487,
+      "items": {
+        "food": 12451,
+        "clothing": 2490,
+        "housing": 6054,
+        "household": 2198,
+        "transport": 7285,
+        "edu_culture": 3459,
+        "health": 2688,
+        "other": 1862
+      },
+      "income": 61172
+    },
+    "广元": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《广元统计数据2025》第十二部分「城乡居民生活」表12-4《城镇居民人均消费支出（2024年）》+ 表12-3《城镇居民人均可支配收入（2024年）》（广元市统计局官网 https://stats.cngy.gov.cn/gongkai/show/d45c78aae5454266b6e6b6d8c5ec0734.html ，PDF /UploadFile/SiteFile/.../315b474b7e4d4ba39d98b0e990f5b2f6.pdf；原PDF无文本层，表图300dpi多模态直读，图存 atlas/evidence/900000/辽川攻坚/）。校验：①八项和8857+1901+4972+1804+3579+2789+1417+897=26216=消费支出26216（差0）；②收入四项23910+6709+2697+8723=42039 vs 可支配42038（差+1印刷舍入）；③无构成比列；④与《2024年广元市统计公报》同城同年对撞一致。period 2024-12。",
+      "total": 26216,
+      "items": {
+        "food": 8857,
+        "clothing": 1901,
+        "housing": 4972,
+        "household": 1804,
+        "transport": 3579,
+        "edu_culture": 2789,
+        "health": 1417,
+        "other": 897
+      },
+      "income": 42038
+    },
+    "盘锦": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《盘锦统计年鉴2025》第九章人民生活表9-4《居民消费支出》城镇居民2024年列 + 表9-3《居民人均可支配收入》+ 表9-2《城乡居民人均消费支出（新口径）》（盘锦市人民政府 https://www.panjin.gov.cn/html/1757/2026-02-24/content-150251.html ，PDF https://panjin.gov.cn:803/uploads/govstjj/12317/20260306/5e924b7a309108621fdb1b6b230d4b0d.pdf，文本层摘录存 atlas/evidence/900000/辽川攻坚/）。表9-2注明2013年起为新口径住户调查，非老口径。校验：①八项和8654+3216+5016+1948+5119+3501+2009+1209=30672=消费支出30672（差0）；②收入四项36029+3990+2149+8546=50714=可支配50714（差0）；③无构成比列；④与《2024年盘锦市统计公报》对撞一致。period 2024-12。",
+      "total": 30672,
+      "items": {
+        "food": 8654,
+        "clothing": 3216,
+        "housing": 5016,
+        "household": 1948,
+        "transport": 5119,
+        "edu_culture": 3501,
+        "health": 2009,
+        "other": 1209
+      },
+      "income": 50714
+    },
+    "自贡": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《自贡统计年鉴2025》第八章人民生活表8-5《城镇居民人均年消费支出》2024年列 + 表8-3《城镇居民家庭基本情况》2024年列（自贡市人民政府门户网站 https://www.zg.gov.cn/zgsrmzf/tjnj/pc/content/content_2008476387579445248.html ，PDF q2GYFi8M.pdf；文本层存 atlas/evidence/900000/辽川攻坚/）。年鉴编制说明：四川2023年后居民收支按城乡属性变化后新口径核算，表8-5为城镇常住居民口径。校验：①八项和9388+1586+4416+1982+4003+3697+2905+882=28859 vs 消费支出28860（差-1舍入）；②收入四项24346+7348+2070+13678=47442=可支配47442（差0）；③表8-3恩格尔32.53%，9388/28860=32.53%完全一致；④与同城公报对撞一致。period 2024-12。",
+      "total": 28860,
+      "items": {
+        "food": 9388,
+        "clothing": 1586,
+        "housing": 4416,
+        "household": 1982,
+        "transport": 4003,
+        "edu_culture": 3697,
+        "health": 2905,
+        "other": 882
+      },
+      "income": 47442
+    },
+    "甘孜藏族": {
+      "caliber": "urban",
+      "period": "2023-12",
+      "source": "stats_yearbook",
+      "source_ref": "《甘孜统计年鉴2024》第十七部分「人民生活和社会保障」表「城镇居民人均支出构成」2023年列 + 配套「城镇居民人均可支配收入构成」表（甘孜州人民政府 https://www.gzz.gov.cn/tjxxtjsj/article/662360 ，PDF https://files.gzz.gov.cn/upload/fujian/file/2025/7/fujian_2025073113181273.pdf，书页368-371；文本摘录存 atlas/evidence/900000/辽川攻坚/）。表名明确「城镇居民人均支出构成」，指标解释写明「食品」即「食品烟酒」。校验：①八项和8977+2442+4938+1983+3160+1800+1612+796=25708 vs 消费支出25707（差+1舍入）；②收入四项27557+6944+2618+3033=40152=可支配40152（差0）；③同一年鉴全体/城镇/农村三套构成表并列自洽；④2024公报城镇消费26933(+4.8%)，2023值25707×1.048≈26941差0.03%，非老口径。period 2023-12。",
+      "total": 25707,
+      "items": {
+        "food": 8977,
+        "clothing": 2442,
+        "housing": 4938,
+        "household": 1983,
+        "transport": 3160,
+        "edu_culture": 1800,
+        "health": 1612,
+        "other": 796
+      },
+      "income": 40152
+    },
+    "宜春": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《宜春统计年鉴2025》十二、人民生活书页202表「城镇居民平均每人每年可支配收入和消费情况」2024年列（宜春市人民政府统计年鉴栏目 https://www.yichun.gov.cn/ycsrmzf/tjnj/pc/list.html ，在线图 https://www.yichun.gov.cn/yctjj/xhtml/nianjian/2025/files/mobile/212.jpg；原图与放大裁剪存 atlas/evidence/360000/）。表名与年份列明确「城镇居民」。校验：①八项和8713.88+1490.08+5589.11+1760.62+3419.34+3611.50+2626.72+611.60=27822.85=消费支出27822.85（差0，小数原值照录）；②收入四项22810.34+9976.43+4039.07+8858.12=45683.96=可支配45683.96（差0；注意720.35是工资性收入下的\"其他\"，11603.99是转移性收入而非转移净收入）；③食品/交通/教育子项分别精确加总到八大类；④2024公报城镇收入45684、消费27823与年鉴四舍五入一致。period 2024-12。",
+      "total": 27822.85,
+      "items": {
+        "food": 8713.88,
+        "clothing": 1490.08,
+        "housing": 5589.11,
+        "household": 1760.62,
+        "transport": 3419.34,
+        "edu_culture": 3611.5,
+        "health": 2626.72,
+        "other": 611.6
+      },
+      "income": 45683.96
+    },
+    "嘉峪关": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《2025年嘉峪关统计年鉴》第十四章「住户收支与生活状况」表（印刷322~327页）「城镇住户(U+UR)」列（嘉峪关市统计局法定主动公开 https://www.jyg.gov.cn/tjj/tjsj/tjnj/art/2025/art_d4952c243ac2487cb177dacb3b0b3f32.html；PDF直链与证据存 atlas/evidence/900000/甘肃攻坚/）。口径为城镇常住居民。校验：①八项和11564.27+2964.97+5439.89+2450.79+7071.07+3801.44+2710.06+1111.04=37113.53=消费支出37113.53（差0，小数原值照录）；②收入四项45482.21+1974.00+1306.32+7058.49=55821.02 vs 可支配55821.01（差0.01）；③无构成比列；④2024公报城镇消费37114/收入55821，本表37113.53/55821.01差<0.5元，口径锁死。period 2024-12。",
+      "total": 37113.53,
+      "items": {
+        "food": 11564.27,
+        "clothing": 2964.97,
+        "housing": 5439.89,
+        "household": 2450.79,
+        "transport": 7071.07,
+        "edu_culture": 3801.44,
+        "health": 2710.06,
+        "other": 1111.04
+      },
+      "income": 55821.01
+    },
+    "金昌": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_bulletin",
+      "source_ref": "金昌市统计局2025年发布的《2024年金昌市国民经济和社会发展统计公报》表15「城乡居民人均收支情况」城镇列（法定主动公开 https://tjj.jcs.gov.cn/zfxxgk/fdzdgknr/zcjd/art/2025/art_74a920358d8344d7997d87b04920ed48.html；省统计局转载 https://tjj.gansu.gov.cn/tjj/c109457/202504/174116923.shtml；金昌日报同源PDF表15；证据存 atlas/evidence/900000/甘肃攻坚/）。正文「城镇居民人均可支配收入53037元、人均生活消费支出35493元」，口径明确，农村列不入库。校验：①八项和10114+3363+5353+2266+4931+4893+2763+1812=35495 vs total35493（差+2，公报自注四舍五入致分项与总计不等，原值照录）；②收入四项41556+4209+2461+4811=53037=可支配53037（差0）；③原表只有增长列无构成比列；④与公报正文城镇消费35493/收入53037完全一致。period 2024-12。",
+      "total": 35493,
+      "items": {
+        "food": 10114,
+        "clothing": 3363,
+        "housing": 5353,
+        "household": 2266,
+        "transport": 4931,
+        "edu_culture": 4893,
+        "health": 2763,
+        "other": 1812
+      },
+      "income": 53037
+    },
+    "本溪": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《本溪统计年鉴2024》第十二章「人民生活与物价」表「城乡住户调查主要指标」书页328「城镇常住居民」列（本溪市人民政府法定主动公开 https://benxi.gov.cn/publicity/szfxx/tjxx/tjnj__ywgz/xxfb/tjnj/138414 ，PDF /Upload/tjj/InfoPublicity/PublicInformation/File/2026/03/31/2024年统计年鉴.pdf；300dpi书页图与证据存 atlas/evidence/900000/辽川攻坚/）。表名虽为「城乡住户调查」，但按常住地分列城镇/农村常住居民，属新口径，非哈尔滨式老口径城市住户。校验：①八项和10332+2398+4377+1399+3650+3065+2811+1400=29432=消费支出29432（差0）；②收入四项23486+4289+1719+13523=43017=可支配43017（差0）；③无构成比列，城乡两列八项各自求和均差0；④《2024年本溪市统计公报》收入完全一致，公报无八类金额不构成冲突。period 2024-12。",
+      "total": 29432,
+      "items": {
+        "food": 10332,
+        "clothing": 2398,
+        "housing": 4377,
+        "household": 1399,
+        "transport": 3650,
+        "edu_culture": 3065,
+        "health": 2811,
+        "other": 1400
+      },
+      "income": 43017
+    },
+    "丹东": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《丹东统计年鉴2025》第十篇「物价与人民生活」表10-2「城镇常住居民收入支出情况」2024年列（丹东市人民政府统计局法定主动公开 https://www.dandong.gov.cn/ddszf/zfxxgkpt/tjjxxgk/fdzdgknr/tjxx/index.html ，PDF https://files.dandong.gov.cn/files/ueditor/DDSZF/jsp/upload/file/20260210/1770702173796093140.pdf；文本摘录与PDF存 atlas/evidence/900000/辽川攻坚/）。表名明确「城镇常住居民」，属城乡一体化住户调查新口径。校验：①八项和7798+1537+4407+1132+2975+2724+2898+1015=24486=城镇常住居民人均生活消费支出24486（差0）；②收入四项20629+3424+1296+13502=38851=可支配38851（差0）；③无构成比列，同书农村表八项和亦差0；④《2024年丹东市统计公报》城镇常住居民可支配收入38851元(+5.2%)与年鉴完全一致。period 2024-12。",
+      "total": 24486,
+      "items": {
+        "food": 7798,
+        "clothing": 1537,
+        "housing": 4407,
+        "household": 1132,
+        "transport": 2975,
+        "edu_culture": 2724,
+        "health": 2898,
+        "other": 1015
+      },
+      "income": 38851
+    },
+    "白银": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《2025白银统计年鉴》十四、人民生活表14-7「城镇居民生活消费支出情况」2024年「白银市」列 + 表14-6「城镇居民人均可支配收入情况」2024年「白银市」列（白银市统计局编、国家统计局白银调查队参编，白银市政府法定主动公开 https://www.baiyin.gov.cn/stjj/fdzdgknr/tjxx/tjnj/art/2026/art_981d55e29d0e412598290cc493057534.html ；PDF与渲染图存 atlas/evidence/900000/甘肃攻坚/）。98MB扫描型PDF已pdftoppm 200dpi渲染多模态读图转录，非机器OCR。口径明确「城镇居民」、取全市列（非白银区等区县列）。校验：①八项和7514.14+2610.89+5189.03+1976.52+2651.11+2905.20+1948.73+404.22=25199.84=消费支出25199.84（差0）；②收入四项28884.48+4069.79+1887.74+6744.00=41586.01=可支配41586.01（差0）；③无构成比列，但食品/衣着/居住/交通/教育/医疗/其他七组子项分别精确加总到八大类；④2024公报城镇消费25200/收入41586，与年鉴25199.84/41586.01差≤0.16，口径锁死。period 2024-12。",
+      "total": 25199.84,
+      "items": {
+        "food": 7514.14,
+        "clothing": 2610.89,
+        "housing": 5189.03,
+        "household": 1976.52,
+        "transport": 2651.11,
+        "edu_culture": 2905.2,
+        "health": 1948.73,
+        "other": 404.22
+      },
+      "income": 41586.01
+    },
+    "武威": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_bulletin",
+      "source_ref": "《2024年武威市国民经济和社会发展统计公报》表9「2024年武威市城乡居民家庭人均收支情况」城镇居民列（武威市统计局、国家统计局武威调查队2025-03-24发布，武威市人民政府 https://gswuwei.gov.cn/art/2025/3/26/art_41_1446087.html ；省统计局转载 https://tjj.gansu.gov.cn/tjj/c109457/202504/174131414.shtml；证据存 atlas/evidence/900000/甘肃攻坚/）。表9列头「城镇居民｜农村居民」，取城镇列，农村列排除。校验：①八项和9506+3174+6055+1616+3722+4758+2629+416=31876 vs 表9生活消费支出31875（差+1，公报备注明确四舍五入致分项与总计不等，原值照录）；②收入四项30673+2455+1692+4592=39412=可支配39412（差0）；③只有增长列无构成比列；④公报正文城镇消费31874/收入39412与表9 31875/39412差≤1，口径一致。period 2024-12。",
+      "total": 31875,
+      "items": {
+        "food": 9506,
+        "clothing": 3174,
+        "housing": 6055,
+        "household": 1616,
+        "transport": 3722,
+        "edu_culture": 4758,
+        "health": 2629,
+        "other": 416
+      },
+      "income": 39412
+    },
+    "张掖": {
+      "caliber": "urban",
+      "period": "2021-12",
+      "source": "stats_bulletin",
+      "source_ref": "《2021年张掖市国民经济和社会发展统计公报》表8「2021年张掖市城乡居民家庭人均收支情况」城镇居民列（张掖市统计局、国家统计局张掖调查队2022-03-31发布，张掖市人民政府 https://www.zhangye.gov.cn/sjfb/tjgb/202303/t20230318_1008106_ghb.html ，表8原图 W020230318682324211775.jpg；原图存 atlas/evidence/900000/甘肃攻坚/张掖_公报图/）。2022~2025年公报均无八项表，按最新可得完整年取2021-12。校验：①八项和7004+2233+4129+1383+3763+3109+2101+573=24295 vs 表8生活消费支出24296（差-1，公报注1声明四舍五入，原值照录）；②收入四项22208+4286+1047+3550=31091=可支配31091（差0）；③恩格尔7004/24296=28.83%与公报正文城镇28.8%吻合；④公报正文城镇消费24296与表8一致。period 2021-12。",
+      "total": 24296,
+      "items": {
+        "food": 7004,
+        "clothing": 2233,
+        "housing": 4129,
+        "household": 1383,
+        "transport": 3763,
+        "edu_culture": 3109,
+        "health": 2101,
+        "other": 573
+      },
+      "income": 31091
+    },
+    "庆阳": {
+      "caliber": "urban",
+      "period": "2025-12",
+      "source": "stats_bulletin",
+      "source_ref": "《2025年庆阳市国民经济和社会发展统计公报》表8「2025年全市城乡居民生活水平」城镇列（庆阳市统计局、国家统计局庆阳调查队2026-05-25发布；省统计局转载 https://tjj.gansu.gov.cn/tjj/c109457/202606/174342087.shtml ，表8原图 images/a1866b6a55804091b4aa2c5ea62ddd5b.png；原图存 atlas/evidence/900000/甘肃攻坚/庆阳_公报图/）。口径「城镇」。校验：①八项和7789+2844+5991+1854+3538+2692+2244+737=27689 vs 消费支出27688（差+1，公报注1声明四舍五入，原值照录）；②收入四项32150+5270+2765+3488=43673=可支配43673（差0）；③恩格尔7789/27688=28.13%与公报正文28.1%吻合；④公报正文城镇消费27688与表8一致。period 2025-12。",
+      "total": 27688,
+      "items": {
+        "food": 7789,
+        "clothing": 2844,
+        "housing": 5991,
+        "household": 1854,
+        "transport": 3538,
+        "edu_culture": 2692,
+        "health": 2244,
+        "other": 737
+      },
+      "income": 43673
+    },
+    "临夏回族": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_bulletin",
+      "source_ref": "《临夏回族自治州2024年国民经济和社会发展统计公报》表5「2024年全州城乡居民家庭人均收支情况」城镇列（临夏州统计局、国家统计局临夏调查队2025-03-25发布，临夏州政府 https://www.linxia.gov.cn/lxz/zwgk/fdzdgknr/tjsj/tjgb/art/2025/art_b0a8693b25f742b789b5328616860578.html ；证据存 atlas/evidence/900000/甘肃攻坚/）。口径「城镇」，农村列排除。校验：①八项和6104+2122+4577+1845+2308+2496+2052+539=22043=人均生活消费支出22043（差0）；②收入四项18197+3818+1335+5418=28768=可支配28768（差0）；③恩格尔6104/22043=27.69%与公报正文27.7%吻合；④公报正文城镇消费22043与表5一致。period 2024-12。",
+      "total": 22043,
+      "items": {
+        "food": 6104,
+        "clothing": 2122,
+        "housing": 4577,
+        "household": 1845,
+        "transport": 2308,
+        "edu_culture": 2496,
+        "health": 2052,
+        "other": 539
+      },
+      "income": 28768
+    },
+    "甘南藏族": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《2024甘南统计年鉴》「六、城乡居民生活」表《全州城镇居民家庭人均收支情况》「2024年全州」列（甘南州统计局、国家统计局甘南调查队法定主动公开 http://www.gnzrmzf.gov.cn/info/2454/80345.htm ，PDF __local/F/42/88/2DFA39AB55A2F331AAFD4D0C542_12BEEBF0_662E545.pdf；102MB纯扫描，200dpi渲染读图，原图与证据存 atlas/evidence/900000/甘肃攻坚/甘南_年鉴页/）。表名明确「全州城镇居民」，取全州列非合作市列，农村表排除。校验：①八项和9696+3165+5384+2103+3355+1963+1610+682=27958 vs 消费支出27959（差-1舍入，主会话已亲自看图复核）；②收入四项27023+4640+990+1664=34317=可支配34317（差0）；③恩格尔9696/27959=34.68%与公报34.7%吻合；④省统计局2024甘南公报收入四项+消费总额+恩格尔逐项完全一致。period 2024-12。",
+      "total": 27959,
+      "items": {
+        "food": 9696,
+        "clothing": 3165,
+        "housing": 5384,
+        "household": 2103,
+        "transport": 3355,
+        "edu_culture": 1963,
+        "health": 1610,
+        "other": 682
+      },
+      "income": 34317
+    },
+    "益阳": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《益阳统计年鉴—2025》表1-13「城市社会经济基本情况（2024年）」续表5（书页22/PDF第38页，有文本层）。官方栏目 http://tjj.yiyang.gov.cn/4948/38748/index.htm ，PDF http://tjj.yiyang.gov.cn/uploadfiles/202608/2026082618014478565.pdf 。城镇居民口径：八项缩进在「城镇居民人均消费支出27964」之下、止于「农村居民人均消费支出21838」之前，明确为城镇；国调稿「城镇居民人均消费支出全年27964」对撞吻合。八项和=27964差0。证据 atlas/evidence/430900/。",
+      "total": 27964,
+      "items": {
+        "food": 9545,
+        "clothing": 1811,
+        "housing": 5080,
+        "household": 1456,
+        "transport": 3949,
+        "edu_culture": 3578,
+        "health": 2087,
+        "other": 458
+      }
+    },
+    "郴州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《2025年郴州市统计年鉴》第7章 表7-3「城乡居民收支水平（2024年）」城镇居民列（书页119/PDF第129页；PDF无文本层，400dpi渲染+macOS Vision双轨读图）。官方PDF https://tjj.czs.gov.cn/uploadfiles/202605/2026051209151959247.pdf 。城镇常住居民口径：表头三列取「城镇居民」列；总额29944与市公报「城镇居民人均消费支出29944」吻合；八项和=29944差0。收入四项45932 vs 表列可支配45933差1，属官方舍入（同表全体/农村列差0）。证据 atlas/evidence/431000/。",
+      "total": 29944,
+      "income": 45933,
+      "items": {
+        "food": 9116,
+        "clothing": 1819,
+        "housing": 4863,
+        "household": 1625,
+        "transport": 3639,
+        "edu_culture": 6150,
+        "health": 2151,
+        "other": 581
+      }
+    },
+    "湘西土家族苗族": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《湘西统计年鉴—2024》第6章 表6-1「居民人均收支情况」2024年列「城镇居民人均消费支出」行（书页107/PDF第119页；PDF无文本层，300dpi渲染+macOS Vision双轨读图）。官方PDF https://tjj.xxz.gov.cn/tjsj_187/tjnj/202609/P020261028644170069918.pdf 。城镇常住居民口径：行标签「城镇居民人均消费支出」与全体/农村行并列互斥；总额21550与省局转载州公报「城镇居民人均生活消费支出21550」吻合；八项和=21550差0；收入四项34270=可支配34270差0。证据 atlas/evidence/433100/。",
+      "total": 21550,
+      "income": 34270,
+      "items": {
+        "food": 6943,
+        "clothing": 1595,
+        "housing": 3888,
+        "household": 1218,
+        "transport": 2478,
+        "edu_culture": 2876,
+        "health": 2124,
+        "other": 428
+      }
+    },
+    "六盘水": {
+      "caliber": "urban",
+      "period": "2022-12",
+      "source": "stats_yearbook",
+      "source_ref": "《六盘水统计年鉴2023》第十四章人民生活 表14-1「六盘水市住户调查居民消费支出」（书页267/PDF第279页）、表14-6「六盘水市住户调查居民可支配收入」（书页272/PDF第284页）。六盘水市统计局、国家统计局六盘水调查队编，法定主动公开；发布页 http://tjj.gzlps.gov.cn/bmxxgk/zfxxgk/fdzdgknr/zdly/tjnj_5712553/202401/t20240112_83531444.html ，官方PDF http://tjj.gzlps.gov.cn/bmxxgk/zfxxgk/fdzdgknr/zdly/tjnj_5712553/202401/P020250206393680508889.pdf 。城镇常住居民口径（表头明列「城镇/农村」分组，取城镇2022年列；表下注明「数据来源于国家统计局六盘水调查队」），非全体；新口径「食品烟酒」。八项和23514比总额23513多1元、收入四项39567比可支配39566多1元，均属官方表内舍入，300dpi原图已逐位复核（证据 atlas/evidence/520200/）。独立互证：同书表1-7「全市基本情况（续四）」列同值；《六盘水统计年鉴2025》表1-3历史序列2022城镇消费23513/可支配39566；2022市公报城镇可支配39566。2023/2024年鉴体例改为只发总量，2022为最新可得完整八类年度。",
+      "total": 23513,
+      "income": 39566,
+      "items": {
+        "food": 7364,
+        "clothing": 1955,
+        "housing": 3723,
+        "household": 1374,
+        "transport": 3767,
+        "edu_culture": 2873,
+        "health": 1861,
+        "other": 597
+      },
+      "income_parts": {
+        "wage": 25240,
+        "business": 5909,
+        "property": 2136,
+        "transfer": 6282
+      }
+    },
+    "清远": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《清远年鉴·2025》文献专载·附录「社会经济统计资料」小节「八、人民生活、社会保障」（书页366-367，PDF第4-5页）：「城镇常住居民人均消费支出26086」及其下八项（1）食品烟酒9302（2）衣着1056（3）居住4638（4）生活用品及服务1424（5）交通通信4246（6）教育文化娱乐2759（7）医疗保健2149（8）其他用品和服务511。中共清远市委、清远市人民政府主办，清远市史志办公室承编，广东省人民政府地方志办公室·广东省情网在线全文（法定主动公开政府页）：https://dfz.gd.gov.cn/dfz/f/book/viewer?bookId=0f42a7befa624cc9934b1654cd985183&file=/dfz/book/0f42a7befa624cc9934b1654cd985183/0.pdf&bookName=%E6%B8%85%E8%BF%9C%E5%B9%B4%E9%89%B42025 ，章节PDF https://dfz.gd.gov.cn/dfz/book/0f42a7befa624cc9934b1654cd985183/1842.pdf 。城镇常住居民（全市）口径，非全体；新口径「食品烟酒」。八项和26085比总支出26086差-1属四舍五入尾差（2023年同表差0），300dpi原图逐位复核；恩格尔9302/26086=35.659%与2024公报35.7%吻合；收入四项26412.7+6306.0+2349.3+5157.8=40225.8与省年鉴10-13及年鉴可支配40226对撞；公报城镇消费26086、省年鉴10-14为26085.7亦吻合。证据 atlas/evidence/441800/。",
+      "total": 26086,
+      "income": 40226,
+      "items": {
+        "food": 9302,
+        "clothing": 1056,
+        "housing": 4638,
+        "household": 1424,
+        "transport": 4246,
+        "edu_culture": 2759,
+        "health": 2149,
+        "other": 511
+      }
+    },
+    "池州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《池州统计年鉴2025》第九篇城乡人民生活 表9-3「主要年份城镇居民家庭基本情况」2024年列（书页179/PDF第179页）。官方年鉴专栏 https://cztjj.chizhou.gov.cn/CustomTopic/tjnj/ ，发布页 https://cztjj.chizhou.gov.cn/News/show/740256.html （池州市人民政府问答 https://chizhou.gov.cn/InFeedback/show/62277.html 2026-03-02 确认\"2025年池州统计年鉴（2024年数据）已对外发布\"）。城镇常住居民口径（表名明确\"城镇居民家庭\"），新口径\"食品烟酒\"。消费支出22400，八项7566/1485/5389/1203/2387/2561/1399/409，和22399差-1（官方表内舍入，250dpi原图逐位复核）；可支配45525，四项27455/3779/2894/11397和=45525差0；恩格尔33.78%与公报城镇口径吻合。同书综合篇历史序列22400与表9-3逐位一致（内部双源对撞）。证据 atlas/evidence/341700/。",
+      "total": 22400,
+      "income": 45525,
+      "items": {
+        "food": 7566,
+        "clothing": 1485,
+        "housing": 5389,
+        "household": 1203,
+        "transport": 2387,
+        "edu_culture": 2561,
+        "health": 1399,
+        "other": 409
+      },
+      "income_parts": {
+        "wage": 27455,
+        "business": 3779,
+        "property": 2894,
+        "transfer": 11397
+      }
+    },
+    "六安": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《六安统计年鉴2025》表6-5「城镇居民家庭基本情况」续表（书页125/PDF第138页）2024年列，一位小数官方原值，不按公报整数覆盖。六安市统计局官方发布页 https://tjj.luan.gov.cn/sjla/tjgg/5421649.html ，PDF https://tjj.luan.gov.cn/group4/M00/16/27/wKgSHGiAp9KARSRUAAnJ_sjiLC8759.pdf 。城镇常住居民口径（表名明确\"城镇居民\"），新口径\"食品烟酒\"。消费支出22520.9，八项7351.5/1459.7/4074.3/1263.2/3040.1/2433.0/2329.0/570.0，和22520.8差-0.1（舍入）；可支配42847.1，四项24158.3/5554.5/2593.6/10540.7和=42847.1差0；构成比列食品32.64%等八项逐项反算全吻合；增速3.80%与公报3.8%对撞。250dpi原图逐位复核。证据 atlas/evidence/341500/。",
+      "total": 22520.9,
+      "income": 42847.1,
+      "items": {
+        "food": 7351.5,
+        "clothing": 1459.7,
+        "housing": 4074.3,
+        "household": 1263.2,
+        "transport": 3040.1,
+        "edu_culture": 2433.0,
+        "health": 2329.0,
+        "other": 570.0
+      },
+      "income_parts": {
+        "wage": 24158.3,
+        "business": 5554.5,
+        "property": 2593.6,
+        "transfer": 10540.7
+      }
+    },
+    "淮北": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《2025淮北统计年鉴》第九章人民生活 表9-5「居民收支情况（2024年）」城镇居民列（书页115/PDF第125页）。淮北市统计局官方年鉴 https://tj.huaibei.gov.cn/group3/M00/05/51/CqETMmhl8zOANtyHAAi40xe0E8k876.pdf 。城镇常住居民口径：表9-5并排三列取「城镇居民」列，与全体/农村列互斥；新口径\"食品烟酒\"。消费支出22368，八项8007/1880/3860/1497/2630/2158/1756/580，和=22368差0；可支配45537，四项25524/8836/2036/9141和=45537差0；恩格尔35.80%。250dpi原图逐位复核。证据 atlas/evidence/340600/。",
+      "total": 22368,
+      "income": 45537,
+      "items": {
+        "food": 8007,
+        "clothing": 1880,
+        "housing": 3860,
+        "household": 1497,
+        "transport": 2630,
+        "edu_culture": 2158,
+        "health": 1756,
+        "other": 580
+      },
+      "income_parts": {
+        "wage": 25524,
+        "business": 8836,
+        "property": 2036,
+        "transfer": 9141
+      }
+    },
+    "宿州": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《宿州统计年鉴·2025》第九篇城乡居民生活 表9-5「居民消费支出（2024年）」+表9-4「居民可支配收入（2024年）」（PDF第139页/书页127）。宿州市统计局官方PDF https://tjj.ahsz.gov.cn/group1/M00/08/9F/Cp8OO2oCl9-ALgSIBmK6fQaTHiA468.pdf ，条目页 https://tjj.ahsz.gov.cn/sjsz/tjsj/196255331.html 。纯扫描PDF，300dpi渲染原图逐位复核。城镇常住居民口径：表9-5/9-4并排三列取「城镇居民」列，与全体/农村列互斥；新口径\"食品烟酒\"。消费支出21077，八项7453/1650/4622/1357/2266/2031/1014/683，和21076差-1（官方表内舍入，原图逐位确认非读图错误）；可支配42735，四项21768/9827/2318/8822和=42735差0；恩格尔35.36%与公报35.4%吻合。与2024市公报城镇42735/21077对撞差0。证据 atlas/evidence/341300/。",
+      "total": 21077,
+      "income": 42735,
+      "items": {
+        "food": 7453,
+        "clothing": 1650,
+        "housing": 4622,
+        "household": 1357,
+        "transport": 2266,
+        "edu_culture": 2031,
+        "health": 1014,
+        "other": 683
+      },
+      "income_parts": {
+        "wage": 21768,
+        "business": 9827,
+        "property": 2318,
+        "transfer": 8822
+      }
+    },
+    "黄山": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《黄山统计年鉴·2025》第八章「城乡人民生活和民生工程」表8-4「城镇居民家庭基本情况」（书页177 / PDF第203页），2024年列。载体：黄山市统计局官方附件 PDF https://tjj.huangshan.gov.cn/group1/M00/31/DC/wKiM92lIoKCAGo3rAE_jHD2mpaw212.pdf （条目页 https://tjj.huangshan.gov.cn/tjnj/9313536.html ，2025-12-22发布；原件经人工确认后从官方附件获取）。关键页截图见 evidence-samples/。口径：表题「城镇居民家庭基本情况」，2024年列，非全体居民、非农村。校验：①八项和 8682+1836+6690+1553+3140+3404+1903+487=27695，与表列「平均每人消费性支出」27695完全相等（差0）；②同表可支配收入47739，四项 27367+7401+3571+9399=47738，差-1为四舍五入；③同表构成比逐项反算：食品烟酒31.3%、衣着6.6%、居住24.2%、生活用品及服务5.6%、交通和通信11.3%、教育文化娱乐12.3%、医疗保健6.9%、其他用品和服务1.8%，与发布值全部吻合（锁定列序）；④《黄山市2024年国民经济和社会发展统计公报》（https://www.huangshan.gov.cn/zxzx/zwyw/8411932.html）载「城镇居民人均可支配收入47739元、人均消费支出27695元、城镇居民恩格尔系数31.3%」，与表8-4三项逐位对撞一致。本年鉴第八章只发城镇八类（8-4/8-7）与农村分项（8-12），无全体居民八类，故仅入 spend_urban.*。",
+      "total": 27695,
+      "items": {
+        "food": 8682,
+        "clothing": 1836,
+        "housing": 6690,
+        "household": 1553,
+        "transport": 3140,
+        "edu_culture": 3404,
+        "health": 1903,
+        "other": 487
+      },
+      "income": 47739
+    },
+    "萍乡": {
+      "caliber": "urban",
+      "period": "2024-12",
+      "source": "stats_yearbook",
+      "source_ref": "《萍乡统计年鉴·2025》第十七章「调查资料」表17-5「城市居民人均现金收支情况」（书页310 / PDF第322页）与表17-8「城市居民人均消费支出情况」（书页313 / PDF第325页），2024年列。载体：萍乡市人民政府官网统计年鉴栏目 2026-03-30 发布的官方整包「2025年萍乡统计年鉴.zip」，附件直链 https://www.pingxiang.gov.cn/pingxiang/c100447/2038550506653732864/0VJbTktM.zip （内容页 https://www.pingxiang.gov.cn/pingxiang/c100447/pc/content/2038550506653732864/content_2038550506653732864.html）。官方整包经人工确认后取得（7.9MB；GBK文件名 cp437→gbk 转码解出 334页 PDF）。关键页截图见 evidence-samples/。口径：表名「城市居民」，即城镇常住居民口径；本年鉴无全体居民八类表。校验：①表17-8八项和 10272+2901+3277+3335+2695+5581+2145+944=31150，与总计31149差+1（舍入）；②表17-5同列八项逐项与表17-8完全一致（10272/2901/3277/3335/2695/5581/2145/944）；③表17-5可支配收入48739=工资性28114+经营净7708+财产净5414+转移净7503（差0）；④表17-8构成比 32.98/9.31/10.52/10.71/8.65/17.92/6.89/3.03 逐项反算全吻；⑤《萍乡市2024年国民经济和社会发展统计公报》载「城镇居民人均可支配收入48739元、人均消费支出31149元、恩格尔系数33.0%」三项对撞一致（10272/31149=32.98%≈33.0%）；⑥300dpi原图两表多模态复核与文本层逐位一致。本年鉴第十七章只发布城市居民八类与农村分项（17-13），无全体居民八类，故仅入 spend_urban.*。",
+      "total": 31149,
+      "items": {
+        "food": 10272,
+        "clothing": 2901,
+        "housing": 3277,
+        "household": 3335,
+        "transport": 2695,
+        "edu_culture": 5581,
+        "health": 2145,
+        "other": 944
+      },
+      "income": 48739
+    }
+  }
+}

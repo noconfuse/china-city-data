@@ -1,0 +1,76 @@
+{
+  "city_code": "210200",
+  "city": "大连",
+  "province": "辽宁省",
+  "tier": "二线",
+  "status": "verified",
+  "period": "2024-12",
+  "scope": "城镇常住居民",
+  "total": 37237.0,
+  "items": {
+    "food": 10286.0,
+    "clothing": 2178.0,
+    "housing": 9118.0,
+    "household": 2098.0,
+    "transport": 4641.0,
+    "edu_culture": 4316.0,
+    "health": 3267.0,
+    "other": 1333.0
+  },
+  "evidence": [
+    {
+      "kind": "db_backfill",
+      "url": "",
+      "file": "",
+      "label": "城镇口径八类（市年鉴）",
+      "finding": "《大连统计年鉴2025》表13-7「城乡居民人均可支配收入及消费支出情况」，城镇住户列；八项和 37237 与消费支出 37237 完全相等；可支配收入 56212 同表。电子版 stats.dl.gov.cn/col/col3811/index.html → /attach/0/2604220940529347.pdf 第 422 页",
+      "checked_at": "2026-10-19T10:09:59+08:00"
+    }
+  ],
+  "attempts": [
+    {
+      "date": "2026-10-18",
+      "source": "市统计年鉴",
+      "url": "https://stats.dl.gov.cn/attach/0/2604220940526717.zip",
+      "result": "年鉴2025 PDF 13-7「城乡居民人均可支配收入及消费支出情况」仅城镇56212/农村27932 两列，八大类也是城乡分列（城镇37237、农村16289），无全体居民口径，不可加权合成"
+    }
+  ],
+  "blockers": [
+    "年鉴与公报均无全体居民八类；年鉴为城乡分列，禁止合成"
+  ],
+  "next_action": "全体居民口径仍未确认：本市年鉴/公报只发城镇·农村分列",
+  "created_at": "2026-10-18T16:12:17+08:00",
+  "updated_at": "2026-10-19T10:09:59+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "tried_empty",
+      "note": "2025公报只有全体居民总数33903，无八类",
+      "url": "https://www.dl.gov.cn/art/2026/4/20/art_11737_2508948.html"
+    },
+    "yearbook": {
+      "state": "tried_empty",
+      "note": "年鉴2025 表13-7 只有城镇住户/农村住户两列，无全体居民；13-6 只给住户基本情况",
+      "url": "https://stats.dl.gov.cn/attach/0/2604220940526717.zip"
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

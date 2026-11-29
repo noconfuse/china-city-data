@@ -1,0 +1,65 @@
+{
+  "city_code": "440100",
+  "city": "广州",
+  "province": "广东省",
+  "tier": "一线",
+  "status": "probing",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": null,
+  "items": {},
+  "evidence": [],
+  "attempts": [
+    {
+      "date": "2026-10-18",
+      "source": "市统计公报",
+      "url": "http://tjj.gz.gov.cn/stats_newtjyw/tjsj/tjgb/qstjgb/content/post_10800227.html",
+      "result": "2025 年公报正文与所有图表均为图片；逐张 OCR 12 张图，内容为人口/增速/固投/商品零售/客运/工业产品/CPI 等趋势图与小表，**没有「人均消费支出及构成」图**，正文也无八类文字"
+    },
+    {
+      "date": "2026-10-18",
+      "source": "市统计年鉴",
+      "url": "https://tjj.gz.gov.cn/datav/admin/home/www_nj/2025/directory/08.html",
+      "result": "《广州统计年鉴2025》第八篇人民生活表8-1「全市居民人均可支配收入和生活消费支出情况(2023-2024)」只有收入与消费支出总数（2024 消费支出 47710），无八类分项；8-3 城镇、8-7 农村同为总数表"
+    }
+  ],
+  "blockers": [
+    "公报无分项",
+    "年鉴 8-1 只给总数，无八类"
+  ],
+  "next_action": "查广州年鉴其他篇章（如居民消费结构专题）或国统局广州调查队收支发布",
+  "created_at": "2026-10-18T16:12:19+08:00",
+  "updated_at": "2026-10-18T20:36:37+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "yearbook": {
+      "state": "tried_empty",
+      "note": "年鉴2025 第八篇 8-1 全市居民表只有收入与消费支出总数 47710，无分项；8-3/8-7 城乡同",
+      "url": "https://tjj.gz.gov.cn/datav/admin/home/www_nj/2025/directory/08.html"
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

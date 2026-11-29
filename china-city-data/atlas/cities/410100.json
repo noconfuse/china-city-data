@@ -1,0 +1,76 @@
+{
+  "city_code": "410100",
+  "city": "郑州",
+  "province": "河南省",
+  "tier": "新一线",
+  "status": "probing",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": null,
+  "items": {},
+  "evidence": [],
+  "attempts": [
+    {
+      "date": "2026-10-18",
+      "source": "省统计年鉴",
+      "url": "https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2025/zk/html/1003.jpg",
+      "result": "《河南统计年鉴2025》表10-3「各市居民家庭人均收支情况(2024年)」只有三组列：居民/城镇/农村 的 可支配收入 + 消费支出 + #食品烟酒，**只拆食品烟酒一项**；分市的城镇八类在 10-10、农村在 10-21，无全体居民八类表"
+    },
+    {
+      "date": "2026-10-18",
+      "source": "市统计公报",
+      "url": "https://tjj.zhengzhou.gov.cn/tjgb/10017864.jhtml",
+      "result": "2025公报：全市居民人均生活消费支出32830元，城镇35131、农村25291；无八大类分项"
+    },
+    {
+      "date": "2026-10-18",
+      "source": "市统计年鉴光盘版",
+      "url": "https://tjj.zhengzhou.gov.cn/u/cms/tjj/statistical_2024/index.htm",
+      "result": "《郑州统计年鉴2024》left.htm目录：人民生活篇5-1~5-11城镇、5-12~5-22农村，无全体居民表；表体为JPG"
+    },
+    {
+      "date": "2026-10-18",
+      "source": "市统计月报",
+      "url": "https://tjj.zhengzhou.gov.cn/tjyb/9911170.jhtml",
+      "result": "「郑州经济动态2025年12月」页面正文为空、无附件（内容未渲染），取不到"
+    }
+  ],
+  "blockers": [
+    "省年鉴只拆食品烟酒"
+  ],
+  "next_action": "查《郑州统计年鉴》人民生活篇",
+  "created_at": "2026-10-18T16:12:19+08:00",
+  "updated_at": "2026-10-18T22:09:11+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "tried_empty",
+      "note": "2025公报只有总支出，无分项",
+      "url": ""
+    },
+    "yearbook": {
+      "state": "tried_empty",
+      "note": "年鉴人民生活篇只有城镇/农村；表体JPG",
+      "url": ""
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

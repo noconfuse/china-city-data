@@ -1,0 +1,82 @@
+{
+  "city_code": "350100",
+  "city": "福州",
+  "province": "福建省",
+  "tier": "二线",
+  "status": "verified",
+  "period": "2024-12",
+  "scope": "城镇常住居民",
+  "total": 41510.0,
+  "items": {
+    "food": 12483.0,
+    "clothing": 1977.0,
+    "housing": 13164.0,
+    "household": 2038.0,
+    "transport": 4776.0,
+    "edu_culture": 4207.0,
+    "health": 1813.0,
+    "other": 1051.0
+  },
+  "evidence": [
+    {
+      "kind": "db_backfill",
+      "url": "",
+      "file": "",
+      "label": "城镇口径八类（省年鉴分市表）",
+      "finding": "《福州统计年鉴2025》表12-4「城镇居民人均收支情况」2024年列 www.fuzhou.gov.cn/book/fztjnj/2025tjnj/zk/html/12-04.jpg；与《福建统计年鉴2025》表6-13「设区市城镇居民人均生活消费支出(2024年)」福州市行逐项完全一致（双源互证）；收入 60758 取自表6-12「设区市城镇居民人均可支配收入(2024年)」",
+      "checked_at": "2026-10-19T02:41:26+08:00"
+    }
+  ],
+  "attempts": [
+    {
+      "date": "2026-10-18",
+      "source": "市统计公报+市统计年鉴",
+      "url": "",
+      "result": "公报只有全体居民总数 38133；年鉴第12篇只做城镇(12-4)/农村(12-7)两套收支表，目录层面即无全体居民人均收支表"
+    },
+    {
+      "date": "2026-10-18",
+      "source": "市统计年鉴（城镇口径）",
+      "url": "https://www.fuzhou.gov.cn/book/fztjnj/2025tjnj/indexch.htm",
+      "result": "已收城镇口径：光盘版HTML 表12-4「城镇居民人均收支情况」2024年列 消费性支出41510，八项和=41509 差1元（12483/1977/13164/2038/4776/4207/1813/1051）；人民生活篇12-3~12-5城镇、12-6~12-8农村"
+    }
+  ],
+  "blockers": [
+    "公报仅总数；年鉴城乡分列"
+  ],
+  "next_action": "全体居民口径仍未确认：本市年鉴/公报只发城镇·农村分列，暂无全体居民八类",
+  "created_at": "2026-10-18T16:12:18+08:00",
+  "updated_at": "2026-10-19T02:41:26+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "tried_empty",
+      "note": "2025公报只给全体居民总数 38133 与城镇43278/农村26302，无分项",
+      "url": "https://www.fuzhou.gov.cn/zwgk/tjxx/ndbg/202604/t20260414_5308173.htm"
+    },
+    "yearbook": {
+      "state": "tried_empty",
+      "note": "《福州统计年鉴2025》在线版第12篇人民生活：12-4 城镇居民人均收支情况、12-7 农村居民人均收支情况，无「全体居民人均收支」表；12-1 人民生活基本情况为总量表",
+      "url": "https://www.fuzhou.gov.cn/book/fztjnj/2025tjnj/left.htm"
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

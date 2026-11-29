@@ -1,0 +1,70 @@
+{
+  "city_code": "430100",
+  "city": "长沙",
+  "province": "湖南省",
+  "tier": "新一线",
+  "status": "probing",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": null,
+  "items": {},
+  "evidence": [],
+  "attempts": [
+    {
+      "date": "2026-10-18",
+      "source": "市统计年鉴",
+      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjnj/202607/P020260902419097903347.pdf",
+      "result": "《长沙统计年鉴2025》为可提取文本 PDF（336 页），第 7 章人民生活只有 7-3 历年城镇、7-5 城镇分区县、7-7 历年农村、7-9 农村分区县——**没有全体居民表**。全文检索「全体居民」零命中"
+    },
+    {
+      "date": "2026-10-18",
+      "source": "市统计年鉴PDF",
+      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjnj/202607/P020260902419097903347.pdf",
+      "result": "《2025年长沙统计年鉴》全文「全体居民」0次；人民生活篇表7-3/7-8只有城镇与农村两套消费支出表"
+    },
+    {
+      "date": "2026-10-18",
+      "source": "市统计年鉴（城镇口径）",
+      "url": "http://tjj.changsha.gov.cn/tjxx/tjsj/tjnj/202607/P020260902419097903347.pdf",
+      "result": "已收城镇口径：表7-3 2024年 城镇常住居民人均消费支出47201，八项和=47201 完全吻合（食品烟酒12936/衣着2797/居住7945/生活用品3188/交通通信5772/教育文化娱乐10122/医疗保健3335/其他1106）"
+    }
+  ],
+  "blockers": [
+    "年鉴仅城乡分列，无全体居民"
+  ],
+  "next_action": "城镇口径已收（2024）；全体居民待《2026年鉴》或调查队年度稿",
+  "created_at": "2026-10-18T16:12:19+08:00",
+  "updated_at": "2026-10-18T22:43:23+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "yearbook": {
+      "state": "tried_empty",
+      "note": "年鉴表7-3城镇、7-8农村，无全体居民",
+      "url": ""
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国城市数据地图</title>
+<style>
+/* ============================================================
+   中国城市数据 · 深空霓虹
+   近黑底 + 玻璃面板 + 青紫渐变 + 数据即光
+   所有发光只服务编码：亮 = 数值大，暗 = 数值小
+   ============================================================ */
+:root{
+  color-scheme:dark;
+  --bg:#06070c;
+  --bg-2:#0a0c14;
+  --panel:rgba(255,255,255,.028);
+  --panel-2:rgba(255,255,255,.055);
+  --line:rgba(255,255,255,.075);
+  --line-2:rgba(255,255,255,.14);
+  --txt:#e8edf7;
+  --txt-2:#a9b5cc;
+  --txt-3:#7280a0;
+  --cy:#22d3ee;
+  --vi:#8b5cf6;
+  --pk:#e879f9;
+
+  --f-sans:"Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --f-mono:"SF Mono","JetBrains Mono","Roboto Mono",ui-monospace,Menlo,monospace;
+
+  --ease:cubic-bezier(.16,1,.3,1);
+  --rail:242px;
+  --panel:344px;
+  --head:56px;
+
+  /* ---- 主题令牌 ----
+     深色值是原样搬过来的；浅色皮肤（见样式表末尾 [data-theme="light"]）
+     只改这一段。凡是"放到浅色纸上会消失/显脏"的颜色都必须过令牌，
+     不许再写死在组件里 —— 这是加第二套皮肤不打补丁的前提。 */
+  --txt-strong:#f2f6ff;
+  --txt-val:#dbe6f5;
+  --txt-val-2:#e3ecf7;
+  --txt-scale:#c8d4e6;
+  --txt-sel:#eaf9ff;
+  --txt-u:#5a6480;
+  --ink-cy:#9ae7f5;
+  --ink-cy-2:#dff8ff;
+  --ink-pk:#fbcfe8;
+  --head-bg:rgba(6,7,12,.72);
+  --rail-bg:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,.006));
+  --stage-top:linear-gradient(180deg,rgba(10,12,20,.92),rgba(10,12,20,.55));
+  --overlay:rgba(10,12,20,.82);
+  --modal-bg:linear-gradient(180deg,rgba(18,21,32,.99),rgba(10,12,20,.99));
+  --modal-shadow:0 40px 120px -30px rgba(0,0,0,.95), 0 0 0 1px rgba(34,211,238,.08),
+                 0 0 90px -40px rgba(34,211,238,.5);
+  --scrim:rgba(3,4,8,.72);
+  --th-bg:#0d1018;
+  --map-bg:#080a11;
+  --fb-bg:rgba(8,10,17,.96);
+  --wash:rgba(255,255,255,.03);
+  --wash-2:rgba(255,255,255,.04);
+  --wash-3:rgba(255,255,255,.045);
+  --track:rgba(255,255,255,.07);
+  --track-2:rgba(255,255,255,.11);
+  --track-3:rgba(255,255,255,.2);
+  --med:rgba(255,255,255,.5);
+  --line-soft:rgba(255,255,255,.045);
+  --scroll:rgba(255,255,255,.16);
+  --scroll-h:rgba(255,255,255,.24);
+  --shadow-float:0 8px 26px -10px rgba(0,0,0,.9);
+  --map-filter:invert(1) hue-rotate(188deg) saturate(1.3) brightness(1.06) contrast(1.04);
+  --vignette:inset 0 0 140px 46px rgba(4,5,9,.9),
+            inset 0 0 60px 8px rgba(4,5,9,.5);
+  --brand-grad:linear-gradient(96deg,#f2f6ff 10%,#b9e9f7 55%,#c3b5f7 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg);color:var(--txt);
+  font-family:var(--f-sans);
+  font-size:14px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+  position:relative;
+}
+/* 环境光：三团极淡的色晕，让近黑底不死板 */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(1100px 620px at 14% -12%, rgba(34,211,238,.10), transparent 58%),
+    radial-gradient(900px 560px at 96% 4%, rgba(139,92,246,.12), transparent 60%),
+    radial-gradient(760px 480px at 62% 112%, rgba(232,121,249,.07), transparent 62%);
+}
+/* 科技网格：极低透明度，只在近处可辨 */
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:
+    linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(circle at 50% 40%, #000 0%, transparent 78%);
+  -webkit-mask-image:radial-gradient(circle at 50% 40%, #000 0%, transparent 78%);
+}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+::selection{background:rgba(34,211,238,.28);color:#fff}
+
+/* 细滚动条 */
+.scroll{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--scroll) transparent}
+.scroll::-webkit-scrollbar{width:6px}
+.scroll::-webkit-scrollbar-thumb{background:var(--scroll);border-radius:4px}
+.scroll::-webkit-scrollbar-thumb:hover{background:var(--scroll-h)}
+.scroll::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- 顶栏 ---------- */
+.head{
+  height:var(--head);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:18px;
+  padding:0 22px;position:relative;z-index:30;
+  background:var(--head-bg);
+  backdrop-filter:blur(22px) saturate(1.4);
+  -webkit-backdrop-filter:blur(22px) saturate(1.4);
+}
+/* 顶栏底沿的渐变光带 */
+.head::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(34,211,238,.55),rgba(139,92,246,.5),transparent);
+  opacity:.7;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.brand .mark{
+  width:22px;height:22px;border-radius:6px;flex:none;position:relative;
+  background:linear-gradient(135deg,var(--cy),var(--vi) 70%,var(--pk));
+  box-shadow:0 0 16px -2px rgba(34,211,238,.6), 0 0 30px -6px rgba(139,92,246,.7);
+}
+.brand .mark::after{
+  content:"";position:absolute;inset:6px;border-radius:2px;
+  background:var(--bg);opacity:.72;
+}
+.brand b{
+  font-size:16px;font-weight:650;letter-spacing:.04em;white-space:nowrap;
+  background:var(--brand-grad);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand span{
+  font-size:10.5px;letter-spacing:.18em;color:var(--txt-3);
+  font-family:var(--f-mono);text-transform:uppercase;white-space:nowrap;
+  padding-left:11px;border-left:1px solid var(--line-2);
+}
+.head-meta{margin-left:auto;display:flex;align-items:center;gap:20px}
+.head-meta .stat{
+  font-family:var(--f-mono);font-size:11.5px;color:var(--txt-2);
+  font-variant-numeric:tabular-nums;display:flex;align-items:center;
+}
+.head-meta .stat i{font-style:normal;color:var(--txt-3);margin-right:6px;font-family:var(--f-sans)}
+.head-meta .stat.live i::before{
+  content:"";display:inline-block;width:5px;height:5px;border-radius:50%;
+  background:#34d399;margin-right:5px;vertical-align:1px;
+  box-shadow:0 0 8px rgba(52,211,153,.9);
+  animation:breathe 2.4s var(--ease) infinite;
+}
+@keyframes breathe{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+.btn-ghost{
+  border:1px solid var(--line-2);padding:6px 14px;border-radius:7px;
+  font-size:12px;color:var(--txt-2);transition:.22s var(--ease);
+  background:rgba(255,255,255,.02);
+}
+.btn-ghost:hover{
+  border-color:rgba(34,211,238,.55);color:var(--cy);
+  background:rgba(34,211,238,.08);
+  box-shadow:0 0 20px -6px rgba(34,211,238,.5);
+}
+/* 语言切换：两段式开关，选中段用青色内发光，与整体霓虹语言一致 */
+.lang-sw{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--line-2);border-radius:7px;overflow:hidden;
+  background:rgba(255,255,255,.02);
+}
+.lang-sw button{
+  padding:5px 9px;font-size:11px;line-height:1.2;color:var(--txt-3);
+  letter-spacing:.02em;transition:.2s var(--ease);
+}
+.lang-sw button:hover{color:var(--txt)}
+.lang-sw button.on{
+  color:var(--cy);background:rgba(34,211,238,.13);
+  box-shadow:inset 0 0 14px -6px rgba(34,211,238,.9);
+}
+/* 皮肤开关：图标制，不写文字。
+   两个 SVG 叠在同一格里交叉过渡 —— 深色显月相、浅色显太阳，
+   图标回答"我现在是哪套皮肤"，title / aria-label 回答"点了会去哪"。 */
+.btn-theme{
+  width:28px;height:28px;padding:0;flex:0 0 auto;position:relative;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.btn-theme .ic{
+  position:absolute;width:17px;height:17px;
+  transition:opacity .28s var(--ease), transform .46s var(--ease);
+}
+.btn-theme .ic-moon{opacity:1;transform:none}
+.btn-theme .ic-sun{opacity:0;transform:rotate(-38deg) scale(.62)}
+[data-theme="light"] .btn-theme .ic-moon{opacity:0;transform:rotate(38deg) scale(.62)}
+[data-theme="light"] .btn-theme .ic-sun{opacity:1;transform:none}
+/* 汇率脚注：数据说明表底部，解释中英文币种差异 */
+.docs-fx{
+  margin:16px 0 4px;padding:11px 13px;border-radius:8px;
+  border:1px solid var(--line-2);background:rgba(34,211,238,.045);
+  font-size:11.5px;line-height:1.75;color:var(--txt-2);
+}
+.docs-fx b{color:var(--cy);font-weight:600}
+
+/* ---------- 主布局 ---------- */
+main{
+  display:grid;
+  grid-template-columns:var(--rail) 1fr var(--panel);
+  height:calc(100vh - var(--head));
+  position:relative;z-index:1;
+}
+
+/* ---------- 左：指标栏 ---------- */
+.rail{
+  border-right:1px solid var(--line);
+  display:flex;flex-direction:column;
+  background:var(--rail-bg);
+  min-height:0;
+  backdrop-filter:blur(6px);
+}
+.rail-head{
+  padding:15px 18px 11px;
+  font-size:10.5px;letter-spacing:.2em;color:var(--txt-3);
+  font-family:var(--f-mono);text-transform:uppercase;
+}
+.rail-body{flex:1;padding:4px 0 28px}
+.cat{margin-bottom:1px}
+.cat-btn{
+  width:100%;display:flex;align-items:center;gap:9px;
+  padding:10px 18px;text-align:left;font-size:13.5px;color:var(--txt-2);
+  transition:.2s var(--ease);position:relative;
+}
+.cat-btn:hover{color:var(--txt);background:var(--wash-2)}
+.cat-btn .n{
+  margin-left:6px;font-family:var(--f-mono);font-size:10px;color:var(--txt-3);
+  font-weight:400;
+}
+/* 空维度：显示但不可点，用虚线标签区分「没有数据」与「数据为 0」 */
+.cat-btn-off{cursor:default;color:var(--txt-3)}
+.cat-btn-off:hover{color:var(--txt-3);background:none}
+.cat-btn-off .n{
+  border:1px dashed currentColor;border-radius:3px;padding:0 4px;
+  margin-left:auto;font-size:9px;letter-spacing:.04em;
+}
+.cat-btn .chev{
+  margin-left:auto;font-size:9px;color:var(--txt-3);
+  transition:transform .26s var(--ease);
+}
+.cat.open .cat-btn{color:var(--txt);font-weight:600}
+.cat.open .cat-btn .chev{transform:rotate(90deg);color:var(--cy)}
+.cat-items{display:none;padding:3px 0 9px}
+.cat.open .cat-items{display:block;animation:fadeUp .28s var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.m-btn{
+  width:100%;display:flex;align-items:center;gap:8px;
+  padding:7px 18px 7px 30px;text-align:left;font-size:13px;
+  color:var(--txt-2);line-height:1.42;transition:.16s var(--ease);
+  border-left:2px solid transparent;position:relative;
+}
+.m-btn:hover{color:var(--txt);background:var(--wash-2)}
+.m-btn.on{
+  color:var(--ink-cy-2);font-weight:600;border-left-color:var(--cy);
+  background:linear-gradient(90deg,rgba(34,211,238,.14),rgba(34,211,238,.02));
+  text-shadow:0 0 16px rgba(34,211,238,.45);
+}
+.m-btn .dot{
+  width:5px;height:5px;border-radius:50%;background:var(--track-3);
+  flex:none;transition:.24s;
+}
+.m-btn.on .dot{
+  background:var(--cy);box-shadow:0 0 0 3px rgba(34,211,238,.16), 0 0 10px rgba(34,211,238,.9);
+}
+
+/* ---------- 中：舞台 ---------- */
+.stage{position:relative;display:flex;flex-direction:column;min-width:0;background:transparent}
+.stage-info{
+  padding:15px 24px 12px;position:relative;z-index:12;
+  background:var(--stage-top);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+/* 信息条左侧竖起的霓虹条 */
+.stage-info::before{
+  content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;
+  background:linear-gradient(180deg,var(--cy),var(--vi));
+  box-shadow:0 0 14px rgba(34,211,238,.7);
+  border-radius:2px;
+}
+.stage-info h1{
+  font-size:21px;font-weight:650;letter-spacing:.012em;line-height:1.28;
+  color:var(--txt-strong);
+}
+.stage-info .sub{
+  margin-top:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  font-size:11.5px;color:var(--txt-3);
+}
+.stage-info .sub .chip{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--f-mono);font-variant-numeric:tabular-nums;
+  padding:2px 9px;border-radius:999px;
+  border:1px solid rgba(34,211,238,.28);
+  background:rgba(34,211,238,.08);color:var(--ink-cy);
+  font-size:10.5px;
+}
+.stage-info .sub .chip::before{
+  content:"";width:4px;height:4px;border-radius:50%;
+  background:var(--cy);box-shadow:0 0 7px var(--cy);
+}
+.stage-info .sub .gap{color:rgba(255,255,255,.14)}
+.stage-info .caution{
+  margin-top:9px;font-size:11px;color:var(--ink-pk);
+  background:linear-gradient(90deg,rgba(232,121,249,.11),rgba(232,121,249,.02));
+  border-left:2px solid var(--pk);border-radius:0 5px 5px 0;
+  padding:5px 11px;display:none;
+}
+.stage-info .caution.show{display:block}
+
+.map-wrap{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--map-bg)}
+/* 关键：#map 自建层叠上下文。SDK 内部有一个 z-index:1000 的透明交互层，
+   不隔离的话它会盖住所有浮层，按钮点不到。 */
+#map{width:100%;height:100%;position:relative;z-index:1}
+/* 底图暗化：只反转瓦片 canvas，标记层是独立 DOM 层，不受影响 */
+#map > canvas:first-of-type{
+  filter:var(--map-filter);
+}
+/* 隐藏 SDK 自带控件（类名不统一，实测有 rotate-circle / zoom / scale 等） */
+#map [class*="zoom"],
+#map [class*="control"],
+#map [class*="ctrl"],
+#map [class*="compass"],
+#map [class*="scale"],
+#map [class*="rotate"]{display:none!important}
+
+/* 版权标识 + 审图号：务必保留且必须清晰可读（合规红线）。
+   它是按浅色底图设计的深灰字（实测 color:#333），套到反色后的暗底上等于隐形，
+   故强制改浅色；位置由 SDK 定位在左下，图例已让到右下避让。 */
+#map .logo-text,
+#map [class*="logo"]{
+  color:#95a2ba!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.8);
+}
+#map .logo-text{font-size:10.5px!important;letter-spacing:.02em}
+/* logo_def.png 本身就是「深底 + 白字」的徽标（实测像素：底 #000/#202020、字 #e0e0e0），
+   不要反相——反相会变成深字浅底，反而糊。它和暗底之间只差一点分离度，
+   加一圈微亮描边即可。 */
+#map img[src*="logo"]{
+  border-radius:3px;
+  box-shadow:0 0 0 1px rgba(150,165,190,.35), 0 0 8px rgba(0,0,0,.8);
+}
+
+/* 四周暗角，把注意力压向中心 */
+.map-wrap::after{
+  content:"";position:absolute;inset:0;z-index:5;pointer-events:none;
+  box-shadow:var(--vignette);
+}
+/* 四角装饰角标 */
+.map-wrap .corner{position:absolute;width:22px;height:22px;z-index:16;pointer-events:none;
+  border-color:rgba(34,211,238,.42);opacity:.75}
+.map-wrap .corner.tl{top:0;left:0;border-top:1px solid;border-left:1px solid}
+.map-wrap .corner.tr{top:0;right:0;border-top:1px solid;border-right:1px solid}
+.map-wrap .corner.bl{bottom:0;left:0;border-bottom:1px solid;border-left:1px solid}
+.map-wrap .corner.br{bottom:0;right:0;border-bottom:1px solid;border-right:1px solid}
+
+/* 这里原本有一个「气泡 / 热力」切换浮层，2026-10-17 移除。
+   理由：热力表达的是"密度"，而本项目的每个值都是离散行政区的标量，
+   要让离散点看起来连续就得做核加权插值 —— 两个城市之间的颜色不是任何
+   地方的数据，是算法造出来的。同时光斑半径与透明度都在编码数值，互相打架，
+   19 城指标下只剩孤立雾团、337 城指标下省界被雾吃掉，两头都读不出来。
+   详见 china-city-data/README.md「关于为什么没有热力视图」。 */
+
+/* 图例放右下：左下角被腾讯 GL 的比例尺和「©2026 Tencent - GS(2026)1190号
+   审图号」占着（实测该控件簇高 59px），图例压在审图号上属于合规问题。
+   审图号必须完整可见，所以让位。 */
+.legend{
+  position:absolute;right:16px;bottom:16px;z-index:14;
+  background:var(--overlay);
+  border:1px solid var(--line-2);border-radius:10px;
+  padding:11px 13px 10px;backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  min-width:198px;
+  box-shadow:var(--shadow-float);
+}
+.legend .lg-t{
+  font-size:10.5px;letter-spacing:.14em;color:var(--txt-3);margin-bottom:7px;
+  font-family:var(--f-mono);text-transform:uppercase;
+}
+.legend .bar{height:6px;border-radius:3px;position:relative;box-shadow:0 0 16px -3px rgba(34,211,238,.5)}
+.legend .scale{
+  display:flex;justify-content:space-between;margin-top:7px;
+  font-family:var(--f-mono);font-size:11.5px;color:var(--txt-scale);
+  font-variant-numeric:tabular-nums;
+}
+.legend .unit{font-family:var(--f-sans);color:var(--txt-3);font-size:10px}
+
+.map-fallback{
+  position:absolute;inset:0;display:none;place-content:center;text-align:center;
+  padding:40px;z-index:20;background:var(--fb-bg);
+}
+.map-fallback.show{display:grid}
+.map-fallback .ico{
+  width:44px;height:44px;margin:0 auto 16px;border-radius:12px;
+  border:1px solid rgba(34,211,238,.3);
+  background:rgba(34,211,238,.07);
+  display:grid;place-items:center;color:var(--cy);font-size:19px;
+  box-shadow:0 0 30px -8px rgba(34,211,238,.6);
+}
+.map-fallback h3{font-size:16px;font-weight:600;margin-bottom:9px;color:var(--txt)}
+.map-fallback p{font-size:12.5px;color:var(--txt-3);max-width:380px;line-height:1.75;margin:0 auto}
+.map-fallback code{
+  font-family:var(--f-mono);font-size:11.5px;color:var(--ink-cy);
+  background:rgba(34,211,238,.1);padding:1px 6px;border-radius:4px;
+}
+
+/* ---------- 右：面板 ---------- */
+.panel{
+  border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;
+  background:var(--rail-bg);
+  backdrop-filter:blur(6px);
+}
+.tabs{display:flex;border-bottom:1px solid var(--line);flex:none;position:relative}
+.tab{
+  flex:1;padding:12px 6px;font-size:12.5px;color:var(--txt-3);
+  border-bottom:2px solid transparent;transition:.22s var(--ease);position:relative;
+}
+.tab.on{color:var(--txt-strong);font-weight:600}
+.tab.on::after{
+  content:"";position:absolute;left:18%;right:18%;bottom:-1px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--cy),var(--vi));
+  box-shadow:0 0 14px rgba(34,211,238,.8);
+}
+.tab:not(.on):hover{color:var(--txt-2);background:var(--wash)}
+
+.panel-body{flex:1;min-height:0}
+
+/* 排名 */
+.rank-head{
+  padding:13px 18px 9px;display:flex;align-items:baseline;justify-content:space-between;
+  border-bottom:1px solid var(--line);
+}
+.rank-head b{font-size:12.5px;font-weight:600;color:var(--txt)}
+.rank-head span{font-size:10.5px;color:var(--txt-3);font-family:var(--f-mono)}
+/* 337 城后排名需要搜索与分页：一次性渲染全部行会让滚动明显掉帧 */
+.rank-search{
+  padding:9px 18px 4px;
+}
+.rank-search input{
+  width:100%;box-sizing:border-box;padding:7px 11px;border-radius:8px;
+  background:var(--wash-3);border:1px solid var(--line);
+  color:var(--txt);font-size:11.5px;font-family:inherit;outline:none;
+  transition:.18s var(--ease);
+}
+.rank-search input::placeholder{color:var(--txt-3)}
+.rank-search input:focus{
+  border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.06);
+  box-shadow:0 0 0 3px rgba(34,211,238,.08);
+}
+.rank-more{
+  margin:6px 18px 0;padding:9px;text-align:center;border-radius:8px;cursor:pointer;
+  font-size:11.5px;color:var(--cy);border:1px dashed rgba(34,211,238,.32);
+  background:rgba(34,211,238,.05);transition:.18s var(--ease);
+}
+.rank-more:hover{background:rgba(34,211,238,.12);border-color:rgba(34,211,238,.6)}
+.rank-list{padding:5px 0 22px}
+.rk{
+  display:grid;grid-template-columns:24px 1fr auto;
+  align-items:center;gap:10px;padding:8px 18px;
+  cursor:pointer;transition:.16s var(--ease);position:relative;
+}
+.rk::before{
+  content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,var(--cy),var(--vi));
+  opacity:0;transition:.22s var(--ease);box-shadow:0 0 12px rgba(34,211,238,.8);
+}
+.rk:hover{background:var(--wash-2)}
+.rk:hover::before{opacity:.55}
+.rk .i{
+  font-family:var(--f-mono);font-size:11px;color:var(--txt-3);
+  font-variant-numeric:tabular-nums;text-align:right;
+}
+.rk .nm{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--txt)}
+.rk .nm em{font-style:normal;font-size:10px;color:var(--txt-3);margin-left:7px}
+/* 数据年份角标：只在不是指标默认年份时出现（省级年鉴滞后一年）。
+   用虚线边框而不是实心色块——它是"提醒"，不该抢走城市名的视觉权重。 */
+.rk .nm .yr, .d-row .yr{font-style:normal;font-size:9px;line-height:1;color:var(--txt-3);
+  border:1px dashed var(--line);border-radius:3px;padding:1px 3px;margin-left:5px;
+  vertical-align:1px;letter-spacing:.2px}
+.rk .val{
+  font-family:var(--f-mono);font-size:12.5px;font-variant-numeric:tabular-nums;
+  color:var(--txt-val);text-align:right;
+}
+.rk .bar-wrap{
+  grid-column:2 / 4;height:3px;background:var(--track);
+  border-radius:2px;overflow:hidden;margin-top:-1px;
+}
+.rk .bar{height:100%;border-radius:2px;transition:width .6s var(--ease)}
+.rk.empty .val{color:var(--txt-3);font-size:11px}
+.rk.empty .nm{color:var(--txt-3)}
+.rk.sel{background:linear-gradient(90deg,rgba(34,211,238,.13),rgba(139,92,246,.05))}
+.rk.sel::before{opacity:1}
+.rk.sel .nm{font-weight:600;color:var(--txt-sel)}
+
+/* 城市详情 */
+.detail{padding:18px 18px 30px}
+.d-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+.d-name{font-size:25px;font-weight:650;line-height:1.16;color:var(--txt-strong);letter-spacing:.01em}
+.d-meta{font-size:11.5px;color:var(--txt-3);margin-top:5px}
+.d-rank{margin-left:auto;text-align:right;flex:none}
+.d-rank b{
+  font-family:var(--f-mono);font-size:22px;font-variant-numeric:tabular-nums;
+  display:block;line-height:1;
+  background:linear-gradient(160deg,var(--cy),var(--vi));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 14px rgba(34,211,238,.5));
+}
+.d-rank span{font-size:10px;color:var(--txt-3)}
+.d-close{
+  flex:none;align-self:flex-start;font-size:16px;color:var(--txt-3);
+  line-height:1;padding:5px 9px;transition:.18s;border-radius:7px;
+  border:1px solid var(--line);
+}
+.d-close:hover{color:var(--cy);background:rgba(34,211,238,.1)}
+
+.d-sec{margin-top:20px}
+.d-note{font-size:10px;color:var(--txt-3);margin:0 0 6px}
+.d-sec-t{
+  font-size:10px;letter-spacing:.16em;color:var(--txt-3);
+  padding-bottom:7px;border-bottom:1px solid var(--line);margin-bottom:9px;
+  font-family:var(--f-mono);text-transform:uppercase;
+}
+.d-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:5.5px 0;align-items:baseline}
+.d-row .k{font-size:12px;color:var(--txt-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.d-row .vv{
+  font-family:var(--f-mono);font-size:12.5px;font-variant-numeric:tabular-nums;
+  white-space:nowrap;color:var(--txt-val-2);
+}
+.d-row .vv u{text-decoration:none;font-size:9.5px;color:var(--txt-3);margin-left:4px;font-family:var(--f-sans)}
+.d-row .track{grid-column:1/3;height:3px;background:var(--track-2);border-radius:2px;margin-top:-1px;position:relative}
+.d-row .fill{height:100%;border-radius:2px}
+.d-row .med{
+  position:absolute;top:-3px;width:1px;height:9px;background:var(--med);
+}
+.d-row.na .vv{color:var(--txt-3);font-size:11px}
+
+.d-src{
+  margin-top:24px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:10.5px;color:var(--txt-3);line-height:1.95;
+}
+.d-src b{color:var(--txt-2);font-weight:600;display:block;margin-bottom:4px;letter-spacing:.12em;font-size:10px}
+
+/* ---------- 数据说明浮层 ---------- */
+.modal{
+  position:fixed;inset:0;z-index:60;display:none;
+  background:var(--scrim);backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.modal.show{display:grid;place-items:center}
+.modal-card{
+  width:min(900px,92vw);max-height:84vh;
+  display:flex;flex-direction:column;border-radius:16px;overflow:hidden;
+  background:var(--modal-bg);
+  border:1px solid var(--line-2);
+  box-shadow:var(--modal-shadow);
+  animation:pop .38s var(--ease);
+}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.modal-head{
+  padding:22px 26px 16px;border-bottom:1px solid var(--line);
+  display:flex;align-items:flex-start;gap:18px;position:relative;
+}
+.modal-head::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,rgba(34,211,238,.5),rgba(139,92,246,.35),transparent);
+}
+.modal-head h2{font-size:19px;font-weight:650;color:var(--txt-strong)}
+.modal-head p{font-size:12px;color:var(--txt-3);margin-top:6px;max-width:620px;line-height:1.7}
+.modal-body{overflow-y:auto;padding:2px 0 24px}
+.dt{width:100%;border-collapse:collapse;font-size:12px}
+.dt th{
+  text-align:left;font-weight:600;font-size:10px;letter-spacing:.14em;
+  color:var(--txt-3);padding:12px 14px 8px;position:sticky;top:0;
+  background:var(--th-bg);border-bottom:1px solid var(--line);
+  font-family:var(--f-mono);text-transform:uppercase;
+}
+/* 英文指标名比中文长一倍，左右各 26px 的内边距会把 5 列挤到换行，
+   故收到 14px；来源列强制单行，避免 "Numbeo/snapshot" 被劈成两段。 */
+.dt td{padding:8px 14px;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--txt-2)}
+.dt tr:hover td{background:var(--wash)}
+.dt .c-cat{color:var(--txt-3);font-size:11px;white-space:nowrap}
+.dt .c-nm{font-weight:500;color:var(--txt)}
+.dt .c-nm .u{color:var(--txt-u);font-size:10.5px;white-space:nowrap}
+.dt .c-per{font-family:var(--f-mono);font-size:11px;white-space:nowrap;color:var(--ink-cy)}
+.dt .c-src{color:var(--txt-3);font-size:11px;white-space:nowrap}
+.dt .warn{color:var(--ink-pk)}
+
+/* 可比度徽标：ρ 高→可跨城比较，中→只看档次，低→不宜横比。
+   三档用同一形状、只换颜色与文案，避免用户以为是三个不同按钮。
+   ρ 值本身放进 title，不占版面 —— 表格已经有 5 列，再加一列会挤爆。 */
+.rho{
+  display:inline-block;margin-left:7px;padding:1px 6px;border-radius:5px;
+  font-family:var(--f-mono);font-size:9.5px;letter-spacing:.02em;
+  border:1px solid currentColor;opacity:.92;cursor:help;
+  vertical-align:1px;white-space:nowrap;
+}
+.rho.a{color:var(--ink-cy);background:rgba(34,211,238,.08)}
+.rho.b{color:var(--txt-3);background:transparent}
+.rho.c{color:var(--ink-pk);background:rgba(232,121,249,.07)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1180px){
+  :root{--rail:200px;--panel:296px}
+  .stage-info h1{font-size:18px}
+  .brand span{display:none}
+}
+@media (max-width:920px){
+  body{overflow:auto}
+  main{grid-template-columns:1fr;height:auto}
+  .rail{order:2;border-right:none;border-top:1px solid var(--line)}
+  .stage{order:1;height:58vh;min-height:420px}
+  .panel{order:3;border-left:none;border-top:1px solid var(--line);max-height:none}
+  .rail-body{max-height:300px}
+
+  .head{padding:0 13px;gap:9px}
+  .brand b{font-size:15px}
+  /* 英文品牌名比中文长一倍，窄屏下必须舍弃副标题，否则会被压成三行 */
+  .brand span{display:none}
+  .head-meta{gap:7px}
+  .head-meta .stat{white-space:nowrap;font-size:10.5px}
+  .head-meta .stat.d-hide{display:none}
+  .head-meta .stat i{display:inline;margin-right:4px}
+  /* 英文版「Updated」标签 + 语言开关 + 「Data notes」在 390px 下会挤出屏幕，
+     故窄屏只留日期数字与两个按钮 */
+  .head-meta .stat.live i{display:none}
+  .btn-ghost{padding:5px 10px;font-size:11px;white-space:nowrap}
+  .lang-sw button{padding:4px 7px;font-size:10.5px}
+  /* 皮肤按钮是定宽 28px 的图标按钮，窄屏无需再收缩（见 .btn-theme） */
+
+  .stage-info{padding:12px 15px 10px}
+  .stage-info::before{top:11px;bottom:11px}
+  .stage-info h1{font-size:17px}
+  .stage-info .sub{font-size:10.5px;gap:8px}
+  .legend{display:none}
+  .map-wrap .corner{display:none}
+}
+
+/* ---------- 极窄屏 ----------
+   390px 下英文品牌名（China City Data）比中文长一倍，再带日期一定把
+   「Data notes」挤出屏幕，故英文窄屏让出日期（中文仍保留）。 */
+@media (max-width:600px){
+  html[lang="en"] .head-meta .stat.live{display:none}
+  html[lang="en"] .brand b{font-size:14px}
+  html[lang="en"] .btn-ghost{padding:5px 8px}
+}
+/* 320px（iPhone SE 一代）是最后一道线：靠缩间距与字号把英文再挤进去 */
+@media (max-width:360px){
+  .head{padding:0 9px;gap:5px}
+  .head-meta{gap:5px}
+  .brand .mark{width:20px;height:20px}
+  html[lang="en"] .brand b{font-size:13px}
+}
+
+/* ============================================================
+   浅色皮肤 · 晨雾（html[data-theme="light"]）
+   ------------------------------------------------------------
+   同一套色相，换一种照明。四条规则：
+   1) 深色靠「发光」编码强度，浅色靠「浓度」—— 前端色阶方向随之翻转，
+      但数据侧不变，排序、排名、中位数全部照旧；
+   2) 霓虹压深到纸上可读：青 #0e7490 / 紫 #6d28d9 / 洋红 #c026a8；
+   3) 所有 0 0 Npx 的发光换成投影或直接去掉 —— 发光在浅底上只会显脏；
+   4) 底图不再反色，改为轻微降饱和，让瓦片后退、数据点前进。
+   下面只覆盖令牌与"写死颜色"的组件，结构一律不动。
+   ============================================================ */
+[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f2f5fa;
+  --bg-2:#e8edf5;
+  --line:rgba(16,24,40,.10);
+  --line-2:rgba(16,24,40,.17);
+  --line-soft:rgba(16,24,40,.07);
+  --txt:#14202f;
+  --txt-2:#41506a;
+  --txt-3:#7d8ba3;
+  --cy:#0e7490;
+  --vi:#6d28d9;
+  --pk:#c026a8;
+  --txt-strong:#0b1220;
+  --txt-val:#17233a;
+  --txt-val-2:#16202f;
+  --txt-scale:#33405a;
+  --txt-sel:#0b1220;
+  --txt-u:#93a1b5;
+  --ink-cy:#0e7490;
+  --ink-cy-2:#0a566b;
+  --ink-pk:#a21caf;
+  --head-bg:rgba(255,255,255,.82);
+  --rail-bg:linear-gradient(180deg,rgba(255,255,255,.76),rgba(255,255,255,.40));
+  --stage-top:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.58));
+  --overlay:rgba(255,255,255,.90);
+  --modal-bg:linear-gradient(180deg,#ffffff,#f7f9fc);
+  --modal-shadow:0 30px 90px -34px rgba(16,24,40,.45), 0 0 0 1px rgba(16,24,40,.06);
+  --scrim:rgba(23,32,50,.34);
+  --th-bg:#eef2f8;
+  --map-bg:#e9eef5;
+  --fb-bg:rgba(247,250,253,.97);
+  --wash:rgba(16,24,40,.035);
+  --wash-2:rgba(16,24,40,.05);
+  --wash-3:rgba(16,24,40,.055);
+  --track:rgba(16,24,40,.10);
+  --track-2:rgba(16,24,40,.12);
+  --track-3:rgba(16,24,40,.22);
+  --med:rgba(16,24,40,.45);
+  --scroll:rgba(16,24,40,.20);
+  --scroll-h:rgba(16,24,40,.32);
+  --shadow-float:0 8px 24px -12px rgba(16,24,40,.38);
+  /* 底图不去色去狠：实测瓦片的 color-scheme 与标记是两个合成层，
+     调暗/去色只影响底图，标记颜色不受牵连 —— 可以放心把瓦片压哑。 */
+  --map-filter:saturate(.8) contrast(.97) brightness(1.02);
+  --vignette:inset 0 0 110px 34px rgba(198,210,226,.55);
+  --brand-grad:linear-gradient(96deg,#0b1220 8%,#0e7490 56%,#6d28d9 100%);
+}
+/* 环境光与网格：深色下是"星云 + 科技网格"，浅色下换成极淡的冷色晕与细网格 */
+[data-theme="light"] body::before{
+  background:
+    radial-gradient(1100px 620px at 14% -12%, rgba(14,116,144,.09), transparent 58%),
+    radial-gradient(900px 560px at 96% 4%, rgba(109,40,217,.07), transparent 60%),
+    radial-gradient(760px 480px at 62% 112%, rgba(192,38,168,.05), transparent 62%);
+}
+[data-theme="light"] body::after{
+  background-image:
+    linear-gradient(rgba(16,24,40,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16,24,40,.035) 1px, transparent 1px);
+}
+[data-theme="light"] ::selection{background:rgba(14,116,144,.18);color:#0b1220}
+
+/* 品牌：logo 内的镂空用白，实心渐变保留但投影收敛 */
+[data-theme="light"] .brand .mark{box-shadow:0 3px 12px -5px rgba(14,116,144,.65)}
+[data-theme="light"] .brand .mark::after{background:#fff;opacity:.85}
+[data-theme="light"] .head::after{opacity:.5}
+
+/* 按钮与开关：发光一律换投影；白瓷底代替"白色微光" */
+[data-theme="light"] .btn-ghost,
+[data-theme="light"] .lang-sw{background:rgba(255,255,255,.72)}
+[data-theme="light"] .btn-ghost:hover{
+  box-shadow:none;background:rgba(14,116,144,.07);
+  border-color:rgba(14,116,144,.55);
+}
+[data-theme="light"] .lang-sw button.on{box-shadow:none}
+[data-theme="light"] .m-btn.on{
+  text-shadow:none;
+  background:linear-gradient(90deg,rgba(14,116,144,.13),rgba(14,116,144,.02));
+}
+[data-theme="light"] .m-btn.on .dot{box-shadow:0 0 0 3px rgba(14,116,144,.16)}
+[data-theme="light"] .stage-info::before{box-shadow:none}
+[data-theme="light"] .stage-info .sub .gap{color:rgba(16,24,40,.20)}
+[data-theme="light"] .stage-info .sub .chip{
+  border-color:rgba(14,116,144,.30);background:rgba(14,116,144,.07);
+}
+[data-theme="light"] .stage-info .caution{
+  background:linear-gradient(90deg,rgba(192,38,168,.09),rgba(192,38,168,.015));
+}
+/* 可比度徽标：深色底靠"发光色"，浅色底靠"淡色填充"，否则白纸上会糊成一片 */
+[data-theme="light"] .rho.a{background:rgba(14,116,144,.09)}
+[data-theme="light"] .rho.c{background:rgba(192,38,168,.08)}
+
+/* 地图：底图转浅后，版权/审图号原本就是深灰（#333），不用再强行改浅 */
+[data-theme="light"] #map .logo-text,
+[data-theme="light"] #map [class*="logo"]{
+  color:#3f4a5f!important;
+  text-shadow:0 0 3px rgba(255,255,255,.95);
+}
+[data-theme="light"] #map img[src*="logo"]{
+  box-shadow:0 0 0 1px rgba(255,255,255,.6), 0 1px 5px rgba(16,24,40,.35);
+}
+[data-theme="light"] .map-wrap .corner{border-color:rgba(14,116,144,.35)}
+/* 色阶条两端在浅底上会有一端贴近纸色，补一道极细描边兜住边界 */
+[data-theme="light"] .legend .bar{
+  box-shadow:inset 0 0 0 1px rgba(16,24,40,.10);
+}
+[data-theme="light"] .legend .scale{color:var(--txt-scale)}
+[data-theme="light"] .map-fallback .ico{
+  box-shadow:none;border-color:rgba(14,116,144,.30);background:rgba(14,116,144,.06);
+}
+[data-theme="light"] .map-fallback code{background:rgba(14,116,144,.09)}
+
+/* 面板：条形底槽、选中、发光 */
+[data-theme="light"] .rank-search input:focus{box-shadow:0 0 0 3px rgba(14,116,144,.10)}
+[data-theme="light"] .rank-more{
+  border-color:rgba(14,116,144,.30);background:rgba(14,116,144,.05);
+}
+[data-theme="light"] .rank-more:hover{background:rgba(14,116,144,.10);border-color:rgba(14,116,144,.5)}
+[data-theme="light"] .rk::before{box-shadow:none}
+[data-theme="light"] .rk.sel{
+  background:linear-gradient(90deg,rgba(14,116,144,.12),rgba(109,40,217,.045));
+}
+[data-theme="light"] .tab.on::after{box-shadow:none}
+[data-theme="light"] .d-rank b{filter:none}
+[data-theme="light"] .d-close:hover{background:rgba(14,116,144,.08)}
+
+/* 数据说明浮层 */
+[data-theme="light"] .docs-fx{background:rgba(14,116,144,.05)}
+[data-theme="light"] .dt .c-nm .u{color:#93a1b5}
+</style>
+<script>
+/* 皮肤必须在首帧之前定下来，否则会先闪一下深色再切浅色。
+   放在 <style> 之后、<body> 之前执行，此时 body 尚未渲染。
+   这里只负责"定基调"，切换逻辑在文末脚本里（setTheme）。 */
+(function(){
+  var t = null;
+  try { t = localStorage.getItem("ccd_theme"); } catch(e){}
+  document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+})();
+</script>
+</head>
+<body>
+
+<header class="head">
+  <div class="brand">
+    <div class="mark"></div>
+    <b data-i18n="brand">中国城市数据</b>
+    <span data-i18n="brandSub">City Data Atlas</span>
+  </div>
+  <div class="head-meta">
+    <div class="stat d-hide"><i data-i18n="statCities">城市</i><span id="hCities">—</span></div>
+    <div class="stat d-hide"><i data-i18n="statMetrics">指标</i><span id="hMetrics">—</span></div>
+    <div class="stat live"><i data-i18n="statUpdated">更新</i><span id="hDate">—</span></div>
+    <div class="lang-sw" id="langSw">
+      <button data-lang="zh" class="on">中</button>
+      <button data-lang="en">EN</button>
+    </div>
+    <button class="btn-ghost btn-theme" id="themeSw" aria-label="切换皮肤">
+      <svg class="ic ic-moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <defs>
+          <mask id="icMoonCut">
+            <rect width="20" height="20" fill="#fff"/>
+            <circle cx="14.3" cy="8.2" r="6.6" fill="#000"/>
+          </mask>
+        </defs>
+        <circle cx="10" cy="10" r="7.2" fill="currentColor" mask="url(#icMoonCut)"/>
+      </svg>
+      <svg class="ic ic-sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <circle cx="10" cy="10" r="3.3" fill="currentColor"/>
+        <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M10 4.9V1.7M10 15.1v3.2M4.9 10H1.7M15.1 10h3.2"/>
+          <path d="M6.39 6.39 4.13 4.13M13.61 13.61l2.26 2.26M6.39 13.61l-2.26 2.26M13.61 6.39l2.26-2.26"/>
+        </g>
+      </svg>
+    </button>
+    <button class="btn-ghost" id="btnDocs" data-i18n="docsBtn">数据说明</button>
+  </div>
+</header>
+
+<main>
+  <!-- 左：指标栏 -->
+  <aside class="rail">
+    <div class="rail-head" data-i18n="railHead">指标 / Metrics</div>
+    <div class="rail-body scroll" id="railBody"></div>
+  </aside>
+
+  <!-- 中：地图 -->
+  <section class="stage">
+    <div class="stage-info">
+      <h1 id="mTitle">—</h1>
+      <div class="sub">
+        <span class="chip" id="mPeriod">—</span>
+        <span id="mSource">—</span>
+        <span class="gap">|</span>
+        <span id="mRange"></span>
+      </div>
+      <div class="caution" id="mCaution"></div>
+    </div>
+
+    <div class="map-wrap">
+      <div id="map"></div>
+      <i class="corner tl"></i><i class="corner tr"></i>
+      <i class="corner bl"></i><i class="corner br"></i>
+      <div class="legend">
+        <div class="lg-t" id="lgTitle">数值 / Value</div>
+        <div class="bar" id="lgBar"></div>
+        <div class="scale">
+          <span id="lgMin">—</span>
+          <span id="lgMax">—</span>
+        </div>
+      </div>
+      <div class="map-fallback" id="mapFallback">
+        <div>
+          <div class="ico">◈</div>
+          <h3 id="fbTitle" data-i18n="fbTitle">地图未能加载</h3>
+          <p id="fbMsg">底图服务需要 http 环境。左侧指标与右侧排名仍可正常使用。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 右：排名 / 详情 -->
+  <aside class="panel">
+    <div class="tabs">
+      <button class="tab on" data-tab="rank" data-i18n="tabRank">排名</button>
+      <button class="tab" data-tab="detail" data-i18n="tabDetail">城市详情</button>
+    </div>
+    <div class="panel-body scroll">
+      <div id="rankView">
+        <div class="rank-head">
+          <b id="rkTitle">—</b>
+          <span id="rkCount"></span>
+        </div>
+        <div class="rank-search">
+          <input id="rkFilter" type="text" placeholder="搜索城市或省份…" autocomplete="off">
+        </div>
+        <div class="rank-list" id="rankList"></div>
+      </div>
+      <div id="detailView" style="display:none;position:relative"></div>
+    </div>
+  </aside>
+</main>
+
+<!-- 数据说明 -->
+<div class="modal" id="docsModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h2 id="docsH2">数据说明</h2>
+        <p id="docsP">每个指标都标注了来源与数据期号。期号表示这批数字本身属于哪一期，与抓取时间无关——快照类数据可能很旧但昨天才采过。口径受限的指标已单独标出。</p>
+      </div>
+      <button class="btn-ghost" id="btnDocsClose" style="margin-left:auto;flex:none">关闭</button>
+    </div>
+    <div class="modal-body">
+      <table class="dt">
+        <thead>
+          <tr id="docsHead"></tr>
+        </thead>
+        <tbody id="docsBody"></tbody>
+      </table>
+      <p class="docs-fx" id="docsFx"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* 腾讯位置服务 key（可选）。
+   留空时底图依然能渲染，但控制台会报「鉴权失败」，且页面上可能弹出提示框
+   （本页已做抑制）。要正式上线请到 https://lbs.qq.com 申请 Web 端(JavaScript API GL) key，
+   并把域名白名单加上你的站点域名，然后填在这里。 */
+var MAP_KEY = "YOUR_TENCENT_MAP_KEY";
+</script>
+<script>
+/* 用 document.write 保证 script 同步加载完毕，后面的代码才能直接用 TMap */
+document.write('<scr' + 'ipt src="https://map.qq.com/api/gljs?v=1.exp&libraries=visualization'
+  + (window.MAP_KEY ? '&key=' + encodeURIComponent(window.MAP_KEY) : '')
+  + '"><\/scr' + 'ipt>');
+</script>
+<script>const DATA = /*__DATA__*/;</script>
+<script>
+(function(){
+  "use strict";
+
+  const M = DATA.metrics, C = DATA.cities;
+  const MBY = Object.fromEntries(M.map(m => [m.code, m]));
+  const CBY = Object.fromEntries(C.map(c => [c.city_code, c]));
+
+  /* 色阶：深青蓝 → 亮青 → 紫 → 洋红。
+     两套皮肤共用同一条色相路径，只把明度方向反过来：
+     深色底「越亮越高」，浅色底「越浓越高」。数据侧不动，排序/排名/中位数
+     全部照旧 —— 换皮肤不该改变任何一个数字。
+     浅色起点不能太淡：底图是浅灰，低值点若接近纸色就等于消失。 */
+  const RAMPS = {
+    dark: ["#2a6d8c","#1a8fa4","#14b3c4","#22d3ee","#4bb6f0","#5f9cf5","#8b5cf6","#c062f0","#e879f9"],
+    light:["#93a8bd","#5d93b0","#2f86ab","#0b83a8","#0e7490","#2563eb","#6d28d9","#9333ea","#c026a8"]
+  };
+  let RAMP = RAMPS.dark;
+  let RAMP_RGB = [];
+  function setRamp(theme){
+    RAMP = RAMPS[theme] || RAMPS.dark;
+    RAMP_RGB = RAMP.map(h => [
+      parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)
+    ]);
+  }
+  setRamp("dark");
+
+  /* ============ 双语 / i18n ============
+     原则：**文案不在 JS 里散落，也不在 HTML 里散落**。
+     HTML 用 data-i18n 声明 key，JS 用 S().xxx 取；切语言时 applyLang() 统一重刷。
+     数据侧文案（指标名、期号、来源、口径）已由 export_web.py 提供中英两套，
+     这里只负责挑字段 —— 翻译不进前端，避免两处维护。
+     币种：库里 cost/salary 一律 USD 原值，中文界面按 meta.fx 折算成人民币。 */
+  const I18N = {
+    zh: {
+      brand: "中国城市数据", brandSub: "City Data Atlas",
+      statCities: "城市", statMetrics: "指标", statUpdated: "更新",
+      docsBtn: "数据说明", railHead: "指标",
+      tabRank: "排名", tabDetail: "城市详情",
+      searchPh: "搜索城市或省份…",
+      fbTitle: "地图未能加载",
+      fbMsg: "底图服务需要 http 环境。左侧指标与右侧排名仍可正常使用。",
+      valueTitle: "数值", valueLower: "数值 · 越亮越高",
+      valueLowerLight: "数值 · 越浓越高",
+      themeLight: "浅色", themeDark: "深色",
+      noData: "无数据",
+      pending: "待补",
+      cityCount: n => `${n} 城`,
+      withData: (n, t) => `${n} / ${t} 城有数据`,
+      expandAll: n => `展开全部 ${n} 城`,
+      showNoData: n => `另有 ${n} 城无此数据 · 展开查看`,
+      noMatch: q => `没有匹配「${q}」的城市`,
+      rankOf: (p, t) => `${p}／${t} 城`,
+      medianNote: "每项条形的竖线，是全部城市在该项上的中位数",
+      sourceNote: "数据来源",
+      missingNote: n => `该城缺失 ${n} 项指标，缺失项不插补。`,
+      /* 同一指标里混着两个年份时必须说出来：省级年鉴的分市表比当年公报晚一年，
+         12 城是 2024 年、11 城是 2025 年。不说，用户会以为是同一年在比。 */
+      yearMix: mix => `数据年份不一：${Object.entries(mix)
+        .sort((a, b) => b[0] - a[0])
+        .map(([y, n]) => `${y} 年 ${n} 城`).join("、")}（省级年鉴滞后一年）`,
+      yearTag: y => `数据年份 ${y}`,
+      close: "关闭",
+      docsTitle: "数据说明",
+      docsIntro: "每个指标都标注了来源与数据期号。期号表示这批数字本身属于哪一期，与抓取时间无关——快照类数据可能很旧但昨天才采过。消费结构来自各市统计公报，是住户调查口径的人均支出，回答「这里的人钱花在哪」，不等于物价水平。每个指标标题后的「N / 337 城有数据」是它的真实覆盖，未覆盖的城市一律留空、不插补。",
+      thCat: "分类", thMetric: "指标", thPeriod: "数据期号",
+      thSource: "来源", thCaution: "口径提示",
+      rhoA: "可比", rhoB: "看档次", rhoC: "不宜横比",
+      rhoTitle: r => `与城市能级的秩相关 ρ = ${r}。ρ 高说明该指标确实随城市大小变化，排名可用于横向比较；ρ 低说明它跟城市大小无关，排名高低不代表城市贵贱。`,
+      convNote: r => `金额原为人民元（政府公报口径），此处按 1 USD = ${r} CNY 折算为美元展示`,
+      fxNote: r => `<b>币种</b>　消费结构数值来自各市统计公报，原文以人民币计，中文界面直接展示元、英文界面按 <b>1 USD = ${r} CNY</b>（${DATA.meta.fx.date}）折算为美元。汇率只影响展示，不改变数据本身。`,
+      docTitle: "中国城市数据地图"
+    },
+    en: {
+      brand: "China City Data", brandSub: "337 cities, one dataset",
+      statCities: "Cities", statMetrics: "Metrics", statUpdated: "Updated",
+      docsBtn: "Data notes", railHead: "Metrics",
+      tabRank: "Ranking", tabDetail: "City profile",
+      searchPh: "Search city or province…",
+      fbTitle: "Map unavailable",
+      fbMsg: "The basemap needs an http origin. Indicators on the left and the ranking on the right still work.",
+      valueTitle: "Value", valueLower: "Value · brighter is higher",
+      valueLowerLight: "Value · denser is higher",
+      themeLight: "Light", themeDark: "Dark",
+      noData: "n/a",
+      pending: "pending",
+      cityCount: n => `${n} cities`,
+      withData: (n, t) => `${n} of ${t} cities`,
+      expandAll: n => `Show all ${n} cities`,
+      showNoData: n => `${n} more cities have no data · show`,
+      noMatch: q => `No city matches “${q}”`,
+      rankOf: (p, t) => `${p} of ${t}`,
+      medianNote: "The vertical tick on each bar marks the median across all cities",
+      sourceNote: "Sources",
+      missingNote: n => `${n} metrics are missing for this city. Nothing is imputed.`,
+      yearMix: mix => `Mixed years: ${Object.entries(mix)
+        .sort((a, b) => b[0] - a[0])
+        .map(([y, n]) => `${n} cities in ${y}`).join(", ")} (provincial yearbooks lag a year)`,
+      yearTag: y => `data year ${y}`,
+      close: "Close",
+      docsTitle: "Data notes",
+      docsIntro: "Every metric carries its source and data period. The period tells you which release the number belongs to, not when it was fetched — a snapshot can be old yet collected yesterday. Spending figures come from city statistical bulletins and follow the national household survey definition: they show where people's money goes, not how expensive things are. The \"N of 337 cities\" badge on each metric is its real coverage; cities without the data are left blank rather than imputed.",
+      thCat: "Category", thMetric: "Metric", thPeriod: "Data period",
+      thSource: "Source", thCaution: "Caveat",
+      rhoA: "comparable", rhoB: "rough band", rhoC: "not comparable",
+      rhoTitle: r => `Rank correlation with official city tier ρ = ${r}. A high ρ means the metric genuinely tracks city size, so its ranking is comparable across cities. A low ρ means it does not — a high or low rank tells you little.`,
+      convNote: r => `Amounts are in CNY at source (city statistical bulletins); English view converts at 1 USD = ${r} CNY`,
+      fxNote: r => `<b>Currency</b>　Spending figures come from city statistical bulletins in CNY. The English view converts them at <b>1 USD = ${r} CNY</b> (${DATA.meta.fx.date}) and rounds for display. The rate only affects presentation — the stored data is unchanged, and the Chinese view shows the original CNY values.`,
+      docTitle: "China City Data"
+    }
+  };
+
+  const state = { metric:null, city:null, tab:"rank",
+                  lang: (function(){
+                    try {
+                      const l = localStorage.getItem("ccd_lang");
+                      if (l === "en" || l === "zh") return l;
+                    } catch(e){}
+                    return "zh";
+                  })(),
+                  /* 皮肤由 <head> 里的守卫脚本先行判定并写到 <html data-theme>，
+                     这里只读结果，不重复读 localStorage（避免两处判断打架）。 */
+                  theme: (document.documentElement.getAttribute("data-theme") === "light")
+                           ? "light" : "dark" };
+
+  const S = () => I18N[state.lang];
+  const isEn = () => state.lang === "en";
+  const isLight = () => state.theme === "light";
+
+  /* 币种：库里存什么就展示什么，换算只发生在展示层。
+     八大类存的是 CNY（政府公报原值，不愿动），Numbeo 那套历史数据存 USD。
+     中英两侧各自换算到本语言的计价单位；色阶、排名、中位数一律用原始值
+     （线性缩放不改变相对顺序，所以这两件事可以分开）。 */
+  const FX = (DATA.meta.fx && DATA.meta.fx.usdCny) || 7;
+  function showVal(m, v){
+    if (v == null) return null;
+    if (m.currency === "USD") return isEn() ? v : v * FX;   // 库存 USD
+    if (m.currency === "CNY") return isEn() ? v / FX : v;   // 库存 CNY
+    return v;
+  }
+  function unitOf(m){
+    if (m.currency === "USD")
+      return isEn() ? (m.unit === "USD/m²" ? "USD/m²" : "USD")
+                    : (m.unit === "USD/m²" ? "元/㎡" : "元");
+    if (m.currency === "CNY")
+      return isEn() ? "USD" : "元";
+    return isEn() ? m.unitEn : m.unitZh;
+  }
+
+  /* 名称选择器：数据层已备好中英两套，前端不做翻译 */
+  const cityName = c => isEn() ? c.nameEn : c.name;
+  const mName = m => isEn() ? m.nameEn : m.name;
+  const catName = cat => isEn() ? cat.nameEn : cat.name;
+  const provName = c => isEn() ? c.provinceEn : c.province_name;
+  const regionName = c => isEn() ? c.regionEn : c.region;
+  const tierName = c => isEn() ? c.tierEn : c.tier;
+
+  /* ---------- 工具 ---------- */
+  function fmt(v){
+    if (v == null) return "—";
+    const a = Math.abs(v);
+    const dec = a >= 100 ? 0 : (a >= 1 ? 1 : 2);
+    return v.toLocaleString(isEn() ? "en-US" : "zh-CN",
+      {minimumFractionDigits:dec, maximumFractionDigits:dec});
+  }
+  /* 指标值：先换算币种再格式化 */
+  function fmtVal(v, m){
+    const x = showVal(m, v);
+    return x == null ? S().noData : fmt(x);
+  }
+  const pct = (v, min, max) => (max === min ? .5 : (v - min) / (max - min));
+  function colorOf(t){
+    t = Math.max(0, Math.min(1, t));
+    const x = t * (RAMP_RGB.length - 1);
+    const i = Math.min(RAMP_RGB.length - 2, Math.floor(x));
+    const f = x - i, a = RAMP_RGB[i], b = RAMP_RGB[i + 1];
+    const c = [0,1,2].map(k => Math.round(a[k] + (b[k] - a[k]) * f));
+    return `rgb(${c[0]},${c[1]},${c[2]})`;
+  }
+  /* 同色相但带透明度，用于光晕 */
+  function glowOf(t, alpha){
+    const base = colorOf(t);
+    return base.replace("rgb(", "rgba(").replace(")", `,${alpha})`);
+  }
+
+  /* ---------- 左栏 ---------- */
+  function buildRail(){
+    const byCat = {};
+    M.forEach(m => (byCat[m.category] ||= []).push(m));
+    /* 空分类不隐藏：把「我们还没有这个维度」显性化。
+       隐藏它等于假装覆盖完整，而用户看到的缺口才是真实缺口。 */
+    const html = DATA.categories
+      .map((c, idx) => {
+        const list = byCat[c.key] || [];
+        if (!list.length){
+          return `<div class="cat cat-empty" data-cat="${c.key}">
+            <div class="cat-btn cat-btn-off">${catName(c)}<span class="n">${S().pending}</span></div>
+          </div>`;
+        }
+        const items = list.map(m =>
+          `<button class="m-btn" data-code="${m.code}"><span class="dot"></span>${mName(m)}</button>`
+        ).join("");
+        return `<div class="cat${idx === 0 ? " open" : ""}" data-cat="${c.key}">
+          <button class="cat-btn">${catName(c)}<span class="n">${list.length}</span><span class="chev">▸</span></button>
+          <div class="cat-items">${items}</div>
+        </div>`;
+      }).join("");
+    document.getElementById("railBody").innerHTML = html;
+
+    document.querySelectorAll(".cat-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        const cat = b.parentElement;
+        const wasOpen = cat.classList.contains("open");
+        document.querySelectorAll(".cat").forEach(x => x.classList.remove("open"));
+        if (!wasOpen) cat.classList.add("open");
+      });
+    });
+    document.querySelectorAll(".m-btn").forEach(b => {
+      b.addEventListener("click", () => selectMetric(b.dataset.code));
+    });
+  }
+
+  function selectMetric(code){
+    if (!MBY[code]) return;
+    state.metric = code;
+    document.querySelectorAll(".m-btn").forEach(b =>
+      b.classList.toggle("on", b.dataset.code === code));
+    const cat = MBY[code].category;
+    document.querySelectorAll(".cat").forEach(c =>
+      c.classList.toggle("open", c.dataset.cat === cat));
+
+    const active = document.querySelector('.m-btn[data-code="' + code + '"]');
+    if (active && active.scrollIntoView)
+      active.scrollIntoView({ block: "nearest" });
+
+    const m = MBY[code];
+    document.getElementById("mTitle").textContent = mName(m);
+    document.getElementById("mPeriod").textContent = isEn() ? m.periodLabelEn : m.periodLabel;
+    document.getElementById("mSource").textContent = isEn() ? m.sourceEn : m.source;
+    document.getElementById("mRange").textContent = S().withData(m.cities, C.length);
+
+    /* 口径提示与换算说明同时出现：前者说"数据本身有什么局限"，
+       后者说"这个数字被换算过"。两者都不能只在文档里藏着。 */
+    const notes = [];
+    if (m.caution) notes.push(isEn() ? m.cautionEn : m.caution);
+    /* 混期提示优先级高于口径提示：用户先要知道"这几个数不是同一年"，才知道能不能横比 */
+    if (m.yearMix) notes.push(S().yearMix(m.yearMix));
+    /* 只有"换算过"的界面需要说明：英文看 CNY 要换、中文看 USD 要换 */
+    if ((m.currency === "CNY" && isEn()) || (m.currency === "USD" && !isEn()))
+      notes.push(S().convNote(FX));
+    const cu = document.getElementById("mCaution");
+    if (notes.length){ cu.textContent = notes.join("　·　"); cu.classList.add("show"); }
+    else cu.classList.remove("show");
+
+    const u = unitOf(m);
+    const unit = u ? `<span class="unit"> ${u}</span>` : "";
+    document.getElementById("lgBar").style.background =
+      `linear-gradient(90deg, ${RAMP.join(",")})`;
+    document.getElementById("lgMin").innerHTML = fmt(showVal(m, m.min)) + unit;
+    document.getElementById("lgMax").innerHTML = fmt(showVal(m, m.max)) + unit;
+    document.getElementById("lgTitle").textContent =
+      m.direction === "lower_better"
+        ? (isLight() ? S().valueLowerLight : S().valueLower)
+        : S().valueTitle;
+
+    rankShown = RANK_PAGE;      // 换指标回到首屏，避免展开状态残留
+    rankShowEmpty = false;
+    renderRank();
+    renderMap();
+    if (state.tab === "detail" && state.city) renderDetail();
+  }
+
+  /* ---------- 排名 ---------- */
+  /* 337 城后不再一次性渲染：默认只出前 80 行，其余按需展开。
+     行内 bar 带渐变+外发光，全量渲染会让滚动明显掉帧。 */
+  const RANK_PAGE = 80;
+  let rankShown = RANK_PAGE;
+  /* 无数据的城市默认不铺出来。一个指标只有 6 城有值时，后面 300 多条
+     "无数据"既是视觉噪声，也会把真正有值的那几行淹掉 —— 用户要点开才知道
+     这榜只有 6 个人参赛。需要时一键展开。 */
+  let rankShowEmpty = false;
+
+  /* 搜索两种语言都能命中：中文界面里敲 "Beijing" 也应该找得到，
+     英文界面里敲 "四川" 同理 —— 用户不该先切语言再搜索。 */
+  function matchCity(c, q){
+    const s = q.toLowerCase();
+    return (c.name || "").includes(q) || (c.province_name || "").includes(q)
+        || (c.nameEn || "").toLowerCase().includes(s)
+        || (c.provinceEn || "").toLowerCase().includes(s)
+        || (c.region || "").includes(q) || (c.regionEn || "").toLowerCase().includes(s);
+  }
+
+  function renderRank(){
+    const m = MBY[state.metric];
+    document.getElementById("rkTitle").textContent = mName(m);
+
+    const sorted = C.map(c => ({c, v: c.v[m.code]}))
+      .sort((a,b) => {
+        const av = a.v, bv = b.v;
+        if (av == null && bv == null)
+          return cityName(a.c).localeCompare(cityName(b.c), isEn() ? "en" : "zh");
+        if (av == null) return 1;
+        if (bv == null) return -1;
+        return bv - av;
+      });
+    // 排名序号在过滤前定好，搜索时不会跳号
+    let pos = 0;
+    const ranked = sorted.map(r => ({...r, pos: r.v != null ? ++pos : 0}));
+
+    const withData = pos;
+    document.getElementById("rkCount").textContent = S().cityCount(withData);
+
+    const q = (document.getElementById("rkFilter").value || "").trim();
+    const rows = q ? ranked.filter(r => matchCity(r.c, q)) : ranked;
+    const emptyN = ranked.length - withData;
+    // 有数据的一律在前（ranked 已按值排好），无数据的城市按需再展开
+    const pool = q ? rows : (rankShowEmpty ? rows : rows.filter(r => r.v != null));
+    const shown = q ? pool : pool.slice(0, rankShown);
+
+    document.getElementById("rankList").innerHTML = shown.map(r => {
+      const has = r.v != null;
+      const t = has ? pct(r.v, m.min, m.max) : 0;
+      const col = has ? colorOf(t) : "transparent";
+      const w = has ? Math.max(2, t * 100) : 0;
+      // 该城的这一项不是指标默认年份（省级年鉴滞后一年），单独挂角标
+      const vy = r.c.vp && r.c.vp[m.code];
+      // 发光在浅色底上会显脏，按主题给不同的 alpha
+      const glow = has ? `box-shadow:0 0 12px -2px ${glowOf(t, isLight() ? .45 : .9)}` : "";
+      return `<div class="rk${has ? "" : " empty"}${state.city === r.c.city_code ? " sel" : ""}"
+                   data-city="${r.c.city_code}">
+        <div class="i">${has ? r.pos : "–"}</div>
+        <div class="nm">${cityName(r.c)}<em>${r.c.tier ? tierName(r.c) : ""}</em>${
+          vy ? `<i class="yr" title="${S().yearTag(vy)}">${vy}</i>` : ""}</div>
+        <div class="val">${has ? fmtVal(r.v, m) : S().noData}</div>
+        <div class="bar-wrap"><div class="bar" style="width:${w}%;background:linear-gradient(90deg,${col},${glowOf(Math.min(1,t+.18),1)});${glow}"></div></div>
+      </div>`;
+    }).join("")
+      + (!q && !rankShowEmpty && emptyN > 0
+          ? `<div class="rank-more" id="rkMore">${S().showNoData(emptyN)}</div>` : "")
+      + (!q && (rankShowEmpty || !emptyN) && pool.length > rankShown
+          ? `<div class="rank-more" id="rkMore">${S().expandAll(pool.length)}</div>` : "")
+      + (q && !rows.length ? `<div class="rank-more">${S().noMatch(q)}</div>` : "");
+
+    document.querySelectorAll(".rk").forEach(el => {
+      el.addEventListener("click", () => openCity(el.dataset.city, true));
+    });
+    const more = document.getElementById("rkMore");
+    if (more) more.addEventListener("click", () => {
+      if (!rankShowEmpty && emptyN > 0) { rankShowEmpty = true; rankShown = 1e9; }
+      else { rankShown = pool.length || 1e9; }
+      renderRank();
+    });
+  }
+
+  /* ---------- 城市详情 ---------- */
+  function openCity(code, switchTab){
+    state.city = code;
+    if (switchTab) setTab("detail");
+    else if (state.tab === "detail") renderDetail();
+    renderRank();
+    renderMap();
+  }
+
+  function renderDetail(){
+    const c = CBY[state.city];
+    if (!c) return;
+    const box = document.getElementById("detailView");
+
+    const rankOf = (mc) => {
+      const m = MBY[mc];
+      if (!m) return null;
+      const vals = C.map(x => x.v[mc]).filter(v => v != null).sort((a,b) => b - a);
+      const v = c.v[mc];
+      if (v == null) return null;
+      return {pos: vals.indexOf(v) + 1, total: vals.length};
+    };
+
+    const cur = MBY[state.metric];
+    const rk = rankOf(state.metric);
+
+    const medianOf = (code) => {
+      const arr = C.map(x => x.v[code]).filter(v => v != null).sort((a,b) => a - b);
+      if (!arr.length) return null;
+      const mid = Math.floor(arr.length / 2);
+      return arr.length % 2 ? arr[mid] : (arr[mid - 1] + arr[mid]) / 2;
+    };
+
+    const secs = DATA.categories.map(cat => {
+      const ms = M.filter(m => m.category === cat.key && c.v[m.code] != null);
+      if (!ms.length) return "";
+      const rows = ms.map(m => {
+        const v = c.v[m.code];
+        const t = pct(v, m.min, m.max);
+        const col = colorOf(t);
+        const med = medianOf(m.code);
+        const medT = med == null ? null : pct(med, m.min, m.max);
+        const vy = c.vp && c.vp[m.code];
+        return `<div class="d-row">
+          <div class="k">${mName(m)}${vy ? `<i class="yr" title="${S().yearTag(vy)}">${vy}</i>` : ""}</div>
+          <div class="vv">${fmtVal(v, m)}<u>${unitOf(m)}</u></div>
+          <div class="track">
+            <div class="fill" style="width:${Math.max(1.5,t*100)}%;background:linear-gradient(90deg,${glowOf(Math.max(0,t-.15),1)},${col});box-shadow:0 0 10px -2px ${glowOf(t, isLight() ? .45 : .95)}"></div>
+            ${medT != null ? `<i class="med" style="left:${(medT*100).toFixed(1)}%"></i>` : ""}
+          </div>
+        </div>`;
+      }).join("");
+      return `<div class="d-sec">
+        <div class="d-sec-t">${catName(cat)}</div>${rows}</div>`;
+    }).join("");
+
+    const missing = M.filter(m => c.v[m.code] == null).length;
+
+    box.innerHTML = `
+      <div class="detail">
+        <div class="d-top">
+          <div>
+            <div class="d-name">${cityName(c)}</div>
+            <div class="d-meta">${provName(c)} · ${regionName(c)}${c.tier ? " · " + tierName(c) : ""}</div>
+          </div>
+          ${rk ? `<div class="d-rank"><b>${rk.pos}</b><span>${isEn() ? `of ${rk.total}` : `／${rk.total} 城`}</span></div>` : ""}
+          <button class="d-close" id="dClose" title="${S().close}">×</button>
+        </div>
+        <div class="d-note">${S().medianNote}</div>
+        ${secs}
+        <div class="d-src">
+          <b>${S().sourceNote}</b>
+          ${[...new Set(M.filter(m => c.v[m.code] != null)
+                       .map(m => isEn() ? m.sourceEn : m.source))].join(isEn() ? "; " : "；")}
+          ${missing ? `<br>${S().missingNote(missing)}` : ""}
+        </div>
+      </div>`;
+    document.getElementById("dClose").addEventListener("click", () => setTab("rank"));
+    box.parentElement.scrollTop = 0;
+  }
+
+  function setTab(t){
+    state.tab = t;
+    document.querySelectorAll(".tab").forEach(b =>
+      b.classList.toggle("on", b.dataset.tab === t));
+    document.getElementById("rankView").style.display = t === "rank" ? "" : "none";
+    document.getElementById("detailView").style.display = t === "detail" ? "" : "none";
+    if (t === "detail") {
+      if (!state.city) {
+        const top = C.filter(c => c.v[state.metric] != null)
+          .sort((a,b) => b.v[state.metric] - a.v[state.metric])[0];
+        if (top) state.city = top.city_code;
+      }
+      renderDetail();
+    }
+  }
+
+  /* ---------- 地图 ---------- */
+  let map = null, marker = null, mapReady = false;
+
+  function showFallback(msg){
+    const box = document.getElementById("mapFallback");
+    if (msg) document.getElementById("fbMsg").innerHTML = msg;
+    box.classList.add("show");
+  }
+
+  /* 按中国版图范围自适应。南界取到北纬 3.4°，确保南海诸岛、台湾完整入镜 ——
+     中国地图的完整性是硬要求，不能为了画面饱满而裁掉南海。 */
+  function fitChina(){
+    if (!map) return;
+    try{
+      map.fitBounds(
+        new TMap.LatLngBounds(new TMap.LatLng(3.4, 72.6), new TMap.LatLng(53.6, 135.6)),
+        { padding: 12 }
+      );
+    }catch(e){ /* fitBounds 不可用时保留默认视野 */ }
+  }
+
+  /* 腾讯地图在无 key / key 未授权时会在容器里插入一个遮挡式提示框：
+     「当前产品鉴权失败，请检查KEY及相关信息是否准确。」
+     它会盖住地图与页面浮层，必须清掉。用 MutationObserver 是因为
+     这个节点是 SDK 异步插入的，且可能重复插入。 */
+  function suppressAuthBanner(){
+    const kill = () => {
+      const host = document.getElementById("map");
+      if (!host) return;
+      host.querySelectorAll("div").forEach(el => {
+        if (el.children.length > 3) return;
+        if (!/鉴权失败|无效的KEY|KEY.*不正确/.test(el.textContent || "")) return;
+        // 往上找到绝对定位的浮层容器再隐藏，避免只剩文字残留
+        let n = el, hit = null;
+        for (let i = 0; i < 4 && n && n.id !== "map"; i++){
+          if (getComputedStyle(n).position === "absolute") hit = n;
+          n = n.parentElement;
+        }
+        (hit || el).style.display = "none";
+        el.style.display = "none";
+      });
+    };
+    kill();
+    try{
+      new MutationObserver(kill).observe(document.getElementById("map"),
+        { childList:true, subtree:true });
+    }catch(e){}
+  }
+
+  function initMap(){
+    if (location.protocol === "file:"){
+      showFallback(isEn()
+        ? 'Tencent Maps GL JS refuses the <code>file://</code> protocol. Run '
+          + '<code>python -m http.server 8080</code> in the project folder, then '
+          + 'open <code>http://localhost:8080</code>.'
+        : '腾讯地图 GL JS 不支持 <code>file://</code> 协议。'
+          + '请在项目目录运行 <code>python -m http.server 8080</code>，'
+          + '再用 <code>http://localhost:8080</code> 打开本页。');
+      return;
+    }
+    if (typeof TMap === "undefined" || !TMap.Map){
+      showFallback(isEn()
+        ? "The basemap SDK could not load (the network may be blocked). Indicators "
+          + "on the left and the ranking on the right still work."
+        : "底图 SDK 未能加载（可能是网络被拦截）。左侧指标与右侧排名仍可正常使用。");
+      return;
+    }
+    try{
+      map = new TMap.Map("map", {
+        center: new TMap.LatLng(34.2, 107.5),
+        zoom: 4.2,
+        minZoom: 3,
+        maxZoom: 9,
+        pitch: 0,
+        viewMode: "2D",
+        baseMap: { type: "vector", features: ["base"] }
+      });
+      mapReady = true;
+      suppressAuthBanner();
+      fitChina();
+      // 窄屏下建图瞬间容器高度可能还没定下来，这时 fit 会用错尺寸。
+      // 补一次延迟校正，一次就够，不影响用户后续手动缩放。
+      setTimeout(fitChina, 320);
+      renderMap();
+      // 缩放后带名字的城市数量会变，整层重绘
+      map.on("zoom_changed", () => {
+        clearTimeout(zoomTimer);
+        zoomTimer = setTimeout(() => {
+          if (!mapReady) return;
+          renderMap();   // 必须走 renderMap：它负责先清场再排期，直接调 drawLayers 会叠层
+        }, 240);
+      });
+      window.addEventListener("resize", () => { try{ map.resize(); }catch(e){} });
+    }catch(e){
+      console.error("[map] init failed", e);
+      showFallback((isEn() ? "Basemap failed to initialise: " : "底图初始化失败：")
+                   + (e && e.message ? e.message : e));
+    }
+  }
+
+  /* ---------- 标记绘制 ----------
+     全部用 canvas 生成 PNG，而不是 SVG data URI。
+     原因：SVG 到光栅位图是异步的，首次创建的标记要等下一帧才有纹理，
+     表现为「点了热力却什么都不出现，再点一次才有」。canvas.toDataURL
+     得到的是已解码的位图，一次就能画出来。顺带还能按 DPR 出高分屏。 */
+  const DPR = Math.min(2, window.devicePixelRatio || 1);
+
+  function canvasURI(w, h, draw){
+    const cv = document.createElement("canvas");
+    cv.width = Math.round(w * DPR);
+    cv.height = Math.round(h * DPR);
+    const g = cv.getContext("2d");
+    g.scale(DPR, DPR);
+    draw(g, w, h);
+    return cv.toDataURL("image/png");
+  }
+
+  /* 颜色解析：内部传入的是 colorOf() 产出的 rgb(...)，但调试/扩展时
+     可能传 hex。只认十进制数字会把 "#22d3ee" 解析成 [22,3] —— 第三通道
+     undefined 会让 canvas 的 addColorStop 直接抛错、整层标记不渲染。 */
+  function rgbArr(css){
+    const s = String(css).trim();
+    if (s[0] === "#"){
+      const h = s.slice(1);
+      const f = h.length === 3 ? h.split("").map(x => x + x).join("") : h;
+      return [parseInt(f.slice(0,2),16), parseInt(f.slice(2,4),16), parseInt(f.slice(4,6),16)];
+    }
+    const m = s.match(/\d+/g);
+    return m && m.length >= 3 ? [+m[0], +m[1], +m[2]] : [34, 211, 238];
+  }
+
+  /* 标记是画进 canvas 再转 PNG 的位图，CSS 变量管不到它 ——
+     所以皮肤相关的墨色必须在这里按主题给。
+     深色：亮字 + 深描边（字要压住暗底）；浅色：深字 + 白描边（反过来）。 */
+  function ink(){
+    return isLight()
+      ? { txt:"#101a2b", halo:"rgba(255,255,255,.94)", haloW:3.4,
+          glow:[.2,.07], ring:.4, edge:"rgba(255,255,255,.95)", core:"rgba(255,255,255,.98)" }
+      : { txt:"#e8edf7", halo:"rgba(6,7,12,.85)", haloW:3,
+          glow:[.55,.17], ring:.34, edge:"rgba(255,255,255,.75)", core:"rgba(255,255,255,.95)" };
+  }
+
+  /* 霓虹点：外光晕 + 光环 + 实心核 + 白心 + 描边文字
+     withLabel=false 时只画紧凑圆点（337 城不可能全标名字，会互相压死） */
+  function markerURI(name, col, dim, withLabel, wOverride){
+    const r = dim.r;
+    const W = withLabel ? (wOverride || dim.W) : Math.ceil(r * 3.6);
+    const H = withLabel ? dim.H : Math.ceil(r * 3.6);
+    const cx = W / 2, cy = withLabel ? r + 13 : H / 2;
+    const [R, G, B] = rgbArr(col);
+    const I = ink();
+    return canvasURI(W, H, (g) => {
+      const glow = g.createRadialGradient(cx, cy, r * 0.35, cx, cy, r * 2.5);
+      glow.addColorStop(0,   `rgba(${R},${G},${B},${I.glow[0]})`);
+      glow.addColorStop(.5,  `rgba(${R},${G},${B},${I.glow[1]})`);
+      glow.addColorStop(1,   `rgba(${R},${G},${B},0)`);
+      g.fillStyle = glow;
+      g.beginPath(); g.arc(cx, cy, r * 2.5, 0, 6.2832); g.fill();
+
+      g.strokeStyle = `rgba(${R},${G},${B},${I.ring})`;
+      g.lineWidth = 1;
+      g.beginPath(); g.arc(cx, cy, r + 4.5, 0, 6.2832); g.stroke();
+
+      g.fillStyle = `rgba(${R},${G},${B},.95)`;
+      g.beginPath(); g.arc(cx, cy, r, 0, 6.2832); g.fill();
+
+      g.strokeStyle = I.edge;
+      g.lineWidth = 1.2;
+      g.beginPath(); g.arc(cx, cy, r, 0, 6.2832); g.stroke();
+
+      g.fillStyle = I.core;
+      g.beginPath(); g.arc(cx, cy, r * 0.34, 0, 6.2832); g.fill();
+
+      if (!withLabel) return;
+      const fs = dim.W < 70 ? 10 : 11.5;
+      g.font = `600 ${fs}px "PingFang SC","Hiragino Sans GB",sans-serif`;
+      g.textAlign = "center";
+      g.lineWidth = I.haloW;
+      g.strokeStyle = I.halo;
+      g.strokeText(name, cx, cy + r + 15);
+      g.fillStyle = I.txt;
+      g.fillText(name, cx, cy + r + 15);
+    });
+  }
+
+  function markerDim(){
+    const narrow = window.innerWidth < 760;
+    return narrow ? {W:64, H:56, r:7} : {W:80, H:70, r:8.5};
+  }
+
+  /* 自治州名在上游数据里已砍掉「自治州」，但民族限定语还在，
+     照原样画到 80px 画布上会被裁成「黔东南苗族侗族」这类碎片。
+     地图场景统一改用民间通称：剥掉结尾的民族限定语（长词优先）。
+     注意「柯尔克孜 / 哈萨克 / 蒙古」在数据里是裸词，不带「族」。 */
+  /* 长词必须排在短词前面：先是带「族」的完整形式，再是数据里的裸词。
+     裸词（柯尔克孜/哈萨克/蒙古）是上游「XX自治州」砍掉「族」后留下的。 */
+  const ETHN = ["土家族","布依族","朝鲜族","景颇族","傈僳族","哈尼族","仡佬族",
+                "柯尔克孜族","哈萨克族","维吾尔族","蒙古族",
+                "柯尔克孜","哈萨克","维吾尔","蒙古",
+                "彝族","苗族","侗族","壮族","傣族","白族","藏族","羌族",
+                "回族","瑶族","黎族","畲族","水族"];
+  const SHORT = {};     // 缓存：缩放时会重复调用
+  function shortName(name){
+    if (SHORT[name]) return SHORT[name];
+    let s = name;
+    for (let guard = 0; guard < 4; guard++){
+      const hit = ETHN.find(e => s.length > e.length && s.endsWith(e));
+      if (!hit) break;
+      s = s.slice(0, -hit.length);
+    }
+    // 海南藏族自治州 →「海南」会与海南省混淆，补「州」区分
+    if (s === "海南") s = "海南州";
+    SHORT[name] = s || name;
+    return SHORT[name];
+  }
+
+  /* 地图标签文本：中文走 shortName（剥民族语），英文直接用 nameEn ——
+     names_en.py 在数据侧已经剥过民族限定语，这里不再二次处理。 */
+  function mapLabel(c){
+    return isEn() ? (c.nameEn || c.name) : shortName(c.name);
+  }
+
+  /* 量文字宽度：缩成 2~4 字后仍要按实际宽度做避让，不能统一按图片宽度算 */
+  let _mtx = null;
+  function textW(txt, fs){
+    if (!_mtx) _mtx = document.createElement("canvas").getContext("2d");
+    _mtx.font = `600 ${fs}px "PingFang SC","Hiragino Sans GB",sans-serif`;
+    return Math.ceil(_mtx.measureText(txt).width);
+  }
+
+  /* 气泡标签的画布宽度：中文 4 字在 80px 里放得下，英文
+     "Xishuangbanna" 这类 13 字符会溢出被裁，故按实测字宽放宽画布。 */
+  function markerW(name, dim){
+    const fs = dim.W < 70 ? 10 : 11.5;
+    return Math.max(dim.W, textW(name, fs) + 14);
+  }
+
+  /* 经纬度 → 容器像素。
+     这个 SDK 版本没有 projectToContainer（实测 undefined），不能用官方投影接口；
+     改用 getBounds() 的西南/东北角自行换算：GL 底图是 Web 墨卡托，同一缩放下
+     x 与经度线性、y 与墨卡托纬度线性，两次线性插值即可，无需知道 zoom。
+     拿不到 bounds 时返回 null，调用方退化为只做地理间距约束。 */
+  function makeProjector(){
+    let b = null;
+    try { b = map.getBounds && map.getBounds(); } catch(e){ return null; }
+    if (!b || !b.getSouthWest || !b.getNorthEast) return null;
+    const sw = b.getSouthWest(), ne = b.getNorthEast();
+    const el = document.getElementById("map");
+    const W = el && el.clientWidth, H = el && el.clientHeight;
+    if (!W || !H) return null;
+    const mercY = lat => Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
+    const y0 = mercY(sw.lat), y1 = mercY(ne.lat);
+    const spanX = ne.lng - sw.lng, spanY = y1 - y0;
+    if (!(spanX > 0) || !(spanY > 0)) return null;
+    return (lat, lon) => ({
+      x: (lon - sw.lng) / spanX * W,
+      y: (y1 - mercY(lat)) / spanY * H
+    });
+  }
+
+  /* 挑一批"要标名字"的城市，两道约束：
+     1) 地理最小间距 —— 不能只按数值 Top N：高值城市往往挤在同一个城市群里
+        （实测 300km 内城市数的 Top16 全在河南/安徽一带），标注会糊成一团；
+     2) 屏幕矩形避让 —— 地理距离换不成字宽，文字仍会互相压，
+        因此投影成容器像素后再做一次矩形相交剔除。
+     mkBox(c) 返回标签相对城市点的 {halfW, top, bottom}。 */
+  function pickLabels(list, n, minDeg, mkBox){
+    const out = [], picked = [], rects = [];
+    const proj = makeProjector();
+    for (const c of list){
+      if (out.length >= n) break;
+      let tooClose = false;
+      for (const p of picked){
+        const dLat = p.lat - c.lat;
+        const dLon = (p.lon - c.lon) * 0.75;   // 中纬度经度压缩，近似即可
+        if (dLat * dLat + dLon * dLon < minDeg * minDeg){ tooClose = true; break; }
+      }
+      if (tooClose) continue;
+
+      if (proj){
+        const pt = proj(c.lat, c.lon);
+        const box = mkBox(c);
+        const r = { x1: pt.x - box.halfW, x2: pt.x + box.halfW,
+                    y1: pt.y + box.top,  y2: pt.y + box.bottom };
+        let hit = false;
+        for (const q of rects){
+          if (r.x1 < q.x2 + 2 && r.x2 > q.x1 - 2 &&
+              r.y1 < q.y2 + 2 && r.y2 > q.y1 - 2){ hit = true; break; }
+        }
+        if (hit) continue;
+        rects.push(r);
+      }
+      out.push(c); picked.push(c);
+    }
+    return out;
+  }
+
+  /* 标注定额：缩放级别决定基础量，容器宽度再打个折扣。
+     手机上地图只有 ~390×250px，按桌面同一套数量铺，密度会高四倍、直接糊住
+     （实测移动端济南/泰安/淄博一带叠成一片），故按宽度比例缩量并适当拉开间距。
+     英文名实测比中文宽 2~2.5 倍（Beijing 36px / 北京 23px、Yangjiang 52px），
+     同一数量下必挤，所以再打一次折并把地理间距拉大。 */
+  function labelBudget(){
+    const z = (map.getZoom && map.getZoom()) || 4;
+    const el = document.getElementById("map");
+    const ratio = el && el.clientWidth ? Math.min(1, Math.max(0.35, el.clientWidth / 900)) : 1;
+    const langK = isEn() ? 0.62 : 1;          // 英文标签更宽，数量下调
+    const gapK = isEn() ? 1.28 : 1;           // 且互相拉开
+    const base = z >= 7 ? [160, 0.7] : z >= 6 ? [80, 1.2]
+               : z >= 5 ? [36, 2.0] : [16, 3.2];
+    return [Math.max(6, Math.round(base[0] * ratio * langK)),
+            base[1] * (1 + (1 - ratio) * 0.45) * gapK];
+  }
+
+  function clearLayers(){
+    if (marker){ try{ marker.setMap(null); }catch(e){} marker = null; }
+  }
+
+  /* 「销毁旧图层」和「创建新图层」必须分帧。
+     同一帧里做完，新图层会创建成功却不显示（SDK 内部销毁是异步的，
+     会把它一起收走），表现为切换指标后地图一片空白、再点一次才出来。
+     所以 renderMap 只负责清场＋排期，真正绘制放到下一帧的 drawLayers。 */
+  let pendingDraw = 0;
+  let zoomTimer = 0;
+
+  function renderMap(){
+    if (!mapReady || !state.metric) return;
+    const token = ++pendingDraw;
+    clearLayers();
+    requestAnimationFrame(() => {
+      if (token === pendingDraw) drawLayers();
+    });
+  }
+
+  function drawLayers(){
+    if (!mapReady || !state.metric) return;
+    const m = MBY[state.metric];
+    const usable = C.filter(c => c.v[m.code] != null);
+
+    /* --- 气泡 ---
+       337 城全标名字会互相压死，故分级：只有数值最亮的一批带名字，
+       其余是纯圆点；缩放级别越高、带名字的越多。 */
+    const dim = markerDim();
+    const [nameN, minDeg] = labelBudget();
+    const named = new Set(
+      pickLabels(usable.slice().sort((a,b) => b.v[m.code] - a.v[m.code]),
+                 nameN, minDeg,
+                 c => { const w = markerW(mapLabel(c), dim);
+                        return { halfW: w / 2 + 2, top: dim.r + 4, bottom: dim.r + 19 }; })
+        .map(c => c.city_code));
+    const dot = Math.ceil(dim.r * 3.6);
+    const styles = {}, geos = [];
+    // 先排无名字的点、后排带名字的：MultiMarker 按数组顺序绘制，
+    // 后画的在上面，否则带名字的会被后方的圆点压住（实测一个名字都看不见）
+    const ordered = usable.slice().sort((a,b) =>
+      (named.has(a.city_code) ? 1 : 0) - (named.has(b.city_code) ? 1 : 0));
+    ordered.forEach(c => {
+      const t = pct(c.v[m.code], m.min, m.max);
+      const col = colorOf(t);
+      const wl = named.has(c.city_code);
+      const txt = mapLabel(c);
+      const w = wl ? markerW(txt, dim) : dot;
+      styles[c.city_code] = new TMap.MarkerStyle({
+        width: w, height: wl ? dim.H : dot,
+        anchor: wl ? { x: w / 2, y: dim.r + 13 } : { x: dot / 2, y: dot / 2 },
+        src: markerURI(txt, col, dim, wl, w)
+      });
+      geos.push({ id: c.city_code, styleId: c.city_code,
+                  position: new TMap.LatLng(c.lat, c.lon) });
+    });
+    if (!geos.length) return;
+    marker = new TMap.MultiMarker({ map, styles, geometries: geos });
+    marker.on("click", evt => {
+      const id = evt.geometry && evt.geometry.id;
+      if (id) openCity(id, true);
+    });
+  }
+
+  /* ---------- 数据说明 ---------- */
+  /* 可比度徽标。分档只看数量级，不做精细切分：
+     ρ ≥ .50 指标确实随城市能级走，排名能拿去横比；
+     .30~.50 只能分出"贵一档/便宜一档"，具体名次没有意义；
+     < .30    与城市能级无关。食品类落在这里是**正常**的（可贸易商品），
+              不是数据坏了 —— 所以文案用中性词，不用"差""不可信"。 */
+  function rhoBadge(m){
+    const r = m.tierRho;
+    if (r === undefined || r === null) return "";
+    const s = S();
+    const [cls, label] = r >= 0.5 ? ["a", s.rhoA] : r >= 0.3 ? ["b", s.rhoB] : ["c", s.rhoC];
+    return `<span class="rho ${cls}" title="${s.rhoTitle(r.toFixed(2))}">${label}</span>`;
+  }
+
+  function buildDocs(){
+    const s = S();
+    document.getElementById("docsHead").innerHTML =
+      `<th>${s.thCat}</th><th>${s.thMetric}</th><th>${s.thPeriod}</th>`
+      + `<th>${s.thSource}</th><th>${s.thCaution}</th>`;
+
+    document.getElementById("docsBody").innerHTML = M.map(m => `
+      <tr>
+        <td class="c-cat">${catName(DATA.categories.find(c => c.key === m.category) || {})}</td>
+        <td class="c-nm">${mName(m)}${m.unit ? ` <span class="u">${unitOf(m)}</span>` : ""}${rhoBadge(m)}</td>
+        <td class="c-per">${isEn() ? m.periodLabelEn : m.periodLabel}</td>
+        <td class="c-src">${isEn() ? (m.sourceShortEn || m.sourceEn) : (m.sourceShort || m.source)}</td>
+        <td class="${m.caution ? "warn" : "c-src"}">${
+          (isEn() ? (m.cautionShortEn || m.cautionEn) : (m.cautionShort || m.caution)) || "—"}</td>
+      </tr>`).join("");
+
+    // 币种口径必须写明：中文看到的是折算值，英文看到的是原值
+    document.getElementById("docsFx").innerHTML = s.fxNote(FX);
+  }
+
+  /* ---------- 语言切换 ---------- */
+  function applyLang(){
+    state.lang = state.lang || "zh";
+    try { localStorage.setItem("ccd_lang", state.lang); } catch(e){}
+
+    document.documentElement.lang = isEn() ? "en" : "zh-CN";
+    document.title = S().docTitle;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const v = S()[el.dataset.i18n];
+      if (typeof v === "string") el.textContent = v;
+    });
+    // 带 id 的特例（内容较长或不适合用 data-i18n 属性承载）
+    document.getElementById("docsH2").textContent = S().docsTitle;
+    document.getElementById("docsP").textContent = S().docsIntro;
+    document.getElementById("btnDocsClose").textContent = S().close;
+    document.getElementById("rkFilter").placeholder = S().searchPh;
+    document.querySelectorAll("#langSw button").forEach(b =>
+      b.classList.toggle("on", b.dataset.lang === state.lang));
+    themeBtnLabel();
+
+    buildRail();
+    buildDocs();
+    if (state.metric) selectMetric(state.metric);   // 内部会刷新标题/图例/排名/地图
+    if (state.tab === "detail" && state.city) renderDetail();
+  }
+
+  /* ---------- 皮肤切换 ----------
+     换皮肤 = 换色阶 + 重画所有"把颜色烘进 PNG"的东西（地图标记、热力光斑）。
+     色阶是 JS 数组，CSS 变量够不到它，必须显式重绘；DOM 那部分（面板、文字、
+     底图滤镜）全部挂在 CSS 变量上，浏览器自己会跟。 */
+  function setTheme(t){
+    t = (t === "light") ? "light" : "dark";
+    if (t === state.theme) return;
+    state.theme = t;
+    document.documentElement.setAttribute("data-theme", t);
+    try { localStorage.setItem("ccd_theme", t); } catch(e){}
+    setRamp(t);
+    themeBtnLabel();
+
+    if (!state.metric) return;
+    /* selectMetric 顺带把排名折回首屏，换皮肤不该有这个副作用：
+       记下已展开的行数，重绘后再还原。 */
+    const keep = rankShown;
+    selectMetric(state.metric);
+    if (keep > RANK_PAGE){ rankShown = keep; renderRank(); }
+  }
+
+  /* 图标自己就是状态（月相 / 太阳），这里只更新无障碍文案与 tooltip。 */
+  function themeBtnLabel(){
+    const b = document.getElementById("themeSw");
+    if (!b) return;
+    const next = isLight() ? S().themeDark : S().themeLight;
+    b.title = isEn() ? `Switch to ${String(next).toLowerCase()} skin`
+                     : `切换到${next}皮肤`;
+    b.setAttribute("aria-label", b.title);
+  }
+
+  /* ---------- 启动 ---------- */
+  function boot(){
+    document.getElementById("hCities").textContent = DATA.meta.cityCount;
+    document.getElementById("hMetrics").textContent = DATA.meta.metricCount;
+    document.getElementById("hDate").textContent = DATA.meta.generated.slice(0,10);
+
+    // 语言切换：切完重刷全部视图（含地图标记的 PNG 文字，那是画进 canvas 的）
+    document.querySelectorAll("#langSw button").forEach(b =>
+      b.addEventListener("click", () => {
+        if (b.dataset.lang === state.lang) return;
+        state.lang = b.dataset.lang;
+        applyLang();
+      }));
+
+    // 皮肤切换：色阶与 canvas 标记都要重画，DOM 部分由 CSS 变量自动跟
+    document.getElementById("themeSw").addEventListener("click", () =>
+      setTheme(isLight() ? "dark" : "light"));
+
+    setRamp(state.theme);     // 首帧用的就是用户在 localStorage 里选的那套
+    applyLang();          // 填静态文案 + 建左栏 + 建数据说明表
+
+    document.getElementById("btnDocs").addEventListener("click", () =>
+      document.getElementById("docsModal").classList.add("show"));
+    document.getElementById("btnDocsClose").addEventListener("click", () =>
+      document.getElementById("docsModal").classList.remove("show"));
+    document.getElementById("docsModal").addEventListener("click", e => {
+      if (e.target.id === "docsModal") e.currentTarget.classList.remove("show");
+    });
+    document.querySelectorAll(".tab").forEach(b =>
+      b.addEventListener("click", () => setTab(b.dataset.tab)));
+
+    // 城市搜索：337 城靠滚动找太费劲
+    const rf = document.getElementById("rkFilter");
+    let rkTimer = 0;
+    rf.addEventListener("input", () => {
+      clearTimeout(rkTimer);
+      rkTimer = setTimeout(renderRank, 120);
+    });
+    rf.addEventListener("keydown", e => {
+      if (e.key === "Escape"){ rf.value = ""; renderRank(); }
+    });
+
+    // 默认指标：取覆盖城市最多的那个。20 城时代写死房租，但房租只有 19 城
+    // 有数据（Numbeo 快照），337 城下会让地图只剩几个点、看起来像坏了。
+    const best = M.reduce((a, b) => ((b.cities || 0) > (a.cities || 0) ? b : a), M[0]);
+    selectMetric(best.code);
+
+    initMap();
+  }
+
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+</body>
+</html>

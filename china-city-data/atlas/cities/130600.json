@@ -1,0 +1,58 @@
+{
+  "city_code": "130600",
+  "city": "保定",
+  "province": "河北省",
+  "tier": "二线",
+  "status": "probing",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": null,
+  "items": {},
+  "evidence": [],
+  "attempts": [
+    {
+      "date": "2026-10-18",
+      "source": "市统计年鉴",
+      "url": "https://baoding.gov.cn/content-2025-539795.html",
+      "result": "《保定统计年鉴2025》11-1「居民人均收支情况」只有 6 行：全市/城镇/农村人均可支配收入与人均消费支出总数（2024 全市消费 24113），无八类分项；年鉴全文「全体居民」出现 0 次"
+    }
+  ],
+  "blockers": [
+    "年鉴 11-1 只给三项收入+三项消费总数"
+  ],
+  "next_action": "查保定调查队是否有全体居民八类专题",
+  "created_at": "2026-10-18T16:12:17+08:00",
+  "updated_at": "2026-10-18T20:38:33+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "yearbook": {
+      "state": "tried_empty",
+      "note": "年鉴2025 PDF 全文「全体居民」0 次；11-1 仅 6 行总数（全市/城镇/农村 × 收入与消费）",
+      "url": "https://baoding.gov.cn/content-2025-539795.html"
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

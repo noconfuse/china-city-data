@@ -1,0 +1,76 @@
+{
+  "city_code": "510100",
+  "city": "成都",
+  "province": "四川省",
+  "tier": "新一线",
+  "status": "probing",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": null,
+  "items": {},
+  "evidence": [],
+  "attempts": [
+    {
+      "date": "2026-10-18",
+      "source": "市统计公报",
+      "url": "https://www.chengdu.gov.cn/gkml/uploadfiles/1607625235320909855/14939263714648391682025年成都市国民经济和社会发展统计公报.pdf",
+      "result": "2025 年公报只给全体居民人均可支配收入 54363，消费支出仅分城乡（城镇 37100 / 农村 23933），**全体居民消费支出总数本身未发布**，更无八类。成都调查队有分季度八类，但季度累计不能冒充年度"
+    },
+    {
+      "date": "2026-10-18",
+      "source": "市统计年鉴PDF",
+      "url": "https://cdstats.chengdu.gov.cn/cdstjj/c181531/2025-12/31/db74e2d3be5d4814b9bd78761ecb5d35/files/95fdcb1360574e13998e013999acbd2d.pdf",
+      "result": "《成都统计年鉴2025》全文「全体居民」0次；第7篇人民生活仅有历年城镇居民家庭/农村居民家庭两套表"
+    },
+    {
+      "date": "2026-10-18",
+      "source": "市统计公报",
+      "url": "https://www.chengdu.gov.cn/gkml/uploadfiles/1607625235320909855/14939263714648391682025年成都市国民经济和社会发展统计公报.pdf",
+      "result": "2025公报：全体居民可支配收入54363有，但消费支出只给城镇37100、农村23933，无全体居民总数、无八类"
+    },
+    {
+      "date": "2026-10-18",
+      "source": "市统计年鉴（城镇口径）",
+      "url": "https://cdstats.chengdu.gov.cn/cdstjj/c181531/2025-12/31/db74e2d3be5d4814b9bd78761ecb5d35/files/95fdcb1360574e13998e013999acbd2d.pdf",
+      "result": "已收城镇口径：表7-4 2024年 城镇居民人均消费性支出35233.70，八项和=35233.69 差0.01（10942.58/2189.19/8212.36/1898.21/4532.07/3647.95/2717.35/1093.98）"
+    }
+  ],
+  "blockers": [
+    "全体居民消费支出未发布"
+  ],
+  "next_action": "城镇口径已收（2024）；全体居民待《2026年鉴》",
+  "created_at": "2026-10-18T16:12:20+08:00",
+  "updated_at": "2026-10-18T22:43:44+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "tried_empty",
+      "note": "公报只给城镇/农村消费支出",
+      "url": ""
+    },
+    "yearbook": {
+      "state": "tried_empty",
+      "note": "年鉴第7篇只有城镇/农村两套",
+      "url": ""
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "city_code": "330700",
+  "city": "金华",
+  "province": "浙江省",
+  "tier": "二线",
+  "status": "verified",
+  "period": "2024-12",
+  "scope": "城镇常住居民",
+  "total": 51790.0,
+  "items": {
+    "food": 12134.0,
+    "clothing": 3296.0,
+    "housing": 11727.0,
+    "household": 3463.0,
+    "transport": 8920.0,
+    "edu_culture": 6020.0,
+    "health": 4792.0,
+    "other": 1438.0
+  },
+  "evidence": [
+    {
+      "kind": "db_backfill",
+      "url": "",
+      "file": "",
+      "label": "城镇口径八类（省年鉴分市表）",
+      "finding": "《浙江统计年鉴2025》表17-24「各市城镇居民人均消费支出情况（2024年）」金华市行；八项和 51790 vs 总支出 51790（1.00000）；电子版 tjj.zj.gov.cn/col/col1525563/art/2025/art_7953091e51dd43d295acd67166b78d55.html → cn/html/17-24 各市城镇居民人均消费支出情况（2024年）.html",
+      "checked_at": "2026-10-19T02:41:16+08:00"
+    }
+  ],
+  "attempts": [
+    {
+      "date": "2026-10-18",
+      "source": "市统计公报",
+      "url": "",
+      "result": "公报表6「居民人均收支主要指标」仅收入四项与消费支出总数47172；正文「八大类消费支出全面增长」只给增速，无绝对值，不可反推"
+    },
+    {
+      "date": "2026-10-18",
+      "source": "市统计公报",
+      "url": "",
+      "result": "公报表6 仅收入四项与消费支出总数47172；正文「八大类消费支出全面增长」只给增速，无绝对值，不可反推"
+    }
+  ],
+  "blockers": [
+    "公报只给总数与增速",
+    "公报只给总数与增速"
+  ],
+  "next_action": "全体居民口径仍未确认：本市年鉴/公报只发城镇·农村分列，暂无全体居民八类",
+  "created_at": "2026-10-18T16:12:18+08:00",
+  "updated_at": "2026-10-19T02:41:16+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "tried_empty",
+      "note": "2025公报表6 只有收入四项+消费支出总数47172；正文提「八大类全面增长」只给增速不给数值",
+      "url": "http://tjj.jinhua.gov.cn/col/col1229317895/art/2026/art_7bf4836ea4b5443f806fb6046a1cb616.html"
+    },
+    "yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

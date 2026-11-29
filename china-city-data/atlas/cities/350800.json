@@ -1,0 +1,76 @@
+{
+  "city_code": "350800",
+  "city": "龙岩",
+  "province": "福建省",
+  "tier": "四线",
+  "status": "verified",
+  "period": "2022-12",
+  "scope": "全体居民",
+  "total": 26857.0,
+  "items": {
+    "food": 9608,
+    "clothing": 1323,
+    "housing": 6112,
+    "household": 1406,
+    "transport": 3153,
+    "edu_culture": 3103,
+    "health": 1584,
+    "other": 568
+  },
+  "evidence": [
+    {
+      "kind": "db_backfill",
+      "url": "",
+      "file": "",
+      "label": "城镇口径八类（省年鉴分市表）",
+      "finding": "《福建统计年鉴2025》表6-13「设区市城镇居民人均生活消费支出(2024年)」龙岩行 tjj.fujian.gov.cn/tongjinianjian/dz2025/zk/ → html/06-13.jpg；macOS Vision OCR（原图放大 2 倍、归一化坐标按 y 容差 0.012 聚类成行）与人工读图逐格一致；八项和 33515 vs 总支出 33514（1.00003）；同期收入见表6-12「设区市城镇居民人均可支配收入(2024年)」html/06-12.jpg",
+      "checked_at": "2026-10-19T02:41:41+08:00"
+    },
+    {
+      "kind": "official_all_residents",
+      "url": "https://lytjj.longyan.gov.cn/tjnj/2025/cn/html/0502.htm",
+      "file": "",
+      "label": "《龙岩统计年鉴2025》表5-2「全体居民生活收支情况(2012-2024年)」",
+      "finding": "表名明确「全体居民」；2024年八项和=26857=总支出；收入四项=39307=可支配收入，全部吻合；与2024公报总数互证",
+      "checked_at": "2026-11-22T09:55:01+08:00"
+    }
+  ],
+  "attempts": [],
+  "blockers": [],
+  "next_action": "全体居民八类已确认",
+  "created_at": "2026-10-18T16:12:18+08:00",
+  "updated_at": "2026-11-22T09:55:01+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  },
+  "disposable_income": 35385.0
+}

@@ -1,0 +1,35 @@
+{
+  "city_code": "440300",
+  "city": "深圳",
+  "province": "广东省",
+  "tier": "一线",
+  "status": "verified",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": 53548.0,
+  "items": {
+    "clothing": 2201.55,
+    "edu_culture": 6134.44,
+    "food": 15619.91,
+    "health": 2601.85,
+    "household": 2808.79,
+    "housing": 13210.39,
+    "other": 2305.76,
+    "transport": 8665.66
+  },
+  "evidence": [
+    {
+      "kind": "db_backfill",
+      "url": "",
+      "file": "",
+      "label": "库内既有数据回填",
+      "finding": "《深圳市2025年国民经济和社会发展统计公报》图2 sz.gov.cn/attachment/1/1723/1723320/12848626.pdf",
+      "checked_at": "2026-10-18T16:12:19+08:00"
+    }
+  ],
+  "attempts": [],
+  "blockers": [],
+  "next_action": "",
+  "created_at": "2026-10-18T16:12:19+08:00",
+  "updated_at": "2026-10-18T16:12:19+08:00"
+}

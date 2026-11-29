@@ -1,0 +1,59 @@
+{
+  "city_code": "370400",
+  "city": "枣庄",
+  "province": "山东省",
+  "tier": "四线",
+  "status": "verified",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": 21116.0,
+  "items": {
+    "clothing": 1571.0,
+    "edu_culture": 2541.0,
+    "food": 6330.0,
+    "health": 1435.0,
+    "household": 1613.0,
+    "housing": 4216.0,
+    "other": 463.0,
+    "transport": 2947.0
+  },
+  "evidence": [
+    {
+      "kind": "db_backfill",
+      "url": "",
+      "file": "",
+      "label": "库内既有数据回填",
+      "finding": "枣庄市人民政府《枣庄概况·经济社会发展》表3 2025年全市居民人均收入、消费支出情况 zaozhuang.gov.cn/zjzz/zzgk/jjhshfz",
+      "checked_at": "2026-10-18T16:12:19+08:00"
+    },
+    {
+      "kind": "yearbook_scan_ocr",
+      "url": "http://tjj.shandong.gov.cn/tjnj/nj2025/zk/html/10-18.jpg",
+      "file": "atlas/evidence/_sd/sd-tjnj2025-10-18.jpg",
+      "label": "《山东统计年鉴2025》表10-18 各市全体居民人均收支情况（2024年）",
+      "finding": "全体居民列完整八类，八项和 20244 vs 消费支出 20245；macOS Vision OCR，tesseract 对照更差（6/5 混淆），已用恒等式确认 Vision 正确",
+      "checked_at": "2026-10-18T16:26:21+08:00"
+    }
+  ],
+  "attempts": [],
+  "blockers": [],
+  "next_action": "",
+  "created_at": "2026-10-18T16:12:19+08:00",
+  "updated_at": "2026-10-18T16:26:21+08:00",
+  "periods": {
+    "2024-12": {
+      "total": 20245,
+      "items": {
+        "food": 6074,
+        "clothing": 1530,
+        "housing": 4104,
+        "household": 1554,
+        "transport": 2791,
+        "edu_culture": 2414,
+        "health": 1358,
+        "other": 419
+      },
+      "source": "province_yearbook"
+    }
+  }
+}

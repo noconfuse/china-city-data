@@ -1,0 +1,67 @@
+{
+  "city_code": "330900",
+  "city": "舟山",
+  "province": "浙江省",
+  "tier": "四线",
+  "status": "verified",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": 48659.0,
+  "items": {
+    "food": 14151,
+    "clothing": 3842,
+    "housing": 11224,
+    "household": 2510,
+    "transport": 5530,
+    "edu_culture": 5573,
+    "health": 3473,
+    "other": 2357
+  },
+  "evidence": [
+    {
+      "kind": "db_backfill",
+      "url": "",
+      "file": "",
+      "label": "城镇口径（第二套）已收",
+      "finding": "《浙江统计年鉴2025》表17-24「各市城镇居民人均消费支出情况（2024年）」舟山市行；八项和 50635 vs 总支出 50635（1.00000）；电子版 tjj.zj.gov.cn/col/col1525563/art/2025/art_7953091e51dd43d295acd67166b78d55.html → cn/html/17-24 各市城镇居民人均消费支出情况（2024年）.html",
+      "checked_at": "2026-10-19T02:41:20+08:00"
+    }
+  ],
+  "attempts": [],
+  "blockers": [],
+  "next_action": "查 2025 年市统计公报 / 统计年鉴 / 调查总队，确认是否发布全体居民八大类",
+  "created_at": "2026-10-18T16:12:18+08:00",
+  "updated_at": "2026-10-19T02:41:20+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "tried_ok",
+      "note": "调查队「十四五」时期消费支出分析 表2 给 2020-2025 六整年全体居民八类，收 2025 期；八项和48660 vs 总支出48659",
+      "url": "https://zjzd.stats.gov.cn/gjtjjzsdcd/dcxx/dcfx/art/2026/art_36308d12f8064fc09ee77b8e757937e7.html"
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

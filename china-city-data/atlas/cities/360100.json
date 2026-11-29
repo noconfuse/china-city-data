@@ -1,0 +1,76 @@
+{
+  "city_code": "360100",
+  "city": "南昌",
+  "province": "江西省",
+  "tier": "二线",
+  "status": "verified",
+  "period": "2024-12",
+  "scope": "城镇常住居民",
+  "total": 36361.0,
+  "items": {
+    "food": 10668.0,
+    "clothing": 1818.0,
+    "housing": 8987.0,
+    "household": 1981.0,
+    "transport": 4677.0,
+    "edu_culture": 4572.0,
+    "health": 2562.0,
+    "other": 1096.0
+  },
+  "evidence": [
+    {
+      "kind": "db_backfill",
+      "url": "",
+      "file": "",
+      "label": "城镇口径八类（市年鉴）",
+      "finding": "《南昌统计年鉴2025》表5-6「城镇住户平均每人每年消费支出及构成」2024 年列；八项和 36361 与消费支出 36361 完全相等；收入取表5-1「主要年份全市居民家庭生活基本情况」2024 年列 57294（该表 2023/2024 消费支出 34580/36361 与表5-6 完全一致，两表互证对齐无误）。电子版 tjj.nc.gov.cn/ncstjj/nj/2025/mobile/index.html，全文在 mobile/javascript/search_config.js 的 textForPages[70]/[75]",
+      "checked_at": "2026-10-19T10:09:59+08:00"
+    }
+  ],
+  "attempts": [
+    {
+      "date": "2026-10-18",
+      "source": "市统计年鉴",
+      "url": "",
+      "result": "年鉴第五篇「人民生活」按城镇/农村分列：5-6 城镇住户平均每人每年消费支出及构成、5-13 农村居民生活消费支出及构成；5-1 主要年份全市居民家庭生活基本情况仅为收支总量表"
+    }
+  ],
+  "blockers": [
+    "年鉴人民生活篇城乡分列；在线版正文为图片"
+  ],
+  "next_action": "全体居民口径仍未确认：本市年鉴/公报只发城镇·农村分列",
+  "created_at": "2026-10-18T16:12:18+08:00",
+  "updated_at": "2026-10-19T10:09:59+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "yearbook": {
+      "state": "tried_empty",
+      "note": "《南昌统计年鉴2025》第五篇人民生活：5-4 城市居民收支构成、5-6 城镇住户消费支出及构成、5-13 农村居民生活消费支出及构成，无全体居民表；在线版为图片电子书（名编辑），正文需 OCR",
+      "url": "https://tjj.nc.gov.cn/ncstjj/nj/2025/mobile/index.html"
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

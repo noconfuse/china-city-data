@@ -1,0 +1,67 @@
+{
+  "city_code": "330800",
+  "city": "衢州",
+  "province": "浙江省",
+  "tier": "三线",
+  "status": "verified",
+  "period": "2024-12",
+  "scope": "城镇常住居民",
+  "total": 37918.0,
+  "items": {
+    "food": 9140.0,
+    "clothing": 2239.0,
+    "housing": 9742.0,
+    "household": 2335.0,
+    "transport": 4919.0,
+    "edu_culture": 5897.0,
+    "health": 2607.0,
+    "other": 1039.0
+  },
+  "evidence": [
+    {
+      "kind": "db_backfill",
+      "url": "",
+      "file": "",
+      "label": "城镇口径八类（省年鉴分市表）",
+      "finding": "《浙江统计年鉴2025》表17-24「各市城镇居民人均消费支出情况（2024年）」衢州市行；八项和 37918 vs 总支出 37918（1.00000）；电子版 tjj.zj.gov.cn/col/col1525563/art/2025/art_7953091e51dd43d295acd67166b78d55.html → cn/html/17-24 各市城镇居民人均消费支出情况（2024年）.html",
+      "checked_at": "2026-10-19T02:41:18+08:00"
+    }
+  ],
+  "attempts": [],
+  "blockers": [],
+  "next_action": "全体居民口径仍未确认：本市年鉴/公报只发城镇·农村分列，暂无全体居民八类",
+  "created_at": "2026-10-18T16:12:18+08:00",
+  "updated_at": "2026-10-19T02:41:18+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "tried_empty",
+      "note": "2025公报只给全体居民消费支出总数32938，八类无",
+      "url": "http://tjj.qz.gov.cn/col/col1512010/art/2026/art_78a8059f27f64655a18c5a21ca098fad.html"
+    },
+    "yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "tried_empty",
+      "note": "衢州调查队「调查分析」栏目仅7篇，无居民消费支出专题",
+      "url": "https://zjzd.stats.gov.cn/gjtjjqzdcd/"
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

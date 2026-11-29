@@ -1,0 +1,75 @@
+{
+  "city_code": "350500",
+  "city": "泉州",
+  "province": "福建省",
+  "tier": "二线",
+  "status": "verified",
+  "period": "2024-12",
+  "scope": "全体居民",
+  "total": 33723.0,
+  "items": {
+    "food": 11001,
+    "clothing": 2034,
+    "housing": 7958,
+    "household": 2039,
+    "transport": 4335,
+    "edu_culture": 3489,
+    "health": 1718,
+    "other": 1149
+  },
+  "evidence": [
+    {
+      "kind": "yearbook",
+      "url": "https://tjj.quanzhou.gov.cn/tsys/UpLoadFiles/43sjfb/129ndsj/qztjnj2025/cn/html/0407_4-7.html",
+      "file": "atlas/evidence/350500/qz_47.html",
+      "label": "泉州统计年鉴2025 表4-7 全体居民人均收支情况",
+      "finding": "表头直接写「全体居民」，列 2024/2023 两年。八项和 33723 = 生活消费支出 33723，完全相等。收 2024 期",
+      "checked_at": "2026-10-18T19:48:26+08:00"
+    },
+    {
+      "kind": "db_backfill",
+      "url": "",
+      "file": "",
+      "label": "城镇口径（第二套）已收",
+      "finding": "《福建统计年鉴2025》表6-13「设区市城镇居民人均生活消费支出(2024年)」泉州行 tjj.fujian.gov.cn/tongjinianjian/dz2025/zk/ → html/06-13.jpg；macOS Vision OCR（原图放大 2 倍、归一化坐标按 y 容差 0.012 聚类成行）与人工读图逐格一致；八项和 39415 vs 总支出 39415（1.00000）；同期收入见表6-12「设区市城镇居民人均可支配收入(2024年)」html/06-12.jpg",
+      "checked_at": "2026-10-19T02:41:34+08:00"
+    }
+  ],
+  "attempts": [],
+  "blockers": [],
+  "next_action": "等《泉州统计年鉴2026》补 2025 期",
+  "created_at": "2026-10-18T16:12:18+08:00",
+  "updated_at": "2026-10-19T02:41:34+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "yearbook": {
+      "state": "tried_ok",
+      "note": "年鉴2025 表4-7「全体居民人均收支情况」HTML 表，二年列，八类齐全",
+      "url": "https://tjj.quanzhou.gov.cn/tsys/UpLoadFiles/43sjfb/129ndsj/qztjnj2025/cn/html/0407_4-7.html"
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

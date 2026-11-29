@@ -1,0 +1,35 @@
+{
+  "city_code": "610100",
+  "city": "西安",
+  "province": "陕西省",
+  "tier": "新一线",
+  "status": "verified",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": 29735.0,
+  "items": {
+    "clothing": 1498.0,
+    "edu_culture": 3746.8,
+    "food": 7585.7,
+    "health": 3485.6,
+    "household": 1876.4,
+    "housing": 6921.3,
+    "other": 932.7,
+    "transport": 3688.4
+  },
+  "evidence": [
+    {
+      "kind": "db_backfill",
+      "url": "",
+      "file": "",
+      "label": "库内既有数据回填",
+      "finding": "《西安市2025年国民经济和社会发展统计公报》图6 全市居民人均生活消费支出及其构成 tjj.xa.gov.cn/web_files/tjj/file/2026/05/15/202605151000219859531.pdf",
+      "checked_at": "2026-10-18T16:12:21+08:00"
+    }
+  ],
+  "attempts": [],
+  "blockers": [],
+  "next_action": "",
+  "created_at": "2026-10-18T16:12:21+08:00",
+  "updated_at": "2026-10-18T16:12:21+08:00"
+}

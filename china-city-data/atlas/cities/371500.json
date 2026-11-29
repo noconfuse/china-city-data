@@ -1,0 +1,59 @@
+{
+  "city_code": "371500",
+  "city": "聊城",
+  "province": "山东省",
+  "tier": "三线",
+  "status": "verified",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": 18293.0,
+  "items": {
+    "clothing": 1245.0,
+    "edu_culture": 2699.0,
+    "food": 5451.0,
+    "health": 1751.0,
+    "household": 952.0,
+    "housing": 3563.0,
+    "other": 371.0,
+    "transport": 2260.0
+  },
+  "evidence": [
+    {
+      "kind": "db_backfill",
+      "url": "",
+      "file": "",
+      "label": "库内既有数据回填",
+      "finding": "《2025年聊城市国民经济和社会发展统计公报》表4 2025年全市居民人均收入、消费支出情况 tjj.liaocheng.gov.cn/resources/public/20260327/69c636ca306812a92d8eb574.pdf",
+      "checked_at": "2026-10-18T16:12:19+08:00"
+    },
+    {
+      "kind": "yearbook_scan_ocr",
+      "url": "http://tjj.shandong.gov.cn/tjnj/nj2025/zk/html/10-18.jpg",
+      "file": "atlas/evidence/_sd/sd-tjnj2025-10-18.jpg",
+      "label": "《山东统计年鉴2025》表10-18 各市全体居民人均收支情况（2024年）",
+      "finding": "全体居民列完整八类，八项和 17645 vs 消费支出 17645；macOS Vision OCR，tesseract 对照更差（6/5 混淆），已用恒等式确认 Vision 正确",
+      "checked_at": "2026-10-18T16:26:22+08:00"
+    }
+  ],
+  "attempts": [],
+  "blockers": [],
+  "next_action": "",
+  "created_at": "2026-10-18T16:12:19+08:00",
+  "updated_at": "2026-10-18T16:26:22+08:00",
+  "periods": {
+    "2024-12": {
+      "total": 17645,
+      "items": {
+        "food": 5245,
+        "clothing": 1216,
+        "housing": 3480,
+        "household": 912,
+        "transport": 2168,
+        "edu_culture": 2578,
+        "health": 1691,
+        "other": 355
+      },
+      "source": "province_yearbook"
+    }
+  }
+}

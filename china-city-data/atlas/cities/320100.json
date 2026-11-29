@@ -1,0 +1,35 @@
+{
+  "city_code": "320100",
+  "city": "南京",
+  "province": "江苏省",
+  "tier": "新一线",
+  "status": "verified",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": 46040.0,
+  "items": {
+    "clothing": 2663.0,
+    "edu_culture": 7052.0,
+    "food": 11767.0,
+    "health": 3164.0,
+    "household": 2781.0,
+    "housing": 10415.0,
+    "other": 1656.0,
+    "transport": 6542.0
+  },
+  "evidence": [
+    {
+      "kind": "db_backfill",
+      "url": "",
+      "file": "",
+      "label": "库内既有数据回填",
+      "finding": "《南京市2025年国民经济和社会发展统计公报》表3 居民人均消费支出构成情况 tjj.nanjing.gov.cn/bmfw/njsj/202604/t20260403_5818444.html",
+      "checked_at": "2026-10-18T16:12:18+08:00"
+    }
+  ],
+  "attempts": [],
+  "blockers": [],
+  "next_action": "",
+  "created_at": "2026-10-18T16:12:18+08:00",
+  "updated_at": "2026-10-18T16:12:18+08:00"
+}

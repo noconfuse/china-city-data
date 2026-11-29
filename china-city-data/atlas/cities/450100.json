@@ -1,0 +1,67 @@
+{
+  "city_code": "450100",
+  "city": "南宁",
+  "province": "广西壮族自治区",
+  "tier": "二线",
+  "status": "verified",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": 23858.0,
+  "items": {
+    "food": 7314,
+    "clothing": 1041,
+    "housing": 5502,
+    "household": 1248,
+    "transport": 2944,
+    "edu_culture": 2884,
+    "health": 2465,
+    "other": 460
+  },
+  "evidence": [
+    {
+      "kind": "survey_team",
+      "url": "https://www.crei.cn/file/br.aspx?id=20260202152952",
+      "file": "",
+      "label": "国统局南宁调查队 2025 居民收入和消费支出情况（转载）",
+      "finding": "调查队发布稿给全体居民八类支出+占比，八项和 23858 = 消费支出 23858 完全相等。市公报只有总数 23858。收 2025 期",
+      "checked_at": "2026-10-18T20:33:34+08:00"
+    }
+  ],
+  "attempts": [],
+  "blockers": [],
+  "next_action": "等 2026 期",
+  "created_at": "2026-10-18T16:12:20+08:00",
+  "updated_at": "2026-10-18T20:34:29+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "tried_empty",
+      "note": "2025公报只给全体居民总数 23858 与城乡两值，无分项",
+      "url": "https://szb.nanning.gov.cn/xxgk/fdzdgknr/tjzl/t6646548.html"
+    },
+    "yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "tried_ok",
+      "note": "调查队「2025年南宁市居民收入和消费支出情况」含八类，八项和=总数",
+      "url": "https://www.crei.cn/file/br.aspx?id=20260202152952"
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

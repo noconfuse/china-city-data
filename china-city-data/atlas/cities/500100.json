@@ -1,0 +1,75 @@
+{
+  "city_code": "500100",
+  "city": "重庆",
+  "province": "重庆市",
+  "tier": "新一线",
+  "status": "verified",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": 28046.0,
+  "items": {
+    "food": 8707,
+    "clothing": 1654,
+    "housing": 5283,
+    "household": 1803,
+    "transport": 4008,
+    "edu_culture": 3305,
+    "health": 2578,
+    "other": 708
+  },
+  "evidence": [
+    {
+      "kind": "bulletin_table",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/jdsj_55474/202602/P020260206340697132366.pdf",
+      "file": "",
+      "label": "重庆市统计局 2025年12月综合月度数据 人民生活-全体居民收支",
+      "finding": "月报固定表「全体居民收支 1-12月」直接列八类，八项和 28046 = 消费支出 28046 完全相等，与市公报总数一致。收 2025 期",
+      "checked_at": "2026-10-18T20:35:01+08:00"
+    },
+    {
+      "kind": "db_backfill",
+      "url": "",
+      "file": "",
+      "label": "城镇口径（第二套）已收",
+      "finding": "《重庆统计年鉴2025》表7-12「城镇常住居民人均消费支出情况(2023—2024年)」2024 年列；八项和 32360 与消费支出 32360 完全相等；收入取表7-11「城镇常住居民人均可支配收入与现金可支配收入情况」49778。电子版 tjj.cq.gov.cn/cslm/tjsjzl/202603/P020260330529346889373.pdf 第 168-169 页",
+      "checked_at": "2026-10-19T10:09:59+08:00"
+    }
+  ],
+  "attempts": [],
+  "blockers": [],
+  "next_action": "等 2026 年 12 月月报",
+  "created_at": "2026-10-18T16:12:20+08:00",
+  "updated_at": "2026-10-19T10:09:59+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "tried_empty",
+      "note": "2025公报只给全体居民总数 28046 与城乡两值，无八类",
+      "url": ""
+    },
+    "yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "tried_ok",
+      "note": "统计局「综合月度数据」12 月期固定表含全体居民八类（1-12月即全年）",
+      "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/jdsj_55474/202602/P020260206340697132366.pdf"
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

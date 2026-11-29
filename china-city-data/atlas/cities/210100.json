@@ -1,0 +1,64 @@
+{
+  "city_code": "210100",
+  "city": "沈阳",
+  "province": "辽宁省",
+  "tier": "二线",
+  "status": "probing",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": null,
+  "items": {},
+  "evidence": [],
+  "attempts": [
+    {
+      "date": "2026-10-18",
+      "source": "市统计年鉴+公报",
+      "url": "",
+      "result": "公报表5 与年鉴 11-1/11-5 都是城镇/农村分列口径，沈阳住户调查体系仍按城乡两套发布，未见全体居民八类"
+    },
+    {
+      "date": "2026-10-18",
+      "source": "市统计年鉴（城镇口径）",
+      "url": "https://tjj.shenyang.gov.cn/sjfb/ndsj/202512/P020260119354584380580.pdf",
+      "result": "已收城镇口径：表11-2 2024年 城镇居民人均消费支出42829，八项和=42829 完全吻合（13323/3320/6648/2912/7164/4297/2860/2305），与表11-1「城镇居民人均主要收支指标」2024年列互证一致；年鉴人民生活篇仅城镇/农村两套，全体居民0次"
+    }
+  ],
+  "blockers": [
+    "公报与年鉴均城乡分列，禁止加权合成"
+  ],
+  "next_action": "城镇口径已收（2024）；全体居民待新来源",
+  "created_at": "2026-10-18T16:12:17+08:00",
+  "updated_at": "2026-10-18T23:21:34+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "tried_empty",
+      "note": "2025公报「表5 城乡居民人均可支配收入和生活消费支出」只列城镇/农村两栏，无全体居民",
+      "url": "https://tjj.shenyang.gov.cn/sjfb/tjgb/202605/P020260519396879810015.pdf"
+    },
+    "yearbook": {
+      "state": "tried_empty",
+      "note": "年鉴生活篇 11-1 城镇住户/11-5 农村住户 均为城乡分列，无全体居民",
+      "url": "https://tjj.shenyang.gov.cn/sjfb/ndsj/202412/P020250707413720286038.pdf"
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

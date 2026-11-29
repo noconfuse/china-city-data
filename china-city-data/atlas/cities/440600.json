@@ -1,0 +1,75 @@
+{
+  "city_code": "440600",
+  "city": "佛山",
+  "province": "广东省",
+  "tier": "新一线",
+  "status": "verified",
+  "period": "2024-12",
+  "scope": "全体居民",
+  "total": 44345.0,
+  "items": {
+    "food": 13934,
+    "clothing": 1448,
+    "housing": 11461,
+    "household": 2301,
+    "transport": 6802,
+    "edu_culture": 4884,
+    "health": 2421,
+    "other": 1094
+  },
+  "evidence": [
+    {
+      "kind": "yearbook",
+      "url": "https://www.foshan.gov.cn/attachment/0/608/608952/7128277.zip",
+      "file": "",
+      "label": "佛山统计年鉴2025 表12-2 全体居民家庭基本情况（Excel 整包）",
+      "finding": "年鉴页面直接挂 Excel 整包 zip（112 个 xlsx/xls，文件名 GBK 编码需转码）。12-2 给 2020-2024 五年全体居民八类，八项和 44345 = 消费支出 44345 完全相等。收 2024 期",
+      "checked_at": "2026-10-18T20:35:01+08:00"
+    },
+    {
+      "kind": "db_backfill",
+      "url": "",
+      "file": "",
+      "label": "城镇口径（第二套）已收",
+      "finding": "《佛山统计年鉴2025》第二部分 统计资料 第12章 人民生活 表12-3「城镇居民家庭基本情况（2020-2024年）」2024 年列（xlsx 原表，未做任何换算）；八项和 45086 与居民人均生活消费支出 45085 差 1 元（0.00002%），属原文舍入；可支配收入 70088 同表。电子版 www.foshan.gov.cn/gzjg/stjj/ → attachment/0/608/608952/7128277.zip（整包 zip，按章分 .xls/.xlsx，文件名 GBK）",
+      "checked_at": "2026-10-19T10:10:00+08:00"
+    }
+  ],
+  "attempts": [],
+  "blockers": [],
+  "next_action": "等《佛山统计年鉴2026》补 2025 期",
+  "created_at": "2026-10-18T16:12:19+08:00",
+  "updated_at": "2026-10-19T10:10:00+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "yearbook": {
+      "state": "tried_ok",
+      "note": "年鉴2025 Excel 整包 zip，表12-2 直接给全体居民八类（2020-2024 五年）",
+      "url": "https://www.foshan.gov.cn/attachment/0/608/608952/7128277.zip"
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

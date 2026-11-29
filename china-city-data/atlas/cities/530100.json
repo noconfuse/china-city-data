@@ -1,0 +1,64 @@
+{
+  "city_code": "530100",
+  "city": "昆明",
+  "province": "云南省",
+  "tier": "二线",
+  "status": "probing",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": null,
+  "items": {},
+  "evidence": [],
+  "attempts": [
+    {
+      "date": "2026-10-18",
+      "source": "市统计公报",
+      "url": "https://tjj.km.gov.cn/c/2026-05-21/5083485.shtml",
+      "result": "公报人民生活段只有可支配收入与消费支出总数（38296），无分项；昆明调查队发布稿同样只给总数"
+    },
+    {
+      "date": "2026-10-18",
+      "source": "市统计年鉴（城镇口径）",
+      "url": "https://tjj.km.gov.cn/2024tjnj/",
+      "result": "已收城镇口径：光盘版HTML 表8-1「居民收支情况(2023年)」城镇居民列 42764，八项和=42765 差1元（12476/2822/8292/2747/4936/5619/4187/1686）；表名不带口径、列头才是城镇/农村两列；最新在线年鉴为2024卷（2023数据）"
+    }
+  ],
+  "blockers": [
+    "公报与调查队发布稿均只给总数"
+  ],
+  "next_action": "城镇口径已收（2023）；2024/2025 年鉴尚未上线",
+  "created_at": "2026-10-18T16:12:20+08:00",
+  "updated_at": "2026-10-18T23:21:59+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "tried_empty",
+      "note": "2025公报「全年居民人均消费支出38296元」仅总数，无八类",
+      "url": "https://tjj.km.gov.cn/c/2026-05-21/5083485.shtml"
+    },
+    "yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

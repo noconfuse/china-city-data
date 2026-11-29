@@ -1,0 +1,67 @@
+{
+  "city_code": "320600",
+  "city": "南通",
+  "province": "江苏省",
+  "tier": "二线",
+  "status": "verified",
+  "period": "2024-12",
+  "scope": "全体居民",
+  "total": 34363.0,
+  "items": {
+    "food": 9911,
+    "clothing": 2107,
+    "housing": 7505,
+    "household": 2043,
+    "transport": 5299,
+    "edu_culture": 4008,
+    "health": 2340,
+    "other": 1150
+  },
+  "evidence": [
+    {
+      "kind": "yearbook",
+      "url": "https://tjj.nantong.gov.cn/ntstj/2025tjnj/zk/html/05-02.jpg",
+      "file": "atlas/evidence/320600/05-02.jpg",
+      "label": "南通统计年鉴2025 表5-2 分地区全体居民家庭收入消费情况",
+      "finding": "表格为 JPG，人工判读「南通市」列（全市口径）：消费支出 34363，八项和 34363 完全相等。与 2025 公报总数 35753（+4.0%）衔接合理。收 2024 期",
+      "checked_at": "2026-10-18T19:50:29+08:00"
+    }
+  ],
+  "attempts": [],
+  "blockers": [],
+  "next_action": "等《南通统计年鉴2026》补 2025 期",
+  "created_at": "2026-10-18T16:12:18+08:00",
+  "updated_at": "2026-10-18T19:50:59+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "tried_empty",
+      "note": "2025公报表8 只给可支配收入构成（全体/城镇/农村三列），消费支出只有总数 35753",
+      "url": "https://tjj.nantong.gov.cn/ntstj/tjgb/content/1ec09dea-c5e4-47ef-b20f-666dd2883307.html"
+    },
+    "yearbook": {
+      "state": "tried_ok",
+      "note": "年鉴2025 在线光盘版，表5-2 分地区含「南通市」全市列，八类齐全（表为 JPG，需人工判读）",
+      "url": "https://tjj.nantong.gov.cn/ntstj/2025tjnj/zk/html/05-02.jpg"
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "city_code": "441300",
+  "city": "惠州",
+  "province": "广东省",
+  "tier": "二线",
+  "status": "verified",
+  "period": "2024-12",
+  "scope": "全体居民",
+  "total": 31020.0,
+  "items": {
+    "food": 11072,
+    "clothing": 1296,
+    "housing": 7059,
+    "household": 1738,
+    "transport": 4334,
+    "edu_culture": 3385,
+    "health": 1444,
+    "other": 692
+  },
+  "evidence": [
+    {
+      "kind": "yearbook",
+      "url": "http://www.huizhou.gov.cn/attachment/0/360/360379/5697778.pdf",
+      "file": "",
+      "label": "惠州统计年鉴2025 表10-1 惠州市全体居民人均可支配收支情况",
+      "finding": "表10-1 给 2015-2024 十年全体居民八类（绝对量+占比两行）。取 2024 列：八项和 31020 = 消费支出 31020 完全相等。收 2024 期",
+      "checked_at": "2026-10-18T20:36:18+08:00"
+    }
+  ],
+  "attempts": [],
+  "blockers": [],
+  "next_action": "等《惠州统计年鉴2026》补 2025 期",
+  "created_at": "2026-10-18T16:12:20+08:00",
+  "updated_at": "2026-10-18T20:36:47+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "yearbook": {
+      "state": "tried_ok",
+      "note": "年鉴2025 整本 PDF（16MB），表10-1 历年全体居民八类齐全",
+      "url": "http://www.huizhou.gov.cn/attachment/0/360/360379/5697778.pdf"
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

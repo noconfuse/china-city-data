@@ -1,0 +1,17 @@
+# 本地环境
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 重建产物（citydata.db 是预构建发布物，保留）
+china-city-data/data/*.db.bak_*
+china-city-data/data/raw/
+china-city-data/tools/ocr
+
+# 私有证据原件（不在发布范围内）
+atlas/evidence/
+.playwright/
+.playwright-cli/
+.workbuddy/

@@ -1,0 +1,58 @@
+{
+  "city_code": "230100",
+  "city": "哈尔滨",
+  "province": "黑龙江省",
+  "tier": "二线",
+  "status": "probing",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": null,
+  "items": {},
+  "evidence": [],
+  "attempts": [
+    {
+      "date": "2026-10-18",
+      "source": "市统计公报+市统计年鉴",
+      "url": "https://www.harbin.gov.cn/haerbin/c104569/202606/1129059/files/2025年哈尔滨市国民经济和社会发展统计公报-20260603093614665.pdf",
+      "result": "2025 公报第九节只有全体居民可支配收入 39817，消费支出只按城镇 33480/农村 21021 两列给，无全体居民消费总数与分项；《哈尔滨统计年鉴2025》人民生活篇 9-5 为「城镇居民家庭人均年消费支出构成情况」，同为城镇口径"
+    }
+  ],
+  "blockers": [
+    "公报消费支出只按城乡分列；年鉴消支构成表为城镇口径"
+  ],
+  "next_action": "查国统局哈尔滨调查队是否发布全体居民收支八类",
+  "created_at": "2026-10-18T16:12:18+08:00",
+  "updated_at": "2026-10-18T20:37:47+08:00",
+  "paths": {
+    "bulletin": {
+      "state": "tried_empty",
+      "note": "2025公报只给全体居民可支配收入，消费支出按城镇/农村两列，无全体居民总数与八类",
+      "url": ""
+    },
+    "yearbook": {
+      "state": "tried_empty",
+      "note": "年鉴2025 人民生活篇 9-5 为「城镇居民家庭人均年消费支出构成情况」，城镇口径",
+      "url": ""
+    },
+    "people_bulletin": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "annual_data": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "survey_team": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    },
+    "province_yearbook": {
+      "state": "todo",
+      "note": "",
+      "url": ""
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "city_code": "540100",
+  "city": "拉萨",
+  "province": "西藏自治区",
+  "tier": "四线",
+  "status": "pending",
+  "period": "2025-12",
+  "scope": "全体居民",
+  "total": null,
+  "items": {},
+  "evidence": [],
+  "attempts": [],
+  "blockers": [],
+  "next_action": "查 2025 年市统计公报 / 统计年鉴 / 调查总队，确认是否发布全体居民八大类",
+  "created_at": "2026-10-18T16:12:20+08:00",
+  "updated_at": "2026-10-18T16:12:20+08:00"
+}
