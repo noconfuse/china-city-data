@@ -146,6 +146,56 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   font-family:var(--f-mono);text-transform:uppercase;white-space:nowrap;
   padding-left:11px;border-left:1px solid var(--line-2);
 }
+/* ---------- 顶栏全局城市搜索 ----------
+   右栏的 rkFilter 只过滤「当前指标排名」，且切到城市详情就消失；
+   这里提供全站常驻入口：任意指标、任意标签页下都能输入城市名直达详情。 */
+.global-search{position:relative;flex:0 1 218px;min-width:128px}
+.gs-field{
+  display:flex;align-items:center;gap:7px;height:30px;padding:0 9px;
+  border:1px solid var(--line-2);border-radius:8px;background:var(--wash-3);
+  transition:.2s var(--ease);
+}
+.gs-field:focus-within{
+  border-color:rgba(34,211,238,.6);background:rgba(34,211,238,.06);
+  box-shadow:0 0 0 3px rgba(34,211,238,.08);
+}
+.gs-ic{flex:none;font-size:15px;line-height:1;color:var(--txt-3)}
+.gs-field input{
+  flex:1;min-width:0;border:0;outline:0;background:none;
+  color:var(--txt);font:inherit;font-size:11.5px;
+}
+.gs-field input::placeholder{color:var(--txt-3)}
+.gs-hint{
+  flex:none;font-family:var(--f-mono);font-size:10px;color:var(--txt-3);
+  border:1px solid var(--line-2);border-radius:4px;padding:0 4px;
+}
+.gs-panel{
+  display:none;position:absolute;top:calc(100% + 8px);right:0;
+  width:302px;max-height:348px;overflow:auto;padding:5px;z-index:40;
+  border:1px solid var(--line-2);border-radius:10px;background:var(--head-bg);
+  box-shadow:0 18px 46px -12px rgba(0,0,0,.72);
+}
+.gs-panel.show{display:block}
+.gs-item{
+  width:100%;display:grid;grid-template-columns:1fr auto auto;
+  align-items:center;gap:9px;text-align:left;padding:8px 10px;
+  border-radius:7px;font-size:12px;color:var(--txt-2);
+}
+.gs-item:hover,.gs-item.hi{
+  background:rgba(34,211,238,.13);color:var(--txt-strong);
+}
+.gs-nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-prov{font-size:10.5px;color:var(--txt-3);white-space:nowrap}
+.gs-val{font-family:var(--f-mono);font-size:11px;color:var(--cy);white-space:nowrap}
+.gs-none{padding:14px 11px;text-align:center;font-size:11.5px;color:var(--txt-3)}
+[data-theme="light"] .gs-panel{
+  background:#fff;box-shadow:0 18px 42px -14px rgba(15,23,42,.3);
+}
+[data-theme="light"] .gs-item:hover,[data-theme="light"] .gs-item.hi{
+  background:rgba(14,116,144,.09);
+}
+[data-theme="light"] .gs-val{color:#0e7490}
+
 .head-meta{margin-left:auto;display:flex;align-items:center;gap:20px}
 .head-meta .stat{
   font-family:var(--f-mono);font-size:11.5px;color:var(--txt-2);
@@ -247,12 +297,16 @@ main{
   border:1px dashed currentColor;border-radius:3px;padding:0 4px;
   margin-left:auto;font-size:9px;letter-spacing:.04em;
 }
+/* 折叠指示：CSS 几何箭头。原先 9px 的「▸」字符在实际渲染里小到几乎看不见，
+   改成 10px 方块描边（视觉约 12px），展开时旋转 135° 指下并点亮青色。 */
 .cat-btn .chev{
-  margin-left:auto;font-size:9px;color:var(--txt-3);
-  transition:transform .26s var(--ease);
+  margin-left:auto;flex:none;width:10px;height:10px;
+  border-top:2px solid var(--txt-3);border-right:2px solid var(--txt-3);
+  transform:rotate(45deg);
+  transition:transform .26s var(--ease),border-color .26s var(--ease);
 }
 .cat.open .cat-btn{color:var(--txt);font-weight:600}
-.cat.open .cat-btn .chev{transform:rotate(90deg);color:var(--cy)}
+.cat.open .cat-btn .chev{transform:rotate(135deg);border-color:var(--cy)}
 .cat-items{display:none;padding:3px 0 9px}
 .cat.open .cat-items{display:block;animation:fadeUp .28s var(--ease)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
@@ -647,6 +701,9 @@ main{
   /* 英文品牌名比中文长一倍，窄屏下必须舍弃副标题，否则会被压成三行 */
   .brand span{display:none}
   .head-meta{gap:7px}
+  .global-search{flex:0 1 128px;min-width:88px}
+  .gs-hint{display:none}
+  .gs-panel{width:264px}
   .head-meta .stat{white-space:nowrap;font-size:10.5px}
   .head-meta .stat.d-hide{display:none}
   .head-meta .stat i{display:inline;margin-right:4px}
@@ -669,6 +726,7 @@ main{
    390px 下英文品牌名（China City Data）比中文长一倍，再带日期一定把
    「Data notes」挤出屏幕，故英文窄屏让出日期（中文仍保留）。 */
 @media (max-width:600px){
+  .global-search{flex:0 1 96px;min-width:70px}
   html[lang="en"] .head-meta .stat.live{display:none}
   html[lang="en"] .brand b{font-size:14px}
   html[lang="en"] .btn-ghost{padding:5px 8px}
@@ -677,6 +735,7 @@ main{
 @media (max-width:360px){
   .head{padding:0 9px;gap:5px}
   .head-meta{gap:5px}
+  .global-search{flex:0 1 76px;min-width:58px}
   .brand .mark{width:20px;height:20px}
   html[lang="en"] .brand b{font-size:13px}
 }
@@ -842,6 +901,18 @@ main{
     <span data-i18n="brandSub">City Data Atlas</span>
   </div>
   <div class="head-meta">
+    <div class="global-search" id="gSearch">
+      <div class="gs-field">
+        <svg class="gs-ic" width="14" height="14" viewBox="0 0 20 20" fill="none"
+             stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+          <circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.8 12.8 17 17" stroke-linecap="round"/>
+        </svg>
+        <input id="gsInput" type="text" placeholder="搜索城市，快速定位…"
+               autocomplete="off" aria-label="搜索城市">
+        <kbd class="gs-hint" aria-hidden="true">/</kbd>
+      </div>
+      <div class="gs-panel" id="gsPanel" role="listbox"></div>
+    </div>
     <div class="stat d-hide"><i data-i18n="statCities">城市</i><span id="hCities">—</span></div>
     <div class="stat d-hide"><i data-i18n="statMetrics">指标</i><span id="hMetrics">—</span></div>
     <div class="stat live"><i data-i18n="statUpdated">更新</i><span id="hDate">—</span></div>
@@ -1016,6 +1087,7 @@ document.write('<scr' + 'ipt src="https://map.qq.com/api/gljs?v=1.exp&libraries=
       docsBtn: "数据说明", railHead: "指标",
       tabRank: "排名", tabDetail: "城市详情",
       searchPh: "搜索城市或省份…",
+      gsPh: "搜索城市，快速定位…",
       caveatLabel: "口径提示",
       fbTitle: "地图未能加载",
       fbMsg: "底图服务需要 http 环境。左侧指标与右侧排名仍可正常使用。",
@@ -1056,6 +1128,7 @@ document.write('<scr' + 'ipt src="https://map.qq.com/api/gljs?v=1.exp&libraries=
       docsBtn: "Data notes", railHead: "Metrics",
       tabRank: "Ranking", tabDetail: "City profile",
       searchPh: "Search city or province…",
+      gsPh: "Search a city to jump…",
       caveatLabel: "Caveat",
       fbTitle: "Map unavailable",
       fbMsg: "The basemap needs an http origin. Indicators on the left and the ranking on the right still work.",
@@ -1181,7 +1254,7 @@ document.write('<scr' + 'ipt src="https://map.qq.com/api/gljs?v=1.exp&libraries=
           `<button class="m-btn" data-code="${m.code}"><span class="dot"></span>${mName(m)}</button>`
         ).join("");
         return `<div class="cat${idx === 0 ? " open" : ""}" data-cat="${c.key}">
-          <button class="cat-btn">${catName(c)}<span class="n">${list.length}</span><span class="chev">▸</span></button>
+          <button class="cat-btn">${catName(c)}<span class="n">${list.length}</span><span class="chev" aria-hidden="true"></span></button>
           <div class="cat-items">${items}</div>
         </div>`;
       }).join("");
@@ -1273,6 +1346,70 @@ document.write('<scr' + 'ipt src="https://map.qq.com/api/gljs?v=1.exp&libraries=
         || (c.nameEn || "").toLowerCase().includes(s)
         || (c.provinceEn || "").toLowerCase().includes(s)
         || (c.region || "").includes(q) || (c.regionEn || "").toLowerCase().includes(s);
+  }
+
+  /* ---------- 顶栏全局城市搜索 ----------
+     与右栏排名过滤分开：那个只筛「当前指标榜单」，这里对全部城市做
+     「精确 > 前缀 > 包含 > 省份 > 区域」打分，选中后直达详情并把地图移过去。 */
+  const gsInput = document.getElementById("gsInput");
+  const gsPanel = document.getElementById("gsPanel");
+  let gsIdx = 0;
+
+  function searchCities(q){
+    const s = q.trim().toLowerCase();
+    if (!s) return [];
+    return C.map(c => {
+      const name = (c.name || "").toLowerCase();
+      const en = (c.nameEn || "").toLowerCase();
+      const prov = (c.province_name || "").toLowerCase();
+      const pen = (c.provinceEn || "").toLowerCase();
+      let score = 0;
+      if (name === s || en === s) score = 100;
+      else if (name.startsWith(s) || en.startsWith(s)) score = 80;
+      else if (name.includes(s) || en.includes(s)) score = 60;
+      else if (prov.startsWith(s) || pen.startsWith(s)) score = 40;
+      else if (prov.includes(s) || pen.includes(s)) score = 30;
+      else if ((c.region || "").includes(s) || (c.regionEn || "").toLowerCase().includes(s)) score = 10;
+      return {c, score};
+    }).filter(x => x.score > 0)
+      .sort((a, b) => b.score - a.score || a.c.name.localeCompare(b.c.name, "zh"))
+      .slice(0, 8).map(x => x.c);
+  }
+
+  function closeGS(){
+    gsPanel.classList.remove("show");
+    gsPanel.innerHTML = "";
+  }
+
+  function renderGS(){
+    const q = gsInput.value.trim();
+    if (!q){ closeGS(); return; }
+    const hits = searchCities(q);
+    const m = MBY[state.metric];
+    gsPanel.innerHTML = hits.length
+      ? hits.map((c, i) => {
+          const v = m ? c.v[m.code] : null;
+          return `<button class="gs-item${i === gsIdx ? " hi" : ""}" data-city="${c.city_code}"
+                       role="option" aria-selected="${i === gsIdx}">
+            <span class="gs-nm">${cityName(c)}</span>
+            <span class="gs-prov">${isEn() ? (c.provinceEn || "") : (c.province_name || "")}</span>
+            <span class="gs-val">${v != null ? fmtVal(v, m) : S().noData}</span>
+          </button>`;
+        }).join("")
+      : `<div class="gs-none">${S().noMatch(q)}</div>`;
+    gsPanel.classList.add("show");
+    const hi = gsPanel.querySelector(".gs-item.hi");
+    if (hi && hi.scrollIntoView) hi.scrollIntoView({block: "nearest"});
+  }
+
+  function pickGS(code){
+    const c = CBY[code];
+    closeGS();
+    gsInput.value = "";
+    gsInput.blur();
+    if (!c) return;
+    openCity(code, true);
+    focusOnCity(c);
   }
 
   function renderRank(){
@@ -1453,6 +1590,20 @@ document.write('<scr' + 'ipt src="https://map.qq.com/api/gljs?v=1.exp&libraries=
         { padding: 12 }
       );
     }catch(e){ /* fitBounds 不可用时保留默认视野 */ }
+  }
+
+  /* 全局搜索命中后把地图移到该城。renderMap 只重画标记、不改视野，
+     所以这里设的中心不会被随后的绘制覆盖。
+     注意 maxZoom=9（初始化时设定），zoom 必须低于它，否则 easeTo 静默失败；
+     本版 SDK 也没有 setCenter/setZoom，回退要用 panTo/zoomTo。 */
+  function focusOnCity(c){
+    if (!map || !mapReady || c.lat == null || c.lon == null) return;
+    const ll = new TMap.LatLng(c.lat, c.lon);
+    try{
+      map.easeTo({center: ll, zoom: 7.5}, {duration: 800});
+    }catch(e){
+      try{ map.panTo(ll); map.zoomTo(8.5); }catch(e2){}
+    }
   }
 
   /* 腾讯地图在无 key / key 未授权时会在容器里插入一个遮挡式提示框：
@@ -1900,6 +2051,7 @@ document.write('<scr' + 'ipt src="https://map.qq.com/api/gljs?v=1.exp&libraries=
     document.getElementById("docsP").textContent = S().docsIntro;
     document.getElementById("btnDocsClose").textContent = S().close;
     document.getElementById("rkFilter").placeholder = S().searchPh;
+    document.getElementById("gsInput").placeholder = S().gsPh;
     document.querySelectorAll("#langSw button").forEach(b =>
       b.classList.toggle("on", b.dataset.lang === state.lang));
     themeBtnLabel();
@@ -1988,6 +2140,39 @@ document.write('<scr' + 'ipt src="https://map.qq.com/api/gljs?v=1.exp&libraries=
     });
     rf.addEventListener("keydown", e => {
       if (e.key === "Escape"){ rf.value = ""; renderRank(); }
+    });
+
+    // 全局城市搜索：↑↓ 选、Enter 定位、Esc 收起，/ 可快速聚焦
+    gsInput.addEventListener("input", () => { gsIdx = 0; renderGS(); });
+    gsInput.addEventListener("focus", () => { if (gsInput.value.trim()) renderGS(); });
+    gsInput.addEventListener("keydown", e => {
+      const items = gsPanel.querySelectorAll(".gs-item");
+      if (e.key === "ArrowDown"){
+        e.preventDefault();
+        if (items.length){ gsIdx = (gsIdx + 1) % items.length; renderGS(); }
+      } else if (e.key === "ArrowUp"){
+        e.preventDefault();
+        if (items.length){ gsIdx = (gsIdx - 1 + items.length) % items.length; renderGS(); }
+      } else if (e.key === "Enter"){
+        if (items.length && gsPanel.classList.contains("show")){
+          e.preventDefault();
+          pickGS(items[gsIdx] && items[gsIdx].dataset.city);
+        }
+      } else if (e.key === "Escape"){
+        gsInput.value = ""; closeGS(); gsInput.blur();
+      }
+    });
+    gsPanel.addEventListener("click", e => {
+      const it = e.target.closest(".gs-item");
+      if (it) pickGS(it.dataset.city);
+    });
+    document.addEventListener("click", e => {
+      if (!document.getElementById("gSearch").contains(e.target)) closeGS();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "/" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){
+        e.preventDefault(); gsInput.focus(); gsInput.select();
+      }
     });
 
     // 默认指标：本项目是居民消费数据平台，首屏必须落在消费主题上。
