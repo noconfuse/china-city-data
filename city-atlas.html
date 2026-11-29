@@ -117,8 +117,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   display:flex;align-items:center;gap:18px;
   padding:0 22px;position:relative;z-index:30;
   background:var(--head-bg);
-  backdrop-filter:blur(22px) saturate(1.4);
-  -webkit-backdrop-filter:blur(22px) saturate(1.4);
+  /* 卡顿优化：顶栏不再做 22px+饱和度的实时模糊。底下就是地图，每帧重算
+     模糊会把拖动帧率拖垮；背景色本身已有 .72 不透明度，视觉几乎无差别。 */
 }
 /* 顶栏底沿的渐变光带 */
 .head::after{
@@ -221,7 +221,7 @@ main{
   display:flex;flex-direction:column;
   background:var(--rail-bg);
   min-height:0;
-  backdrop-filter:blur(6px);
+  /* 卡顿优化：左右栏不直接盖住地图，模糊没有视觉收益却持续吃合成。 */
 }
 .rail-head{
   padding:15px 18px 11px;
@@ -279,26 +279,26 @@ main{
 /* ---------- 中：舞台 ---------- */
 .stage{position:relative;display:flex;flex-direction:column;min-width:0;background:transparent}
 .stage-info{
-  padding:15px 24px 12px;position:relative;z-index:12;
+  padding:11px 22px 10px;position:relative;z-index:12;
   background:var(--stage-top);
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
+  /* 卡顿优化：信息条背景渐变本身已接近不透明，去掉实时模糊。 */
   border-bottom:1px solid var(--line);
 }
 /* 信息条左侧竖起的霓虹条 */
 .stage-info::before{
-  content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;
+  content:"";position:absolute;left:0;top:11px;bottom:11px;width:2px;
   background:linear-gradient(180deg,var(--cy),var(--vi));
   box-shadow:0 0 14px rgba(34,211,238,.7);
   border-radius:2px;
 }
+/* 标题与元信息收紧：把垂直空间还给地图，减少"文字堆一坨"的观感。 */
 .stage-info h1{
-  font-size:21px;font-weight:650;letter-spacing:.012em;line-height:1.28;
+  font-size:18px;font-weight:650;letter-spacing:.012em;line-height:1.24;
   color:var(--txt-strong);
 }
 .stage-info .sub{
-  margin-top:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-  font-size:11.5px;color:var(--txt-3);
+  margin-top:4px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  font-size:10.5px;color:var(--txt-3);
 }
 .stage-info .sub .chip{
   display:inline-flex;align-items:center;gap:6px;
@@ -313,13 +313,30 @@ main{
   background:var(--cy);box-shadow:0 0 7px var(--cy);
 }
 .stage-info .sub .gap{color:rgba(255,255,255,.14)}
-.stage-info .caution{
-  margin-top:9px;font-size:11px;color:var(--ink-pk);
-  background:linear-gradient(90deg,rgba(232,121,249,.11),rgba(232,121,249,.02));
-  border-left:2px solid var(--pk);border-radius:0 5px 5px 0;
-  padding:5px 11px;display:none;
-}
+/* 口径提示：默认只占一行的小标签，点开才展开完整说明。
+   数据口径是可信度基础，不能删；但它不该长期霸占信息条的视觉空间。 */
+.stage-info .caution{margin-top:5px;display:none}
 .stage-info .caution.show{display:block}
+.cav-toggle{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10.5px;color:var(--ink-pk);line-height:1.5;
+  padding:2px 0;transition:color .2s var(--ease);
+}
+.cav-toggle:hover{color:var(--pk)}
+.cav-ic{
+  width:13px;height:13px;border-radius:50%;flex:none;
+  display:grid;place-items:center;font-size:9px;font-weight:700;
+  border:1px solid rgba(232,121,249,.55);background:rgba(232,121,249,.12);
+}
+.cav-chev{font-size:9px;transition:transform .24s var(--ease)}
+.caution.open .cav-chev{transform:rotate(180deg)}
+.cav-text{
+  display:none;margin-top:4px;font-size:10.5px;line-height:1.6;color:var(--ink-pk);
+  background:linear-gradient(90deg,rgba(232,121,249,.10),rgba(232,121,249,.02));
+  border-left:2px solid var(--pk);border-radius:0 5px 5px 0;
+  padding:5px 10px;
+}
+.caution.open .cav-text{display:block}
 
 .map-wrap{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--map-bg)}
 /* 关键：#map 自建层叠上下文。SDK 内部有一个 z-index:1000 的透明交互层，
@@ -381,8 +398,9 @@ main{
   position:absolute;right:16px;bottom:16px;z-index:14;
   background:var(--overlay);
   border:1px solid var(--line-2);border-radius:10px;
-  padding:11px 13px 10px;backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
+  padding:11px 13px 10px;
+  /* 卡顿优化：图例盖在地图上，实时模糊是拖动掉帧的主因之一。
+     --overlay 已有 .82 不透明度，读性不受影响。 */
   min-width:198px;
   box-shadow:var(--shadow-float);
 }
@@ -421,7 +439,6 @@ main{
 .panel{
   border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;
   background:var(--rail-bg);
-  backdrop-filter:blur(6px);
 }
 .tabs{display:flex;border-bottom:1px solid var(--line);flex:none;position:relative}
 .tab{
@@ -760,7 +777,7 @@ main{
 [data-theme="light"] .stage-info .sub .chip{
   border-color:rgba(14,116,144,.30);background:rgba(14,116,144,.07);
 }
-[data-theme="light"] .stage-info .caution{
+[data-theme="light"] .cav-text{
   background:linear-gradient(90deg,rgba(192,38,168,.09),rgba(192,38,168,.015));
 }
 /* 可比度徽标：深色底靠"发光色"，浅色底靠"淡色填充"，否则白纸上会糊成一片 */
@@ -871,7 +888,12 @@ main{
         <span class="gap">|</span>
         <span id="mRange"></span>
       </div>
-      <div class="caution" id="mCaution"></div>
+      <div class="caution" id="mCaution">
+        <button class="cav-toggle" id="cavToggle" aria-expanded="false">
+          <span class="cav-ic">!</span><span data-i18n="caveatLabel">口径提示</span><span class="cav-chev">▾</span>
+        </button>
+        <div class="cav-text" id="cavText"></div>
+      </div>
     </div>
 
     <div class="map-wrap">
@@ -994,6 +1016,7 @@ document.write('<scr' + 'ipt src="https://map.qq.com/api/gljs?v=1.exp&libraries=
       docsBtn: "数据说明", railHead: "指标",
       tabRank: "排名", tabDetail: "城市详情",
       searchPh: "搜索城市或省份…",
+      caveatLabel: "口径提示",
       fbTitle: "地图未能加载",
       fbMsg: "底图服务需要 http 环境。左侧指标与右侧排名仍可正常使用。",
       valueTitle: "数值", valueLower: "数值 · 越亮越高",
@@ -1033,6 +1056,7 @@ document.write('<scr' + 'ipt src="https://map.qq.com/api/gljs?v=1.exp&libraries=
       docsBtn: "Data notes", railHead: "Metrics",
       tabRank: "Ranking", tabDetail: "City profile",
       searchPh: "Search city or province…",
+      caveatLabel: "Caveat",
       fbTitle: "Map unavailable",
       fbMsg: "The basemap needs an http origin. Indicators on the left and the ranking on the right still work.",
       valueTitle: "Value", valueLower: "Value · brighter is higher",
@@ -1205,7 +1229,12 @@ document.write('<scr' + 'ipt src="https://map.qq.com/api/gljs?v=1.exp&libraries=
     if ((m.currency === "CNY" && isEn()) || (m.currency === "USD" && !isEn()))
       notes.push(S().convNote(FX));
     const cu = document.getElementById("mCaution");
-    if (notes.length){ cu.textContent = notes.join("　·　"); cu.classList.add("show"); }
+    if (notes.length){
+      document.getElementById("cavText").textContent = notes.join("　·　");
+      cu.classList.add("show");
+      cu.classList.remove("open");
+      document.getElementById("cavToggle").setAttribute("aria-expanded", "false");
+    }
     else cu.classList.remove("show");
 
     const u = unitOf(m);
@@ -1568,6 +1597,23 @@ document.write('<scr' + 'ipt src="https://map.qq.com/api/gljs?v=1.exp&libraries=
           glow:[.55,.17], ring:.34, edge:"rgba(255,255,255,.75)", core:"rgba(255,255,255,.95)" };
   }
 
+  /* PNG 缓存：切指标/缩放/换皮肤时，同一批标记会被反复要求生成同样的位图。
+     toDataURL 是同步的、每张都要重新编码 PNG，337 城一轮下来是几十毫秒的
+     主线程占用，切指标时会感觉"卡一下"。参数完全一致时直接复用，缓存键
+     含皮肤（深浅两套墨色不同）。上限防止长期反复切换无限增长。 */
+  const MARKER_URI_CACHE = new Map();
+  function cachedMarkerURI(name, col, dim, withLabel, w){
+    const key = (isLight() ? "L" : "D") + "|" + name + "|" + col + "|"
+              + dim.r + "|" + (withLabel ? 1 : 0) + "|" + w;
+    let uri = MARKER_URI_CACHE.get(key);
+    if (!uri){
+      uri = markerURI(name, col, dim, withLabel, w);
+      if (MARKER_URI_CACHE.size > 1500) MARKER_URI_CACHE.clear();
+      MARKER_URI_CACHE.set(key, uri);
+    }
+    return uri;
+  }
+
   /* 霓虹点：外光晕 + 光环 + 实心核 + 白心 + 描边文字
      withLabel=false 时只画紧凑圆点（337 城不可能全标名字，会互相压死） */
   function markerURI(name, col, dim, withLabel, wOverride){
@@ -1791,7 +1837,7 @@ document.write('<scr' + 'ipt src="https://map.qq.com/api/gljs?v=1.exp&libraries=
       styles[c.city_code] = new TMap.MarkerStyle({
         width: w, height: wl ? dim.H : dot,
         anchor: wl ? { x: w / 2, y: dim.r + 13 } : { x: dot / 2, y: dot / 2 },
-        src: markerURI(txt, col, dim, wl, w)
+        src: cachedMarkerURI(txt, col, dim, wl, w)
       });
       geos.push({ id: c.city_code, styleId: c.city_code,
                   position: new TMap.LatLng(c.lat, c.lon) });
@@ -1923,6 +1969,13 @@ document.write('<scr' + 'ipt src="https://map.qq.com/api/gljs?v=1.exp&libraries=
     document.getElementById("docsModal").addEventListener("click", e => {
       if (e.target.id === "docsModal") e.currentTarget.classList.remove("show");
     });
+    // 口径提示展开/收起（默认收起，减少首屏文字密度）
+    document.getElementById("cavToggle").addEventListener("click", () => {
+      const cu = document.getElementById("mCaution");
+      const open = cu.classList.toggle("open");
+      document.getElementById("cavToggle").setAttribute("aria-expanded", String(open));
+    });
+
     document.querySelectorAll(".tab").forEach(b =>
       b.addEventListener("click", () => setTab(b.dataset.tab)));
 
@@ -1937,9 +1990,18 @@ document.write('<scr' + 'ipt src="https://map.qq.com/api/gljs?v=1.exp&libraries=
       if (e.key === "Escape"){ rf.value = ""; renderRank(); }
     });
 
-    // 默认指标：取覆盖城市最多的那个。20 城时代写死房租，但房租只有 19 城
-    // 有数据（Numbeo 快照），337 城下会让地图只剩几个点、看起来像坏了。
-    const best = M.reduce((a, b) => ((b.cities || 0) > (a.cities || 0) ? b : a), M[0]);
+    // 默认指标：本项目是居民消费数据平台，首屏必须落在消费主题上。
+    // 旧逻辑取「覆盖城市最多的指标」，结果永远是 337 城全覆盖的气温，
+    // 用户一进来看到气象图和一大段气候口径说明，误以为走错了站点。
+    // 消费口径首选全体居民（主口径）；该口径无数据时退到覆盖面更广的城镇口径。
+    const preferred = ["spend.total", "spend_urban.total"];
+    let best = null;
+    for (const code of preferred){
+      const hit = MBY[code];
+      if (hit && hit.cities){ best = hit; break; }
+    }
+    // 兜底：万一消费指标都没进数据，才退回覆盖最多的那个，避免首屏空白。
+    if (!best) best = M.reduce((a, b) => ((b.cities || 0) > (a.cities || 0) ? b : a), M[0]);
     selectMetric(best.code);
 
     initMap();
