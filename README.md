@@ -1,10 +1,10 @@
 # 中国城市数据平台
 
-面向「想了解一座陌生城市」的普通读者：把全国地级市的生活面向（吃、住、行）做成可比的数据视图。中英双语，中文按人民币、英文按美元展示。
+面向「想了解一座陌生城市」的普通读者：把全国地级市的生活面向（吃、住、行）做成可比的数据视图。中英双语。
 
-核心价值在**数据层**——一套带完整来源血缘、双口径严格隔离的城市居民消费支出数据集；网站只是它的第一个消费者。
+核心价值在**数据层**——一套带完整来源血缘、双口径严格隔离的城市居民消费支出数据集。
 
-**在线站点**：https://china-city-data.pages.dev （Cloudflare Pages，`main` 分支每次推送自动部署）
+**在线站点**：https://china-city-data.pages.dev
 
 ![居民人均消费支出地图与城市排名](docs/screenshot-spend.png)
 
@@ -27,8 +27,6 @@
 | 对外指标 | 30 |
 | 自检 | 98 项全部通过 |
 
-缺口 128 城的成因已逐城核查：绝大多数城市的公开年鉴只有「城镇居民 / 农村居民」两套八类表，不单独编「全体居民」八类表；少数城市只发收支总额或消费增速。这类情况记为**官方体例不发布**，不是数据缺失待补。
-
 ## 口径与质量约定
 
 项目最看重的不是覆盖率，而是**每一个数字都能回到官方发布物**：
@@ -37,9 +35,6 @@
 - 不插补、不推算：恩格尔系数 × 总支出反推食品支出属于红线禁止
 - 四重校验：八项和 ≈ 总支出、构成比反算、收入四项 ≈ 可支配收入、与同城同年公报对撞
 - 付费源一律否决，只采信法定主动公开政府页
-- "搜不到" ≠ "没有"；只有核实体例不发布才记否证
-
-完整判据见 `china-city-data/DATA_OPS.md` 与 `SOURCE_SURVEY_SPEND.md`。
 
 ![城市详情：八类消费支出构成](docs/screenshot-detail.png)
 
@@ -77,73 +72,26 @@
 
 ### 看站点
 
-地图必须在 http(s) 下加载，直接双击 HTML 是看不到地图的。
-
-1. 到 [腾讯位置服务控制台](https://lbs.qq.com/dev/console/key/manage) 申请一个 WebServiceKey，
-   并给该 key 配置允许的域名（本地开发填 `127.0.0.1` / `localhost`）。
-2. 把 `city-atlas.html` 和 `web/template.html` 里的 `YOUR_TENCENT_MAP_KEY`
-   替换成你自己的 key。
+1. 到 [腾讯位置服务控制台](https://lbs.qq.com/dev/console/key/manage) 申请 key，配置域名白名单（本地填 `127.0.0.1` / `localhost`）。
+2. 把 `city-atlas.html` 和 `web/template.html` 里的 `YOUR_TENCENT_MAP_KEY` 换成你的 key。
 3. 启动本地服务：
 
 ```bash
-python3 web/serve.py          # 打开 http://127.0.0.1:8080/city-atlas.html
+python3 web/serve.py          # http://127.0.0.1:8080/city-atlas.html
 ```
 
-不配 key 也能打开页面，只是地图底图不显示，数据表格和排名正常可用。
+不配 key 也能打开，只是不显示底图，表格和排名正常。
 
 ### 校验与重建数据
 
-发布包已包含预构建的 `china-city-data/data/citydata.db`，直接跑自检即可：
-
 ```bash
 cd china-city-data
-python3 selftest.py           # 98 项自检，在临时副本上运行，不碰真实库
-```
-
-消费支出部分可以完全离线重建（需要先有 `city` 维表，故用预构建库作底）：
-
-```bash
-python3 import_spend.py       # 两份种子 → citydata.db，按口径隔离写入
+python3 selftest.py           # 98 项自检
+python3 import_spend.py       # 两份种子 → citydata.db
 python3 export_web.py         # 导出 ../web/data.json
 ```
 
-其他维度（气候、空气、位置等）依赖 `bootstrap.py` 从官方接口采集，
-需要联网且耗时较长；这些维度已包含在预构建库中，通常无需重采。
-
-Python 依赖：`requests`（采集脚本用）；其余为标准库。
-
-### 自动部署到 Cloudflare Pages
-
-仓库已带 `wrangler.toml`，构建目录为 `dist/`，构建命令为 `node build.js`。
-在 Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**
-选择本仓库，`Build command` 填 `node build.js`，`Build output directory` 填 `dist`。
-
-地图 key 不放在仓库里：在 Cloudflare 项目的 **Settings → Variables & Secrets**
-添加名为 `MAP_KEY` 的 Secret，值为腾讯位置服务 JavaScript API GL 的 key。
-还需在腾讯位置控制台给该 key 的域名白名单加入 Pages 域名（如
-`china-city-data.pages.dev`）以及你后续绑定的自定义域名。
-
-本地模拟云端构建：
-
-```bash
-MAP_KEY=你的key node build.js   # 生成 dist/
-python3 -m http.server 8080 --directory dist
-```
-
-日常更新站点**不需要手动跑脚本**：推送到 `main` 后 Cloudflare 自动构建部署。
-
-如果暂时没有 GitHub 自动部署，或想手动上传一次：
-
-```bash
-MAP_KEY=你的key ./deploy.sh
-```
-
-脚本会先跑 `node build.js`，再用 Wrangler 上传 `dist/` 到 `china-city-data` 项目
-（首次使用需先 `npx wrangler login`）。`MAP_KEY` 必须作为环境变量提供，不写进仓库。
-
-> 地图需要浏览器支持 WebGL2。WorkBuddy 内置预览窗口和禁用硬件加速的浏览器可能
-> 无法满足，此时页面会给出明确提示；请用系统 Chrome / Edge 打开线上地址，
-> 数据表格与排名不受影响。
+Python 依赖：`requests`；其余为标准库。
 
 ## 许可证
 

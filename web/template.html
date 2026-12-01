@@ -1021,7 +1021,7 @@ main{
     <div class="modal-head">
       <div>
         <h2 id="docsH2">数据说明</h2>
-        <p id="docsP">每个指标都标注了来源与数据期号。期号表示这批数字本身属于哪一期，与抓取时间无关——快照类数据可能很旧但昨天才采过。口径受限的指标已单独标出。</p>
+        <p id="docsP">消费结构来自各市统计公报，是住户调查口径的人均支出，回答「这里的人钱花在哪」，不等于物价水平。未覆盖的城市一律留空、不插补。</p>
       </div>
       <button class="btn-ghost" id="btnDocsClose" style="margin-left:auto;flex:none">关闭</button>
     </div>
@@ -1117,7 +1117,7 @@ document.write('<scr' + 'ipt src="https://map.qq.com/api/gljs?v=1.exp&libraries=
       yearTag: y => `数据年份 ${y}`,
       close: "关闭",
       docsTitle: "数据说明",
-      docsIntro: "每个指标都标注了来源与数据期号。期号表示这批数字本身属于哪一期，与抓取时间无关——快照类数据可能很旧但昨天才采过。消费结构来自各市统计公报，是住户调查口径的人均支出，回答「这里的人钱花在哪」，不等于物价水平。每个指标标题后的「N / 337 城有数据」是它的真实覆盖，未覆盖的城市一律留空、不插补。",
+      docsIntro: "消费结构来自各市统计公报，是住户调查口径的人均支出，回答「这里的人钱花在哪」，不等于物价水平。每个指标标题后的「N / 337 城有数据」是它的真实覆盖，未覆盖的城市一律留空、不插补。",
       thCat: "分类", thMetric: "指标", thPeriod: "数据期号",
       thSource: "来源", thCaution: "口径提示",
       rhoA: "可比", rhoB: "看档次", rhoC: "不宜横比",
@@ -1156,7 +1156,7 @@ document.write('<scr' + 'ipt src="https://map.qq.com/api/gljs?v=1.exp&libraries=
       yearTag: y => `data year ${y}`,
       close: "Close",
       docsTitle: "Data notes",
-      docsIntro: "Every metric carries its source and data period. The period tells you which release the number belongs to, not when it was fetched — a snapshot can be old yet collected yesterday. Spending figures come from city statistical bulletins and follow the national household survey definition: they show where people's money goes, not how expensive things are. The \"N of 337 cities\" badge on each metric is its real coverage; cities without the data are left blank rather than imputed.",
+      docsIntro: "Spending figures come from city statistical bulletins and follow the national household survey definition: they show where people's money goes, not how expensive things are. The \"N of 337 cities\" badge on each metric is its real coverage; cities without the data are left blank rather than imputed.",
       thCat: "Category", thMetric: "Metric", thPeriod: "Data period",
       thSource: "Source", thCaution: "Caveat",
       rhoA: "comparable", rhoB: "rough band", rhoC: "not comparable",
